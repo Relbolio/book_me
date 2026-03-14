@@ -5,7 +5,9 @@
       "Bash(find \"C:\\\\Users\\\\Peex-10\\\\Documents\\\\my-projet\\\\new\" -type f \\\\\\( -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.svg\" \\\\\\) 2>/dev/null | head -10)",
       "Bash(python3:*)",
       "Bash(node:*)",
-      "Bash(cd:*)"
+      "Bash(cd:*)",
+      "WebFetch(domain:pub.dev)",
+      "Bash(ls:*)"
     ]
   }
 }

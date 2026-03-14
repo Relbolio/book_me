@@ -1,0 +1,176 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/providers/auth_provider.dart';
+import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/auth/presentation/screens/onboarding_screen.dart';
+import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/auth/presentation/screens/role_selection_screen.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
+import '../../features/creator/presentation/screens/creator_home_screen.dart';
+import '../../features/creator/presentation/screens/creator_profile_screen.dart';
+import '../../features/creator/presentation/screens/session_create/session_create_screen.dart';
+import '../../features/creator/presentation/screens/session_detail_screen.dart';
+import '../../features/creator/presentation/screens/reservations_list_screen.dart';
+import '../../features/creator/presentation/screens/reservation_detail_screen.dart';
+import '../../features/creator/presentation/screens/dashboard_screen.dart';
+import '../../features/creator/presentation/screens/payout_screen.dart';
+import '../../features/booker/presentation/screens/booker_home_screen.dart';
+import '../../features/booker/presentation/screens/search_results_screen.dart';
+import '../../features/booker/presentation/screens/session_page_screen.dart';
+import '../../features/booker/presentation/screens/booking/select_service_screen.dart';
+import '../../features/booker/presentation/screens/booking/booking_form_screen.dart';
+import '../../features/booker/presentation/screens/booking/payment_screen.dart';
+import '../../features/booker/presentation/screens/booking/confirmation_screen.dart';
+import '../../features/booker/presentation/screens/my_reservations_screen.dart';
+import '../../features/booker/presentation/screens/favorites_screen.dart';
+import '../../features/booker/presentation/screens/review_screen.dart';
+import '../../features/booker/presentation/screens/booker_profile_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
+import 'route_names.dart';
+
+final appRouterProvider = Provider<GoRouter>((ref) {
+  final authState = ref.watch(authStateProvider);
+
+  return GoRouter(
+    initialLocation: RouteNames.splash,
+    redirect: (context, state) {
+      final isLoggedIn = authState.value != null;
+      final isAuthRoute = state.matchedLocation.startsWith('/auth');
+
+      if (!isLoggedIn && !isAuthRoute) return RouteNames.splash;
+      if (isLoggedIn && isAuthRoute) {
+        // TODO: Rediriger selon le role (creator / booker)
+        return RouteNames.creatorHome;
+      }
+      return null;
+    },
+    routes: [
+      // ── Auth ──
+      GoRoute(
+        path: RouteNames.splash,
+        builder: (_, __) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.onboarding,
+        builder: (_, __) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.login,
+        builder: (_, __) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.register,
+        builder: (_, __) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.roleSelection,
+        builder: (_, __) => const RoleSelectionScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.forgotPassword,
+        builder: (_, __) => const ForgotPasswordScreen(),
+      ),
+
+      // ── Creator ──
+      GoRoute(
+        path: RouteNames.creatorHome,
+        builder: (_, __) => const CreatorHomeScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.creatorProfile,
+        builder: (_, __) => const CreatorProfileScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.sessionCreate,
+        builder: (_, __) => const SessionCreateScreen(),
+      ),
+      GoRoute(
+        path: '${RouteNames.sessionDetail}/:id',
+        builder: (_, state) => SessionDetailScreen(
+          sessionId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: RouteNames.reservationsList,
+        builder: (_, __) => const ReservationsListScreen(),
+      ),
+      GoRoute(
+        path: '${RouteNames.reservationDetail}/:id',
+        builder: (_, state) => ReservationDetailScreen(
+          reservationId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: RouteNames.dashboard,
+        builder: (_, __) => const DashboardScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.payout,
+        builder: (_, __) => const PayoutScreen(),
+      ),
+
+      // ── Booker ──
+      GoRoute(
+        path: RouteNames.bookerHome,
+        builder: (_, __) => const BookerHomeScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.searchResults,
+        builder: (_, __) => const SearchResultsScreen(),
+      ),
+      GoRoute(
+        path: '${RouteNames.sessionPage}/:id',
+        builder: (_, state) => SessionPageScreen(
+          sessionId: state.pathParameters['id']!,
+        ),
+      ),
+      GoRoute(
+        path: '${RouteNames.selectService}/:sessionId',
+        builder: (_, state) => SelectServiceScreen(
+          sessionId: state.pathParameters['sessionId']!,
+        ),
+      ),
+      GoRoute(
+        path: RouteNames.bookingForm,
+        builder: (_, __) => const BookingFormScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.payment,
+        builder: (_, __) => const PaymentScreen(),
+      ),
+      GoRoute(
+        path: '${RouteNames.confirmation}/:reservationId',
+        builder: (_, state) => ConfirmationScreen(
+          reservationId: state.pathParameters['reservationId']!,
+        ),
+      ),
+      GoRoute(
+        path: RouteNames.myReservations,
+        builder: (_, __) => const MyReservationsScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.favorites,
+        builder: (_, __) => const FavoritesScreen(),
+      ),
+      GoRoute(
+        path: '${RouteNames.review}/:reservationId',
+        builder: (_, state) => ReviewScreen(
+          reservationId: state.pathParameters['reservationId']!,
+        ),
+      ),
+      GoRoute(
+        path: RouteNames.bookerProfile,
+        builder: (_, __) => const BookerProfileScreen(),
+      ),
+
+      // ── Notifications ──
+      GoRoute(
+        path: RouteNames.notifications,
+        builder: (_, __) => const NotificationsScreen(),
+      ),
+    ],
+  );
+});
