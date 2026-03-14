@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookMe &mdash; Parcours R&eacute;servant Web Responsive | Wireframe 05</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --night: #0F172A;
+    --night-light: #1E293B;
+    --night-lighter: #273548;
+    --blue: #3B82F6;
+    --blue-dim: rgba(59,130,246,.15);
+    --blue-glow: rgba(59,130,246,.30);
+    --white: #FFFFFF;
+    --steel: #64748B;
+    --steel-light: #94A3B8;
+    --green: #22C55E;
+    --green-dim: rgba(34,197,94,.15);
+    --amber: #F59E0B;
+    --amber-dim: rgba(245,158,11,.15);
+    --red: #EF4444;
+    --red-dim: rgba(239,68,68,.15);
+    --glass: rgba(30,41,59,.65);
+    --glass-border: rgba(255,255,255,.08);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --radius-xs: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,.25);
+    --transition: .2s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background: #080E1A;
+    color: var(--white);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ══════════════════════════════════════
+     BASE COMPONENTS (from design system)
+     ══════════════════════════════════════ */
+
+  /* ── Cards ── */
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  .card:hover { border-color: rgba(255,255,255,.14); }
+  .card-blue { border-left: 3px solid var(--blue); }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    padding: 12px 22px;
+    width: 100%;
+    box-shadow: 0 2px 16px rgba(59,130,246,.35);
+  }
+  .btn-primary:hover { background: #2563EB; }
+  .btn-outline {
+    background: transparent;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    padding: 10px 18px;
+  }
+  .btn-outline:hover { background: var(--blue-dim); }
+  .btn-ghost {
+    background: var(--night-light);
+    color: var(--steel-light);
+    border: 1px solid var(--glass-border);
+    padding: 10px 18px;
+  }
+  .btn-ghost:hover { color: var(--white); border-color: var(--steel); }
+  .btn-sm { font-size: 12px; padding: 8px 14px; }
+  .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── Utility ── */
+  h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+  h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .text-steel { color: var(--steel); }
+  .text-sm { font-size: 13px; }
+  .text-xs { font-size: 11.5px; }
+  .text-blue { color: var(--blue); }
+  .text-green { color: var(--green); }
+  .text-amber { color: var(--amber); }
+  .text-red { color: var(--red); }
+  .mt-4 { margin-top: 4px; }
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mb-8 { margin-bottom: 8px; }
+  .mb-12 { margin-bottom: 12px; }
+  .mb-16 { margin-bottom: 16px; }
+  .mb-24 { margin-bottom: 24px; }
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-8 { gap: 8px; }
+  .gap-10 { gap: 10px; }
+  .gap-12 { gap: 12px; }
+  .gap-16 { gap: 16px; }
+  .w-full { width: 100%; }
+  .text-center { text-align: center; }
+
+  /* ── Badge ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-green { background: var(--green-dim); color: var(--green); }
+  .badge-amber { background: var(--amber-dim); color: var(--amber); }
+  .badge-red { background: var(--red-dim); color: var(--red); }
+  .badge-blue { background: var(--blue-dim); color: var(--blue); }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: var(--glass-border);
+    margin: 14px 0;
+  }
+
+  /* ── Session list item ── */
+  .session-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 10px;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .session-item:hover { border-color: var(--blue); background: var(--night-lighter); }
+  .session-icon {
+    width: 42px; height: 42px;
+    border-radius: var(--radius-xs);
+    background: var(--blue-dim);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .session-icon svg { width: 20px; height: 20px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .session-info { flex: 1; min-width: 0; }
+  .session-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .session-meta { font-size: 11.5px; color: var(--steel); }
+  .session-right { text-align: right; flex-shrink: 0; }
+  .session-price { font-size: 14px; font-weight: 700; }
+
+  /* ── Step Indicator ── */
+  .steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 24px;
+    padding: 0 4px;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+  .step-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    background: var(--night-lighter);
+    color: var(--steel);
+    border: 2px solid var(--glass-border);
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+  .step.active .step-circle { background: var(--blue); color: var(--white); border-color: var(--blue); box-shadow: 0 0 12px var(--blue-glow); }
+  .step.done .step-circle { background: var(--green); color: var(--white); border-color: var(--green); }
+  .step-line {
+    flex: 1;
+    height: 2px;
+    background: var(--glass-border);
+    border-radius: 2px;
+  }
+  .step.done .step-line { background: var(--green); }
+  .step-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--steel);
+    white-space: nowrap;
+    margin-left: 4px;
+  }
+  .step.active .step-text { color: var(--blue); }
+  .step.done .step-text { color: var(--green); }
+
+  /* ── Form ── */
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--steel-light);
+    margin-bottom: 6px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xs);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+  }
+  .form-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-dim); }
+  .form-input::placeholder { color: var(--steel); }
+  select.form-input { appearance: none; cursor: pointer; }
+  textarea.form-input { resize: vertical; min-height: 80px; }
+
+  /* ── Slot Chips ── */
+  .slot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .slot-chip {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--glass-border);
+    background: var(--night-light);
+    color: var(--steel-light);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .slot-chip:hover { border-color: var(--blue); color: var(--white); }
+  .slot-chip.selected {
+    background: var(--blue-dim);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  /* ── Tab Row ── */
+  .tab-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    background: var(--night-light);
+    border-radius: var(--radius-xs);
+    padding: 3px;
+  }
+  .tab-item {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--steel);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .tab-item.active {
+    background: var(--blue);
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(59,130,246,.3);
+  }
+
+  /* ── Star Rating ── */
+  .star-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .star-rating svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .star-rating .star-filled { fill: var(--amber); stroke: var(--amber); }
+  .star-rating .star-empty { fill: none; stroke: var(--steel); }
+
+  /* ── Calendar Grid ── */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .cal-header {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--steel);
+    text-align: center;
+    padding: 6px 0;
+  }
+  .cal-day {
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--steel-light);
+  }
+  .cal-day:hover { background: var(--night-lighter); color: var(--white); }
+  .cal-day.today { color: var(--blue); font-weight: 700; }
+  .cal-day.selected { background: var(--blue); color: var(--white); font-weight: 700; }
+  .cal-day.disabled { color: var(--night-lighter); cursor: default; }
+  .cal-day.disabled:hover { background: transparent; color: var(--night-lighter); }
+  .cal-day.empty { cursor: default; }
+  .cal-day.empty:hover { background: transparent; }
+
+  /* ── Payment Option ── */
+  .payment-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .payment-option:hover { border-color: var(--blue); }
+  .payment-option.selected {
+    border-color: var(--blue);
+    background: var(--blue-dim);
+  }
+  .payment-radio {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--steel);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+  .payment-option.selected .payment-radio {
+    border-color: var(--blue);
+  }
+  .payment-radio-inner {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: transparent;
+    transition: var(--transition);
+  }
+  .payment-option.selected .payment-radio-inner {
+    background: var(--blue);
+  }
+  .payment-info { flex: 1; }
+  .payment-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .payment-info p { font-size: 11.5px; color: var(--steel); }
+
+  /* ── Checkbox Item ── */
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .checkbox-item:hover { border-color: var(--blue); }
+  .checkbox-item.checked {
+    border-color: var(--blue);
+    background: var(--blue-dim);
+  }
+  .checkbox-box {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    border: 2px solid var(--steel);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+  .checkbox-item.checked .checkbox-box {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  .checkbox-box svg {
+    width: 12px; height: 12px;
+    stroke: var(--white);
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: var(--transition);
+  }
+  .checkbox-item.checked .checkbox-box svg { opacity: 1; }
+  .checkbox-info { flex: 1; }
+  .checkbox-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .checkbox-info p { font-size: 11.5px; color: var(--steel); }
+  .checkbox-price { font-size: 14px; font-weight: 700; flex-shrink: 0; }
+
+  /* ── Success Circle ── */
+  .success-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--green-dim);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 32px rgba(34,197,94,.25);
+  }
+  .success-circle svg {
+    width: 36px; height: 36px;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ── Avatar ── */
+  .avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), #6366F1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; color: var(--white);
+    flex-shrink: 0;
+  }
+  .avatar-lg {
+    width: 48px; height: 48px;
+    font-size: 17px;
+  }
+
+  /* ── Screen Label ── */
+  .screen-label {
+    display: inline-block;
+    margin: 24px 0 6px;
+    padding: 4px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-dim);
+    border-radius: 20px;
+  }
+
+  /* ══════════════════════════════════════
+     WEB-SPECIFIC STYLES
+     ══════════════════════════════════════ */
+
+  /* Web Container */
+  .web-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Top Navbar */
+  .navbar {
+    background: rgba(15,23,42,.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .navbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .navbar-logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .navbar-logo span { color: var(--blue); }
+  .navbar-links {
+    display: flex;
+    gap: 28px;
+  }
+  .navbar-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--steel-light);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+  .navbar-links a:hover, .navbar-links a.active { color: var(--white); }
+  .navbar-cta {
+    padding: 8px 18px;
+    border-radius: var(--radius-xs);
+    background: var(--blue);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .navbar-cta:hover { background: #2563EB; }
+
+  /* Two Column Layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 32px;
+    align-items: start;
+  }
+  .main-col { min-width: 0; }
+  .side-col { position: sticky; top: 80px; }
+
+  /* Screen Navigation for web */
+  .screen-nav-web {
+    display: flex;
+    gap: 8px;
+    padding: 16px 0;
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .screen-nav-web a {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--steel-light);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: var(--transition);
+  }
+  .screen-nav-web a:hover { color: var(--white); background: var(--blue-dim); border-color: var(--blue); }
+
+  /* Hero Cover */
+  .hero-cover {
+    width: 100%;
+    height: 320px;
+    background: linear-gradient(135deg, var(--night-lighter) 0%, var(--night-light) 100%);
+    border-radius: var(--radius);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .hero-cover::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(to top, var(--night), transparent);
+  }
+  .hero-cover-text {
+    position: relative;
+    z-index: 1;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--steel-light);
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--steel);
+    margin-bottom: 20px;
+  }
+  .breadcrumb a { color: var(--blue); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--glass-border);
+    padding: 40px 0;
+    margin-top: 60px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .footer-col h4 { font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: var(--steel);
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: var(--transition);
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    padding: 20px 24px 0;
+    border-top: 1px solid var(--glass-border);
+    font-size: 12px;
+    color: var(--steel);
+    text-align: center;
+  }
+
+  /* App Download Banner */
+  .app-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .app-badge {
+    padding: 10px 24px;
+    border-radius: var(--radius-xs);
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--steel-light);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .app-badge:hover { border-color: var(--blue); color: var(--white); }
+
+  /* Security badges */
+  .security-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .security-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--steel);
+  }
+  .security-badge svg { width: 14px; height: 14px; stroke: var(--green); fill: none; stroke-width: 2; }
+
+  /* Guest mode note */
+  .guest-note {
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--amber-dim);
+    border: 1px solid rgba(245,158,11,.2);
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .guest-note svg { width: 18px; height: 18px; stroke: var(--amber); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .guest-note a { color: var(--blue); text-decoration: underline; margin-left: 4px; }
+
+  /* ── Screen Section ── */
+  .screen-section {
+    padding: 0 0 40px;
+  }
+  .screen-section + .screen-section {
+    border-top: 2px solid var(--glass-border);
+    padding-top: 20px;
+  }
+
+  /* ── Map Placeholder ── */
+  .map-placeholder {
+    width: 100%;
+    height: 180px;
+    background: var(--night-lighter);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--steel);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px dashed var(--glass-border);
+  }
+
+  /* ── Review Item ── */
+  .review-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .review-item:last-child { border-bottom: none; }
+  .review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .review-author-name { font-size: 14px; font-weight: 600; }
+  .review-date { font-size: 11px; color: var(--steel); }
+  .review-text { font-size: 13px; color: var(--steel-light); line-height: 1.5; }
+
+  /* ── Provider badges ── */
+  .provider-badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .provider-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--night-lighter);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--steel-light);
+  }
+
+  /* ── Centered Layout ── */
+  .centered-col {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 0;
+  }
+
+  /* ── Detail Row ── */
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  .detail-row .label { color: var(--steel); }
+  .detail-row .value { font-weight: 600; }
+  .detail-row.total { font-size: 16px; }
+  .detail-row.total .value { color: var(--blue); font-weight: 700; }
+
+  /* ── Button Group ── */
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .btn-group .btn { flex: 1; }
+
+  /* ── Average Rating ── */
+  .avg-rating {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+  }
+  .avg-rating-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .avg-rating-info {
+    font-size: 12px;
+    color: var(--steel);
+  }
+
+  @media (max-width: 768px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+    .side-col {
+      position: static;
+    }
+    .navbar-links { display: none; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .hero-cover { height: 200px; border-radius: var(--radius-sm); }
+    .steps .step-text { display: none; }
+    .security-badges { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     NAVBAR (repeated per screen for standalone sections)
+     ══════════════════════════════════════════════════════════════ -->
+
+<!-- Screen Navigation -->
+<div class="web-container">
+  <nav class="screen-nav-web">
+    <a href="#screen1">1 &mdash; Page Session</a>
+    <a href="#screen2">2 &mdash; S&eacute;lection Cr&eacute;neau</a>
+    <a href="#screen3">3 &mdash; Formulaire</a>
+    <a href="#screen4">4 &mdash; Paiement</a>
+    <a href="#screen5">5 &mdash; Confirmation</a>
+  </nav>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SCREEN 1 — Page Session Web (spec #27)
+     ════════════════════════════════════════════════════════════════════ -->
+<section class="screen-section" id="screen1">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">Book<span>Me</span></a>
+      <div class="navbar-links">
+        <a href="#" class="active">Accueil</a>
+        <a href="#">Explorer</a>
+        <a href="#">Comment &ccedil;a marche</a>
+      </div>
+      <a href="#" class="navbar-cta">T&eacute;l&eacute;charger l&rsquo;app</a>
+    </div>
+  </nav>
+
+  <div class="web-container" style="padding-top: 24px;">
+    <span class="screen-label">Screen 1 / 5 &mdash; Page Session Web</span>
+
+    <!-- Hero Cover -->
+    <div class="hero-cover">
+      <span class="hero-cover-text">Image de couverture &mdash; Salon Beaut&eacute; Fatou</span>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="two-col">
+
+      <!-- LEFT — Main Content -->
+      <div class="main-col">
+
+        <!-- Creator Info -->
+        <div class="flex items-center gap-16 mb-24">
+          <div class="avatar avatar-lg">BF</div>
+          <div>
+            <h2 style="margin-bottom: 6px;">Salon Beaut&eacute; Fatou</h2>
+            <div class="flex items-center gap-10">
+              <span class="badge badge-blue">Beaut&eacute;</span>
+              <div class="flex items-center gap-8">
+                <div class="star-rating">
+                  <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <span class="text-sm text-steel">4.8 (32 avis)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <p class="text-sm mb-24" style="color: var(--steel-light); line-height: 1.7;">
+          Salon de beaut&eacute; professionnel situ&eacute; au c&oelig;ur de Dakar. Sp&eacute;cialis&eacute; dans les coupes, brushings et soins capillaires pour femmes. Plus de 5 ans d&rsquo;exp&eacute;rience au service de votre beaut&eacute;. Nous utilisons des produits de qualit&eacute; et offrons un cadre chaleureux et accueillant.
+        </p>
+
+        <!-- Services propos&eacute;s -->
+        <h3 class="mt-16">Services propos&eacute;s</h3>
+        <div class="session-item">
+          <div class="session-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+          </div>
+          <div class="session-info">
+            <h4>Coupe simple</h4>
+            <div class="session-meta">30 min</div>
+          </div>
+          <div class="session-right">
+            <div class="session-price">3 000 F</div>
+          </div>
+        </div>
+        <div class="session-item">
+          <div class="session-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+          </div>
+          <div class="session-info">
+            <h4>Coupe + Brushing</h4>
+            <div class="session-meta">45 min</div>
+          </div>
+          <div class="session-right">
+            <div class="session-price">5 000 F</div>
+          </div>
+        </div>
+        <div class="session-item">
+          <div class="session-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+          </div>
+          <div class="session-info">
+            <h4>Brushing seul</h4>
+            <div class="session-meta">20 min</div>
+          </div>
+          <div class="session-right">
+            <div class="session-price">2 000 F</div>
+          </div>
+        </div>
+
+        <!-- Horaires disponibles -->
+        <h3 class="mt-24">Horaires disponibles</h3>
+        <div class="slot-grid mb-24">
+          <div class="slot-chip">09:00</div>
+          <div class="slot-chip">09:30</div>
+          <div class="slot-chip selected">10:00</div>
+          <div class="slot-chip">10:30</div>
+          <div class="slot-chip">11:00</div>
+          <div class="slot-chip">14:00</div>
+          <div class="slot-chip">14:30</div>
+          <div class="slot-chip">15:00</div>
+          <div class="slot-chip">15:30</div>
+          <div class="slot-chip">16:00</div>
+        </div>
+
+        <!-- Avis clients -->
+        <h3 class="mt-24">Avis clients (32)</h3>
+
+        <div class="avg-rating">
+          <div class="avg-rating-number">4.8</div>
+          <div>
+            <div class="star-rating" style="margin-bottom: 4px;">
+              <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="avg-rating-info">Bas&eacute; sur 32 avis</div>
+          </div>
+        </div>
+
+        <!-- Review 1 -->
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-author">
+              <div class="avatar" style="width:32px;height:32px;font-size:12px;">AB</div>
+              <span class="review-author-name">Aminata Bamba</span>
+            </div>
+            <span class="review-date">12 mars 2026</span>
+          </div>
+          <div class="star-rating mb-8">
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="review-text">Excellent service, tr&egrave;s professionnelle !</p>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-author">
+              <div class="avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,var(--green),#059669);">OS</div>
+              <span class="review-author-name">Ousmane Sow</span>
+            </div>
+            <span class="review-date">8 mars 2026</span>
+          </div>
+          <div class="star-rating mb-8">
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-empty" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="review-text">Bon travail, je recommande.</p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-author">
+              <div class="avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,var(--amber),#D97706);">IK</div>
+              <span class="review-author-name">Ibrahim Keita</span>
+            </div>
+            <span class="review-date">5 mars 2026</span>
+          </div>
+          <div class="star-rating mb-8">
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24"><polygon class="star-filled" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="review-text">Toujours satisfait, c&rsquo;est ma coiffeuse attitr&eacute;e.</p>
+        </div>
+
+        <!-- Localisation -->
+        <h3 class="mt-24">Localisation</h3>
+        <div class="card">
+          <p class="text-sm mb-12" style="color: var(--steel-light);">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--blue);fill:none;stroke-width:2;vertical-align:middle;margin-right:6px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Dakar, Medina &mdash; Rue 12 x Corniche
+          </p>
+          <div class="map-placeholder">
+            <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--steel);fill:none;stroke-width:1.5;margin-right:8px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Carte &mdash; Aper&ccedil;u Google Maps
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT — Sidebar -->
+      <div class="side-col">
+        <div class="card card-blue">
+          <h3 style="margin-bottom: 16px;">R&eacute;server cette session</h3>
+
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-input" value="2026-03-20">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Cr&eacute;neau</label>
+            <select class="form-input">
+              <option>10:00</option>
+              <option>10:30</option>
+              <option>11:00</option>
+              <option>14:00</option>
+              <option>14:30</option>
+            </select>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="flex justify-between items-center mb-16">
+            <span class="text-sm text-steel">&Agrave; partir de</span>
+            <span style="font-size: 20px; font-weight: 700; color: var(--blue);">2 000 F</span>
+          </div>
+
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            R&eacute;server maintenant
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SCREEN 2 — S&eacute;lection Cr&eacute;neau Web (spec #28)
+     ════════════════════════════════════════════════════════════════════ -->
+<section class="screen-section" id="screen2">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">Book<span>Me</span></a>
+      <div class="navbar-links">
+        <a href="#">Accueil</a>
+        <a href="#">Explorer</a>
+        <a href="#">Comment &ccedil;a marche</a>
+      </div>
+      <a href="#" class="navbar-cta">T&eacute;l&eacute;charger l&rsquo;app</a>
+    </div>
+  </nav>
+
+  <div class="web-container" style="padding-top: 24px;">
+    <span class="screen-label">Screen 2 / 5 &mdash; S&eacute;lection Cr&eacute;neau</span>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb mt-16">
+      <a href="#">Salon Beaut&eacute; Fatou</a>
+      <span>/</span>
+      <span>R&eacute;servation</span>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="two-col">
+
+      <!-- LEFT -->
+      <div class="main-col">
+
+        <!-- Step Indicator -->
+        <div class="steps">
+          <div class="step active">
+            <div class="step-circle">1</div>
+            <span class="step-text">Service</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step">
+            <div class="step-circle">2</div>
+            <span class="step-text">Cr&eacute;neau</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step">
+            <div class="step-circle">3</div>
+            <span class="step-text">Infos</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step">
+            <div class="step-circle">4</div>
+            <span class="step-text">Paiement</span>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <h3>Choisissez vos services</h3>
+
+        <div class="checkbox-item checked">
+          <div class="checkbox-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checkbox-info">
+            <h4>Coupe simple</h4>
+            <p>30 min</p>
+          </div>
+          <div class="checkbox-price">3 000 F</div>
+        </div>
+
+        <div class="checkbox-item checked">
+          <div class="checkbox-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checkbox-info">
+            <h4>Coupe + Brushing</h4>
+            <p>45 min</p>
+          </div>
+          <div class="checkbox-price">5 000 F</div>
+        </div>
+
+        <div class="checkbox-item">
+          <div class="checkbox-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checkbox-info">
+            <h4>Brushing seul</h4>
+            <p>20 min</p>
+          </div>
+          <div class="checkbox-price">2 000 F</div>
+        </div>
+
+        <!-- Calendar -->
+        <h3 class="mt-24">S&eacute;lectionnez une date</h3>
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="flex justify-between items-center mb-16">
+            <span class="text-sm text-steel">&larr;</span>
+            <span style="font-weight: 600;">Mars 2026</span>
+            <span class="text-sm text-steel">&rarr;</span>
+          </div>
+          <div class="calendar-grid">
+            <div class="cal-header">Lun</div>
+            <div class="cal-header">Mar</div>
+            <div class="cal-header">Mer</div>
+            <div class="cal-header">Jeu</div>
+            <div class="cal-header">Ven</div>
+            <div class="cal-header">Sam</div>
+            <div class="cal-header">Dim</div>
+            <!-- Row 1 -->
+            <div class="cal-day empty"></div>
+            <div class="cal-day empty"></div>
+            <div class="cal-day empty"></div>
+            <div class="cal-day empty"></div>
+            <div class="cal-day empty"></div>
+            <div class="cal-day empty"></div>
+            <div class="cal-day disabled">1</div>
+            <!-- Row 2 -->
+            <div class="cal-day disabled">2</div>
+            <div class="cal-day disabled">3</div>
+            <div class="cal-day disabled">4</div>
+            <div class="cal-day disabled">5</div>
+            <div class="cal-day disabled">6</div>
+            <div class="cal-day disabled">7</div>
+            <div class="cal-day disabled">8</div>
+            <!-- Row 3 -->
+            <div class="cal-day disabled">9</div>
+            <div class="cal-day disabled">10</div>
+            <div class="cal-day disabled">11</div>
+            <div class="cal-day disabled">12</div>
+            <div class="cal-day disabled">13</div>
+            <div class="cal-day today">14</div>
+            <div class="cal-day">15</div>
+            <!-- Row 4 -->
+            <div class="cal-day">16</div>
+            <div class="cal-day">17</div>
+            <div class="cal-day">18</div>
+            <div class="cal-day">19</div>
+            <div class="cal-day selected">20</div>
+            <div class="cal-day">21</div>
+            <div class="cal-day">22</div>
+            <!-- Row 5 -->
+            <div class="cal-day">23</div>
+            <div class="cal-day">24</div>
+            <div class="cal-day">25</div>
+            <div class="cal-day">26</div>
+            <div class="cal-day">27</div>
+            <div class="cal-day">28</div>
+            <div class="cal-day">29</div>
+            <!-- Row 6 -->
+            <div class="cal-day">30</div>
+            <div class="cal-day">31</div>
+          </div>
+        </div>
+
+        <!-- Cr&eacute;neaux -->
+        <h3>Choisissez un cr&eacute;neau</h3>
+        <div class="slot-grid mb-24">
+          <div class="slot-chip">09:00</div>
+          <div class="slot-chip">09:30</div>
+          <div class="slot-chip selected">10:00</div>
+          <div class="slot-chip">10:30</div>
+          <div class="slot-chip">11:00</div>
+          <div class="slot-chip">14:00</div>
+          <div class="slot-chip">14:30</div>
+          <div class="slot-chip">15:00</div>
+          <div class="slot-chip">15:30</div>
+          <div class="slot-chip">16:00</div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT — Sidebar Recap -->
+      <div class="side-col">
+        <div class="card card-blue">
+          <h3 style="margin-bottom: 16px;">R&eacute;capitulatif</h3>
+
+          <div class="detail-row">
+            <span class="label">Coupe simple</span>
+            <span class="value">3 000 F</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Coupe + Brushing</span>
+            <span class="value">5 000 F</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="detail-row">
+            <span class="label">Date</span>
+            <span class="value">20 mars 2026</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Heure</span>
+            <span class="value">10:00</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Dur&eacute;e totale</span>
+            <span class="value">1h15</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="detail-row" style="font-size: 16px;">
+            <span class="label" style="font-weight: 600;">Sous-total</span>
+            <span class="value" style="color: var(--blue); font-size: 18px;">9 000 F</span>
+          </div>
+
+          <button class="btn btn-primary mt-16">Continuer</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SCREEN 3 — Formulaire R&eacute;servation Web (spec #29)
+     ════════════════════════════════════════════════════════════════════ -->
+<section class="screen-section" id="screen3">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">Book<span>Me</span></a>
+      <div class="navbar-links">
+        <a href="#">Accueil</a>
+        <a href="#">Explorer</a>
+        <a href="#">Comment &ccedil;a marche</a>
+      </div>
+      <a href="#" class="navbar-cta">T&eacute;l&eacute;charger l&rsquo;app</a>
+    </div>
+  </nav>
+
+  <div class="web-container" style="padding-top: 24px;">
+    <span class="screen-label">Screen 3 / 5 &mdash; Formulaire R&eacute;servation</span>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb mt-16">
+      <a href="#">Salon Beaut&eacute; Fatou</a>
+      <span>/</span>
+      <a href="#">R&eacute;servation</a>
+      <span>/</span>
+      <span>Informations</span>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="two-col">
+
+      <!-- LEFT -->
+      <div class="main-col">
+
+        <!-- Step Indicator -->
+        <div class="steps">
+          <div class="step done">
+            <div class="step-circle">
+              <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--white);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="step-text">Service</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step done">
+            <div class="step-circle">
+              <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--white);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="step-text">Cr&eacute;neau</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step active">
+            <div class="step-circle">3</div>
+            <span class="step-text">Infos</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step">
+            <div class="step-circle">4</div>
+            <span class="step-text">Paiement</span>
+          </div>
+        </div>
+
+        <!-- Guest Note -->
+        <div class="guest-note">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Continuez sans compte ou connectez-vous pour retrouver vos r&eacute;servations.
+          <a href="#">Se connecter</a>
+        </div>
+
+        <!-- Form -->
+        <div class="form-group">
+          <label class="form-label">Nom complet</label>
+          <input type="text" class="form-input" placeholder="Ex: Aminata Diallo" value="Aminata Diallo">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">T&eacute;l&eacute;phone</label>
+          <input type="tel" class="form-input" placeholder="+221 7X XXX XX XX" value="+221 77 123 45 67">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email <span class="text-steel">(optionnel)</span></label>
+          <input type="email" class="form-input" placeholder="votre@email.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-input" placeholder="Pr&eacute;cisions pour le prestataire..."></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-ghost">
+            <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Retour
+          </button>
+          <button class="btn btn-primary" style="flex: 2;">Continuer vers le paiement</button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT — Sidebar Recap -->
+      <div class="side-col">
+        <div class="card card-blue">
+          <h3 style="margin-bottom: 16px;">R&eacute;capitulatif</h3>
+
+          <div class="detail-row">
+            <span class="label">Services</span>
+            <span class="value">2 s&eacute;lectionn&eacute;s</span>
+          </div>
+          <div class="detail-row">
+            <span class="label" style="padding-left: 12px; font-size: 12px;">Coupe simple</span>
+            <span class="value" style="font-size: 12px;">3 000 F</span>
+          </div>
+          <div class="detail-row">
+            <span class="label" style="padding-left: 12px; font-size: 12px;">Coupe + Brushing</span>
+            <span class="value" style="font-size: 12px;">5 000 F</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="detail-row">
+            <span class="label">Date</span>
+            <span class="value">20 mars 2026</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Cr&eacute;neau</span>
+            <span class="value">10:00</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Dur&eacute;e</span>
+            <span class="value">1h15</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="detail-row" style="font-size: 16px;">
+            <span class="label" style="font-weight: 600;">Sous-total</span>
+            <span class="value" style="color: var(--blue); font-size: 18px;">9 000 F</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SCREEN 4 — Paiement Web (spec #30)
+     ════════════════════════════════════════════════════════════════════ -->
+<section class="screen-section" id="screen4">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">Book<span>Me</span></a>
+      <div class="navbar-links">
+        <a href="#">Accueil</a>
+        <a href="#">Explorer</a>
+        <a href="#">Comment &ccedil;a marche</a>
+      </div>
+      <a href="#" class="navbar-cta">T&eacute;l&eacute;charger l&rsquo;app</a>
+    </div>
+  </nav>
+
+  <div class="web-container" style="padding-top: 24px;">
+    <span class="screen-label">Screen 4 / 5 &mdash; Paiement</span>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb mt-16">
+      <a href="#">Salon Beaut&eacute; Fatou</a>
+      <span>/</span>
+      <a href="#">R&eacute;servation</a>
+      <span>/</span>
+      <span>Paiement</span>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="two-col">
+
+      <!-- LEFT -->
+      <div class="main-col">
+
+        <!-- Step Indicator -->
+        <div class="steps">
+          <div class="step done">
+            <div class="step-circle">
+              <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--white);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="step-text">Service</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step done">
+            <div class="step-circle">
+              <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--white);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="step-text">Cr&eacute;neau</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step done">
+            <div class="step-circle">
+              <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--white);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="step-text">Infos</span>
+            <div class="step-line"></div>
+          </div>
+          <div class="step active">
+            <div class="step-circle">4</div>
+            <span class="step-text">Paiement</span>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <h3>Mode de paiement</h3>
+
+        <div class="payment-option selected">
+          <div class="payment-radio">
+            <div class="payment-radio-inner"></div>
+          </div>
+          <div class="payment-info">
+            <h4>Mobile Money</h4>
+            <p>Payez avec votre portefeuille mobile</p>
+            <div class="provider-badges">
+              <span class="provider-badge" style="color: #F90;">Orange Money</span>
+              <span class="provider-badge" style="color: #FC0;">MTN MoMo</span>
+              <span class="provider-badge" style="color: var(--blue);">Wave</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-option">
+          <div class="payment-radio">
+            <div class="payment-radio-inner"></div>
+          </div>
+          <div class="payment-info">
+            <h4>Carte bancaire</h4>
+            <p>Visa, Mastercard</p>
+          </div>
+        </div>
+
+        <!-- Phone input -->
+        <div class="form-group mt-24">
+          <label class="form-label">Num&eacute;ro de t&eacute;l&eacute;phone</label>
+          <input type="tel" class="form-input" placeholder="+221 7X XXX XX XX" value="+221 77 123 45 67">
+        </div>
+
+        <!-- Security Badges -->
+        <div class="security-badges mt-24">
+          <div class="security-badge">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Paiement s&eacute;curis&eacute;
+          </div>
+          <div class="security-badge">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Donn&eacute;es chiffr&eacute;es SSL
+          </div>
+          <div class="security-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Protection acheteur
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT — Sidebar Recap -->
+      <div class="side-col">
+        <div class="card card-blue">
+          <h3 style="margin-bottom: 16px;">R&eacute;capitulatif</h3>
+
+          <div class="detail-row">
+            <span class="label">Services</span>
+            <span class="value">2 s&eacute;lectionn&eacute;s</span>
+          </div>
+          <div class="detail-row">
+            <span class="label" style="padding-left: 12px; font-size: 12px;">Coupe simple</span>
+            <span class="value" style="font-size: 12px;">3 000 F</span>
+          </div>
+          <div class="detail-row">
+            <span class="label" style="padding-left: 12px; font-size: 12px;">Coupe + Brushing</span>
+            <span class="value" style="font-size: 12px;">5 000 F</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="detail-row">
+            <span class="label">Date</span>
+            <span class="value">20 mars 2026</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Cr&eacute;neau</span>
+            <span class="value">10:00</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="detail-row">
+            <span class="label">Sous-total</span>
+            <span class="value">9 000 F</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Frais BookMe (5%)</span>
+            <span class="value">450 F</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="detail-row total">
+            <span class="label" style="font-weight: 700;">Total</span>
+            <span class="value">9 450 F</span>
+          </div>
+
+          <button class="btn btn-primary mt-16">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Confirmer et payer
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SCREEN 5 — Confirmation Web (spec #31)
+     ════════════════════════════════════════════════════════════════════ -->
+<section class="screen-section" id="screen5">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">Book<span>Me</span></a>
+      <div class="navbar-links">
+        <a href="#">Accueil</a>
+        <a href="#">Explorer</a>
+        <a href="#">Comment &ccedil;a marche</a>
+      </div>
+      <a href="#" class="navbar-cta">T&eacute;l&eacute;charger l&rsquo;app</a>
+    </div>
+  </nav>
+
+  <div class="web-container">
+    <span class="screen-label">Screen 5 / 5 &mdash; Confirmation</span>
+
+    <!-- Centered Content -->
+    <div class="centered-col">
+
+      <!-- Success Circle -->
+      <div class="success-circle" style="margin-top: 20px;">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+
+      <h2 class="text-center" style="font-size: 24px; margin-bottom: 12px;">R&eacute;servation confirm&eacute;e !</h2>
+
+      <div class="text-center mb-24">
+        <span class="badge badge-blue" style="font-size: 13px; padding: 5px 14px;">REF-BM-2026-0847</span>
+      </div>
+
+      <!-- Recap Card -->
+      <div class="card card-blue">
+        <h3 style="margin-bottom: 16px;">D&eacute;tails de la r&eacute;servation</h3>
+
+        <div class="detail-row">
+          <span class="label">Service</span>
+          <span class="value">Coupe simple, Coupe + Brushing</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Cr&eacute;ateur</span>
+          <span class="value">Salon Beaut&eacute; Fatou</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Date</span>
+          <span class="value">20 mars 2026</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Heure</span>
+          <span class="value">10:00</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Dur&eacute;e</span>
+          <span class="value">1h15</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Lieu</span>
+          <span class="value">Dakar, Medina</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="detail-row">
+          <span class="label">Montant</span>
+          <span class="value" style="color: var(--blue); font-weight: 700;">9 450 F</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Paiement</span>
+          <span class="value">Orange Money</span>
+        </div>
+      </div>
+
+      <!-- App Download Banner -->
+      <div class="card text-center" style="margin-top: 24px;">
+        <p class="text-sm mb-16" style="color: var(--steel-light);">T&eacute;l&eacute;charger l&rsquo;app BookMe pour g&eacute;rer vos r&eacute;servations</p>
+        <div class="app-banner">
+          <div class="app-badge">App Store</div>
+          <div class="app-badge">Google Play</div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <button class="btn btn-primary mt-24">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Retour &agrave; l&rsquo;accueil
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>BookMe</h4>
+        <a href="#">&Agrave; propos</a>
+        <a href="#">Comment &ccedil;a marche</a>
+        <a href="#">Tarifs</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Cat&eacute;gories</h4>
+        <a href="#">Beaut&eacute;</a>
+        <a href="#">M&eacute;dical</a>
+        <a href="#">Restauration</a>
+        <a href="#">Sport</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Centre d&rsquo;aide</a>
+        <a href="#">Contact</a>
+        <a href="#">Conditions</a>
+        <a href="#">Confidentialit&eacute;</a>
+      </div>
+      <div class="footer-col">
+        <h4>Suivez-nous</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 BookMe. Tous droits r&eacute;serv&eacute;s.
+    </div>
+  </footer>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookMe — Creator Journey | Corporate Premium v2 Wireframe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --night: #0F172A;
+    --night-light: #1E293B;
+    --night-lighter: #273548;
+    --blue: #3B82F6;
+    --blue-dim: rgba(59,130,246,.15);
+    --blue-glow: rgba(59,130,246,.30);
+    --white: #FFFFFF;
+    --steel: #64748B;
+    --steel-light: #94A3B8;
+    --green: #22C55E;
+    --green-dim: rgba(34,197,94,.15);
+    --amber: #F59E0B;
+    --amber-dim: rgba(245,158,11,.15);
+    --red: #EF4444;
+    --red-dim: rgba(239,68,68,.15);
+    --glass: rgba(30,41,59,.65);
+    --glass-border: rgba(255,255,255,.08);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --radius-xs: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,.25);
+    --transition: .2s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background: #080E1A;
+    color: var(--white);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Phone Frame ── */
+  .phone-frame {
+    max-width: 430px;
+    margin: 0 auto;
+    background: var(--night);
+    min-height: 100vh;
+    position: relative;
+    border-left: 1px solid var(--glass-border);
+    border-right: 1px solid var(--glass-border);
+  }
+
+  /* ── Sticky Screen Nav ── */
+  .screen-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,23,42,.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 10px 16px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .screen-nav::-webkit-scrollbar { display: none; }
+  .screen-nav a {
+    flex-shrink: 0;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--steel-light);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .screen-nav a:hover,
+  .screen-nav a:focus {
+    color: var(--white);
+    background: var(--blue-dim);
+    border-color: var(--blue);
+  }
+
+  /* ── Section / Screen ── */
+  .screen {
+    padding: 0 16px 32px;
+  }
+  .screen + .screen {
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .screen-label {
+    display: inline-block;
+    margin: 24px 0 6px;
+    padding: 4px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-dim);
+    border-radius: 20px;
+  }
+
+  /* ── Top Bar ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0 14px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), #6366F1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; color: var(--white);
+  }
+  .topbar-greeting { font-size: 13px; color: var(--steel-light); }
+  .topbar-greeting strong { display: block; font-size: 17px; color: var(--white); font-weight: 700; }
+  .topbar-right { display: flex; gap: 10px; }
+  .icon-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .icon-btn:hover { background: var(--night-lighter); border-color: var(--blue); }
+  .icon-btn svg { width: 18px; height: 18px; stroke: var(--steel-light); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  .card:hover { border-color: rgba(255,255,255,.14); }
+  .card-blue { border-left: 3px solid var(--blue); }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    padding: 12px 22px;
+    width: 100%;
+    box-shadow: 0 2px 16px rgba(59,130,246,.35);
+  }
+  .btn-primary:hover { background: #2563EB; }
+  .btn-outline {
+    background: transparent;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    padding: 10px 18px;
+  }
+  .btn-outline:hover { background: var(--blue-dim); }
+  .btn-ghost {
+    background: var(--night-light);
+    color: var(--steel-light);
+    border: 1px solid var(--glass-border);
+    padding: 10px 18px;
+  }
+  .btn-ghost:hover { color: var(--white); border-color: var(--steel); }
+  .btn-sm { font-size: 12px; padding: 8px 14px; }
+  .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── Utility ── */
+  h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+  h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .text-steel { color: var(--steel); }
+  .text-sm { font-size: 13px; }
+  .text-xs { font-size: 11.5px; }
+  .text-blue { color: var(--blue); }
+  .text-green { color: var(--green); }
+  .text-amber { color: var(--amber); }
+  .text-red { color: var(--red); }
+  .mt-4 { margin-top: 4px; }
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .mb-12 { margin-bottom: 12px; }
+  .mb-16 { margin-bottom: 16px; }
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-8 { gap: 8px; }
+  .gap-10 { gap: 10px; }
+  .gap-12 { gap: 12px; }
+  .w-full { width: 100%; }
+
+  /* ── Badge ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-green { background: var(--green-dim); color: var(--green); }
+  .badge-amber { background: var(--amber-dim); color: var(--amber); }
+  .badge-red { background: var(--red-dim); color: var(--red); }
+  .badge-blue { background: var(--blue-dim); color: var(--blue); }
+
+  /* ── Stat Card ── */
+  .stat { text-align: center; flex: 1; }
+  .stat-value { font-size: 22px; font-weight: 700; }
+  .stat-label { font-size: 11px; color: var(--steel); margin-top: 2px; }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: var(--glass-border);
+    margin: 14px 0;
+  }
+
+  /* ── Session list item ── */
+  .session-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 10px;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .session-item:hover { border-color: var(--blue); background: var(--night-lighter); }
+  .session-icon {
+    width: 42px; height: 42px;
+    border-radius: var(--radius-xs);
+    background: var(--blue-dim);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .session-icon svg { width: 20px; height: 20px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .session-info { flex: 1; min-width: 0; }
+  .session-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .session-meta { font-size: 11.5px; color: var(--steel); }
+  .session-right { text-align: right; flex-shrink: 0; }
+  .session-price { font-size: 14px; font-weight: 700; }
+
+  /* ── Step Indicator ── */
+  .steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 24px;
+    padding: 0 4px;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+  .step-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    background: var(--night-lighter);
+    color: var(--steel);
+    border: 2px solid var(--glass-border);
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+  .step.active .step-circle { background: var(--blue); color: var(--white); border-color: var(--blue); box-shadow: 0 0 12px var(--blue-glow); }
+  .step.done .step-circle { background: var(--green); color: var(--white); border-color: var(--green); }
+  .step-line {
+    flex: 1;
+    height: 2px;
+    background: var(--glass-border);
+    border-radius: 2px;
+  }
+  .step.done .step-line { background: var(--green); }
+  .step-text {
+    display: none;
+  }
+
+  /* ── Form ── */
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--steel-light);
+    margin-bottom: 6px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xs);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+  }
+  .form-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-dim); }
+  .form-input::placeholder { color: var(--steel); }
+  select.form-input { appearance: none; cursor: pointer; }
+  textarea.form-input { resize: vertical; min-height: 80px; }
+
+  /* ── Charts (CSS) ── */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 120px;
+    padding-top: 10px;
+  }
+  .bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(to top, var(--blue), #6366F1);
+    min-height: 4px;
+    transition: height .5s ease;
+    position: relative;
+  }
+  .bar:hover { opacity: .85; }
+  .bar-label {
+    font-size: 10px;
+    color: var(--steel);
+    white-space: nowrap;
+  }
+
+  /* Donut chart */
+  .donut-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .donut-wrap {
+    position: relative;
+    width: 100px;
+    height: 100px;
+  }
+  .donut-wrap svg { transform: rotate(-90deg); }
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .donut-center span { font-size: 10px; color: var(--steel); font-weight: 500; }
+  .donut-legend { display: flex; flex-direction: column; gap: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── Share Buttons ── */
+  .share-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .share-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    color: var(--steel-light);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+  }
+  .share-btn:hover { border-color: var(--blue); color: var(--white); }
+  .share-btn svg { width: 22px; height: 22px; }
+
+  /* ── Transaction List ── */
+  .tx-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .tx-item:last-child { border-bottom: none; }
+  .tx-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .tx-icon svg { width: 16px; height: 16px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tx-icon.income { background: var(--green-dim); }
+  .tx-icon.income svg { stroke: var(--green); }
+  .tx-icon.payout { background: var(--blue-dim); }
+  .tx-icon.payout svg { stroke: var(--blue); }
+  .tx-info { flex: 1; }
+  .tx-info h4 { font-size: 13px; font-weight: 600; }
+  .tx-info p { font-size: 11px; color: var(--steel); margin-top: 1px; }
+  .tx-amount { font-size: 14px; font-weight: 700; text-align: right; }
+
+  /* ── QR Placeholder ── */
+  .qr-placeholder {
+    width: 140px;
+    height: 140px;
+    background: var(--white);
+    border-radius: var(--radius-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .qr-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    background:
+      repeating-linear-gradient(0deg, #0F172A 0px, #0F172A 6px, transparent 6px, transparent 10px),
+      repeating-linear-gradient(90deg, #0F172A 0px, #0F172A 6px, transparent 6px, transparent 10px);
+    opacity: .7;
+    border-radius: 2px;
+  }
+
+  /* ── Slot Chips ── */
+  .slot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .slot-chip {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--glass-border);
+    background: var(--night-light);
+    color: var(--steel-light);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .slot-chip.selected {
+    background: var(--blue-dim);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  /* ── Progress bar ── */
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: var(--night-lighter);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--blue), #6366F1);
+    transition: width .6s ease;
+  }
+
+  /* ── Reservation Item ── */
+  .resa-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--night-light);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 8px;
+  }
+  .resa-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--night-lighter);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--steel-light);
+    flex-shrink: 0;
+  }
+  .resa-info { flex: 1; }
+  .resa-info h4 { font-size: 13px; font-weight: 600; }
+  .resa-info p { font-size: 11px; color: var(--steel); margin-top: 1px; }
+  .resa-time { font-size: 12px; font-weight: 600; color: var(--blue); }
+
+  /* ── Tab Bar ── */
+  .tab-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    background: var(--night-light);
+    border-radius: var(--radius-xs);
+    padding: 3px;
+  }
+  .tab-item {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--steel);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .tab-item.active {
+    background: var(--blue);
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(59,130,246,.3);
+  }
+
+  /* ── Bottom Tab Bar ── */
+  .bottom-tabbar {
+    display: flex;
+    align-items: stretch;
+    background: rgba(15,23,42,.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    border-radius: 20px 20px 0 0;
+    padding: 6px 8px 10px;
+    margin: 24px -16px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .bottom-tabbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    background: var(--steel);
+    border-radius: 2px;
+    opacity: .4;
+  }
+  .btab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 4px 4px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: 12px;
+    position: relative;
+  }
+  .btab svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--steel);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: var(--transition);
+  }
+  .btab-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--steel);
+    transition: var(--transition);
+  }
+  .btab.active svg { stroke: var(--blue); }
+  .btab.active .btab-label { color: var(--blue); }
+  .btab.active::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 8px var(--blue);
+  }
+  .btab:hover svg { stroke: var(--steel-light); }
+  .btab:hover .btab-label { color: var(--steel-light); }
+  .btab.active:hover svg { stroke: var(--blue); }
+  .btab.active:hover .btab-label { color: var(--blue); }
+
+  /* Add button in center of tab bar */
+  .btab-add {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+  .btab-add-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--blue);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(59,130,246,.4);
+    transition: var(--transition);
+  }
+  .btab-add-btn:hover { background: #2563EB; transform: scale(1.05); }
+  .btab-add-btn svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--white);
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- ── Screen Navigation ── -->
+  <nav class="screen-nav">
+    <a href="#screen1">Accueil</a>
+    <a href="#screen2">Cr&eacute;ation</a>
+    <a href="#screen3">D&eacute;tail</a>
+    <a href="#screen4">Stats</a>
+    <a href="#screen5">Fonds</a>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SCREEN 1 — Accueil Créateur                      -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section class="screen" id="screen1">
+    <span class="screen-label">Screen 1 / 5</span>
+    <h2 style="margin-bottom:0;">Accueil Cr&eacute;ateur</h2>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="avatar">AK</div>
+        <div class="topbar-greeting">
+          Bonjour,
+          <strong>Awa Konat&eacute;</strong>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="icon-btn">
+          <!-- Bell icon -->
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <div class="icon-btn">
+          <!-- Settings icon -->
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="card" style="display:flex; gap:4px; text-align:center;">
+      <div class="stat">
+        <div class="stat-value text-blue">12</div>
+        <div class="stat-label">Sessions</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value text-green">87%</div>
+        <div class="stat-label">Taux rempli.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" style="color:var(--white);">245k</div>
+        <div class="stat-label">FCFA ce mois</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <button class="btn btn-primary mb-16">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Cr&eacute;er une session
+    </button>
+
+    <!-- Today's Reservations -->
+    <h3>R&eacute;servations du jour</h3>
+    <div class="resa-item">
+      <div class="resa-avatar">MT</div>
+      <div class="resa-info">
+        <h4>Moussa Traor&eacute;</h4>
+        <p>Consultation business &mdash; 30 min</p>
+      </div>
+      <div class="resa-time">09:00</div>
+    </div>
+    <div class="resa-item">
+      <div class="resa-avatar">FD</div>
+      <div class="resa-info">
+        <h4>Fatou Diallo</h4>
+        <p>Coaching individuel &mdash; 60 min</p>
+      </div>
+      <div class="resa-time">10:30</div>
+    </div>
+    <div class="resa-item">
+      <div class="resa-avatar">KS</div>
+      <div class="resa-info">
+        <h4>Kofi Sarpong</h4>
+        <p>Mentorat strat&eacute;gie &mdash; 45 min</p>
+      </div>
+      <div class="resa-time">14:00</div>
+    </div>
+
+    <!-- Session List -->
+    <h3 class="mt-16">Mes sessions</h3>
+    <div class="session-item">
+      <div class="session-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="session-info">
+        <h4>Consultation Business</h4>
+        <div class="session-meta">Mar. 15 mars &middot; 8 places</div>
+      </div>
+      <div class="session-right">
+        <div class="session-price">15 000 F</div>
+        <span class="badge badge-green mt-4">Active</span>
+      </div>
+    </div>
+    <div class="session-item">
+      <div class="session-icon" style="background:var(--green-dim);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--green);"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="session-info">
+        <h4>Masterclass Marketing Digital</h4>
+        <div class="session-meta">Sam. 19 mars &middot; 25 places</div>
+      </div>
+      <div class="session-right">
+        <div class="session-price">7 500 F</div>
+        <span class="badge badge-green mt-4">Active</span>
+      </div>
+    </div>
+    <div class="session-item">
+      <div class="session-icon" style="background:var(--amber-dim);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--amber);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="session-info">
+        <h4>Coaching Premium VIP</h4>
+        <div class="session-meta">Lun. 21 mars &middot; 3 places</div>
+      </div>
+      <div class="session-right">
+        <div class="session-price">50 000 F</div>
+        <span class="badge badge-amber mt-4">Brouillon</span>
+      </div>
+    </div>
+    <div class="session-item">
+      <div class="session-icon" style="background:var(--red-dim);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--red);"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      </div>
+      <div class="session-info">
+        <h4>Atelier Design Thinking</h4>
+        <div class="session-meta">Ven. 11 mars &middot; 15 places</div>
+      </div>
+      <div class="session-right">
+        <div class="session-price">10 000 F</div>
+        <span class="badge badge-red mt-4">Termin&eacute;e</span>
+      </div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-tabbar">
+      <div class="btab active">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="btab-label">Accueil</span>
+      </div>
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="btab-label">Sessions</span>
+      </div>
+      <div class="btab-add">
+        <button class="btab-add-btn">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="btab-label">Stats</span>
+      </div>
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <span class="btab-label">Fonds</span>
+      </div>
+    </nav>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SCREEN 2 — Création de Session (multi-étapes)    -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section class="screen" id="screen2">
+    <span class="screen-label">Screen 2 / 5</span>
+    <h2>Cr&eacute;ation de Session</h2>
+
+    <!-- Step indicator -->
+    <div class="steps">
+      <div class="step done">
+        <div class="step-circle">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step active">
+        <div class="step-circle">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step">
+        <div class="step-circle">4</div>
+      </div>
+    </div>
+
+    <!-- Step labels -->
+    <div style="display:flex; justify-content:space-between; margin-top:-16px; margin-bottom:20px; padding:0 2px;">
+      <span class="text-xs text-green" style="width:25%; text-align:center;">Infos</span>
+      <span class="text-xs text-blue" style="width:25%; text-align:center; font-weight:600;">Services</span>
+      <span class="text-xs text-steel" style="width:25%; text-align:center;">Cr&eacute;neaux</span>
+      <span class="text-xs text-steel" style="width:25%; text-align:center;">Config</span>
+    </div>
+
+    <!-- Step 2: Services -->
+    <div class="card card-blue">
+      <h3>&Eacute;tape 2 &mdash; Services propos&eacute;s</h3>
+      <p class="text-sm text-steel mb-16">D&eacute;finissez les services disponibles lors de cette session.</p>
+
+      <!-- Service 1 -->
+      <div style="padding:14px; background:var(--night-light); border-radius:var(--radius-sm); border:1px solid var(--glass-border); margin-bottom:10px;">
+        <div class="flex justify-between items-center mb-12">
+          <span style="font-size:14px; font-weight:600;">Consultation standard</span>
+          <span class="badge badge-green">Actif</span>
+        </div>
+        <div class="flex gap-12" style="flex-wrap:wrap;">
+          <div style="flex:1; min-width:100px;">
+            <div class="form-label">Dur&eacute;e</div>
+            <div class="text-sm" style="font-weight:500;">30 min</div>
+          </div>
+          <div style="flex:1; min-width:100px;">
+            <div class="form-label">Prix</div>
+            <div class="text-sm" style="font-weight:500;">15 000 FCFA</div>
+          </div>
+          <div style="flex:1; min-width:100px;">
+            <div class="form-label">Places max</div>
+            <div class="text-sm" style="font-weight:500;">8</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div style="padding:14px; background:var(--night-light); border-radius:var(--radius-sm); border:1px solid var(--glass-border); margin-bottom:14px;">
+        <div class="flex justify-between items-center mb-12">
+          <span style="font-size:14px; font-weight:600;">Coaching approfondi</span>
+          <span class="badge badge-green">Actif</span>
+        </div>
+        <div class="flex gap-12" style="flex-wrap:wrap;">
+          <div style="flex:1; min-width:100px;">
+            <div class="form-label">Dur&eacute;e</div>
+            <div class="text-sm" style="font-weight:500;">60 min</div>
+          </div>
+          <div style="flex:1; min-width:100px;">
+            <div class="form-label">Prix</div>
+            <div class="text-sm" style="font-weight:500;">25 000 FCFA</div>
+          </div>
+          <div style="flex:1; min-width:100px;">
+            <div class="form-label">Places max</div>
+            <div class="text-sm" style="font-weight:500;">4</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add service button -->
+      <button class="btn btn-outline btn-sm w-full">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Ajouter un service
+      </button>
+    </div>
+
+    <!-- Form preview: Step 1 recap -->
+    <div class="card" style="opacity:.7;">
+      <div class="flex justify-between items-center">
+        <h3 style="margin-bottom:0;">&Eacute;tape 1 &mdash; Informations</h3>
+        <span class="badge badge-green">Compl&eacute;t&eacute;</span>
+      </div>
+      <div class="divider"></div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <div class="form-label">Titre de la session</div>
+        <div class="text-sm">Consultation Business Strat&eacute;gique</div>
+      </div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <div class="form-label">Description</div>
+        <div class="text-sm text-steel">Session de conseil personnalis&eacute; pour entrepreneurs et porteurs de projets.</div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <div class="form-label">Cat&eacute;gorie</div>
+        <div class="text-sm">Business & Consulting</div>
+      </div>
+    </div>
+
+    <!-- Step 3 Preview: Créneaux -->
+    <div class="card" style="opacity:.5;">
+      <h3 style="margin-bottom:0;">&Eacute;tape 3 &mdash; Cr&eacute;neaux horaires</h3>
+      <div class="divider"></div>
+      <p class="text-sm text-steel">S&eacute;lectionnez les cr&eacute;neaux disponibles</p>
+      <div class="slot-grid mt-12">
+        <div class="slot-chip selected">09:00</div>
+        <div class="slot-chip selected">09:30</div>
+        <div class="slot-chip selected">10:00</div>
+        <div class="slot-chip">10:30</div>
+        <div class="slot-chip selected">11:00</div>
+        <div class="slot-chip">11:30</div>
+        <div class="slot-chip selected">14:00</div>
+        <div class="slot-chip selected">14:30</div>
+        <div class="slot-chip">15:00</div>
+        <div class="slot-chip selected">15:30</div>
+      </div>
+    </div>
+
+    <!-- Step 4 Preview: Config -->
+    <div class="card" style="opacity:.5;">
+      <h3 style="margin-bottom:0;">&Eacute;tape 4 &mdash; Configuration</h3>
+      <div class="divider"></div>
+      <div class="form-group">
+        <div class="form-label">Mode de paiement</div>
+        <input type="text" class="form-input" value="Mobile Money (Orange, MTN)" disabled>
+      </div>
+      <div class="form-group">
+        <div class="form-label">Rappels automatiques</div>
+        <input type="text" class="form-input" value="WhatsApp + SMS &mdash; 24h avant" disabled>
+      </div>
+    </div>
+
+    <!-- Nav buttons -->
+    <div class="flex gap-10 mt-16">
+      <button class="btn btn-ghost" style="flex:1;">Retour</button>
+      <button class="btn btn-primary" style="flex:2;">
+        Suivant
+        <svg viewBox="0 0 24 24" style="width:16px; height:16px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SCREEN 3 — Détail Session + Partage              -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section class="screen" id="screen3">
+    <span class="screen-label">Screen 3 / 5</span>
+    <h2>D&eacute;tail de Session</h2>
+
+    <!-- Session Header Card -->
+    <div class="card card-blue">
+      <div class="flex justify-between items-center">
+        <span class="badge badge-green">Active</span>
+        <span class="text-xs text-steel">Cr&eacute;&eacute;e le 10 mars 2026</span>
+      </div>
+      <h3 class="mt-12" style="font-size:18px;">Consultation Business Strat&eacute;gique</h3>
+      <p class="text-sm text-steel mt-4">Session de conseil personnalis&eacute; pour entrepreneurs et porteurs de projets innovants en Afrique de l'Ouest.</p>
+
+      <div class="divider"></div>
+
+      <div class="flex gap-12" style="flex-wrap:wrap;">
+        <div style="flex:1; min-width:80px;">
+          <div class="text-xs text-steel">Date</div>
+          <div class="text-sm" style="font-weight:600; margin-top:2px;">15 mars 2026</div>
+        </div>
+        <div style="flex:1; min-width:80px;">
+          <div class="text-xs text-steel">Horaires</div>
+          <div class="text-sm" style="font-weight:600; margin-top:2px;">09:00 &ndash; 17:00</div>
+        </div>
+        <div style="flex:1; min-width:80px;">
+          <div class="text-xs text-steel">Lieu</div>
+          <div class="text-sm" style="font-weight:600; margin-top:2px;">En ligne</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Fill rate -->
+      <div class="flex justify-between items-center mb-12">
+        <span class="text-sm" style="font-weight:600;">Taux de remplissage</span>
+        <span class="text-sm text-blue" style="font-weight:700;">6 / 8 places</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:75%;"></div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <h3>Services</h3>
+    <div class="session-item">
+      <div class="session-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="session-info">
+        <h4>Consultation standard</h4>
+        <div class="session-meta">30 min &middot; 5 r&eacute;serv&eacute;s</div>
+      </div>
+      <div class="session-right">
+        <div class="session-price">15 000 F</div>
+      </div>
+    </div>
+    <div class="session-item">
+      <div class="session-icon" style="background:var(--green-dim);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--green);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="session-info">
+        <h4>Coaching approfondi</h4>
+        <div class="session-meta">60 min &middot; 1 r&eacute;serv&eacute;</div>
+      </div>
+      <div class="session-right">
+        <div class="session-price">25 000 F</div>
+      </div>
+    </div>
+
+    <!-- Share -->
+    <h3 class="mt-16">Partager la session</h3>
+    <div class="card">
+      <!-- Link -->
+      <div class="form-label">Lien de r&eacute;servation</div>
+      <div class="flex gap-8 mb-16">
+        <input type="text" class="form-input" value="bookme.app/s/awa-consultation" readonly style="font-size:12px; flex:1;">
+        <button class="btn btn-outline btn-sm" style="flex-shrink:0;">
+          <svg viewBox="0 0 24 24" style="width:14px; height:14px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copier
+        </button>
+      </div>
+
+      <!-- QR -->
+      <div class="form-label" style="text-align:center;">Code QR</div>
+      <div class="qr-placeholder mb-16"></div>
+
+      <!-- Share buttons -->
+      <div class="share-grid">
+        <button class="share-btn">
+          <!-- WhatsApp -->
+          <svg viewBox="0 0 24 24" fill="#25D366" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </button>
+        <button class="share-btn">
+          <!-- Link -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Copier lien
+        </button>
+        <button class="share-btn">
+          <!-- Download QR -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--steel-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          T&eacute;l&eacute;charger
+        </button>
+      </div>
+    </div>
+
+    <!-- Recent Bookings on this session -->
+    <h3 class="mt-16">Derni&egrave;res r&eacute;servations</h3>
+    <div class="resa-item">
+      <div class="resa-avatar">MT</div>
+      <div class="resa-info">
+        <h4>Moussa Traor&eacute;</h4>
+        <p>Consultation standard</p>
+      </div>
+      <div class="resa-time">09:00</div>
+    </div>
+    <div class="resa-item">
+      <div class="resa-avatar">FD</div>
+      <div class="resa-info">
+        <h4>Fatou Diallo</h4>
+        <p>Coaching approfondi</p>
+      </div>
+      <div class="resa-time">10:30</div>
+    </div>
+    <div class="resa-item">
+      <div class="resa-avatar">AB</div>
+      <div class="resa-info">
+        <h4>Aminata Bamba</h4>
+        <p>Consultation standard</p>
+      </div>
+      <div class="resa-time">11:00</div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-tabbar">
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="btab-label">Accueil</span>
+      </div>
+      <div class="btab active">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="btab-label">Sessions</span>
+      </div>
+      <div class="btab-add">
+        <button class="btab-add-btn">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="btab-label">Stats</span>
+      </div>
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <span class="btab-label">Fonds</span>
+      </div>
+    </nav>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SCREEN 4 — Dashboard Statistiques                -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section class="screen" id="screen4">
+    <span class="screen-label">Screen 4 / 5</span>
+    <h2>Statistiques</h2>
+
+    <!-- Period selector -->
+    <div class="tab-row">
+      <div class="tab-item">7j</div>
+      <div class="tab-item active">30j</div>
+      <div class="tab-item">90j</div>
+      <div class="tab-item">Tout</div>
+    </div>
+
+    <!-- KPIs -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;">
+      <div class="card" style="text-align:center; margin-bottom:0;">
+        <div class="text-xs text-steel" style="margin-bottom:4px;">Revenus</div>
+        <div style="font-size:22px; font-weight:700;">482 500</div>
+        <div class="text-xs text-steel">FCFA</div>
+        <div class="flex items-center justify-between mt-8" style="justify-content:center; gap:4px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span class="text-xs text-green" style="font-weight:600;">+23%</span>
+        </div>
+      </div>
+      <div class="card" style="text-align:center; margin-bottom:0;">
+        <div class="text-xs text-steel" style="margin-bottom:4px;">R&eacute;servations</div>
+        <div style="font-size:22px; font-weight:700;">38</div>
+        <div class="text-xs text-steel">ce mois</div>
+        <div class="flex items-center justify-between mt-8" style="justify-content:center; gap:4px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span class="text-xs text-green" style="font-weight:600;">+12%</span>
+        </div>
+      </div>
+      <div class="card" style="text-align:center; margin-bottom:0;">
+        <div class="text-xs text-steel" style="margin-bottom:4px;">Taux remplis.</div>
+        <div style="font-size:22px; font-weight:700;">87<span style="font-size:14px;">%</span></div>
+        <div class="text-xs text-steel">moyenne</div>
+        <div class="flex items-center justify-between mt-8" style="justify-content:center; gap:4px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span class="text-xs text-green" style="font-weight:600;">+5%</span>
+        </div>
+      </div>
+      <div class="card" style="text-align:center; margin-bottom:0;">
+        <div class="text-xs text-steel" style="margin-bottom:4px;">Panier moyen</div>
+        <div style="font-size:22px; font-weight:700;">12 700</div>
+        <div class="text-xs text-steel">FCFA</div>
+        <div class="flex items-center justify-between mt-8" style="justify-content:center; gap:4px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+          <span class="text-xs text-red" style="font-weight:600;">-3%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Bar Chart -->
+    <div class="card">
+      <h3>Revenus par semaine</h3>
+      <p class="text-xs text-steel mb-16">Mars 2026 &mdash; en milliers de FCFA</p>
+      <div class="bar-chart">
+        <div class="bar-group">
+          <div class="bar" style="height:45%;"></div>
+          <div class="bar-label">S1</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:72%;"></div>
+          <div class="bar-label">S2</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:88%;"></div>
+          <div class="bar-label">S3</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height:65%;"></div>
+          <div class="bar-label">S4</div>
+        </div>
+      </div>
+      <div class="flex justify-between mt-8">
+        <span class="text-xs text-steel">Min: 85k</span>
+        <span class="text-xs text-steel">Max: 165k</span>
+      </div>
+    </div>
+
+    <!-- Donut Chart: Fill Rate -->
+    <div class="card">
+      <h3>R&eacute;partition par service</h3>
+      <div class="donut-container mt-12">
+        <div class="donut-wrap">
+          <svg width="100" height="100" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--night-lighter)" stroke-width="3.5"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--blue)" stroke-width="3.5"
+              stroke-dasharray="52 88" stroke-dashoffset="0"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#6366F1" stroke-width="3.5"
+              stroke-dasharray="22 88" stroke-dashoffset="-52"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--green)" stroke-width="3.5"
+              stroke-dasharray="14 88" stroke-dashoffset="-74"/>
+          </svg>
+          <div class="donut-center">
+            38
+            <span>total</span>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--blue);"></div>
+            <span>Consultation <strong>59%</strong></span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#6366F1;"></div>
+            <span>Coaching <strong>25%</strong></span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--green);"></div>
+            <span>Masterclass <strong>16%</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily trend (mini chart) -->
+    <div class="card">
+      <h3>Tendance quotidienne</h3>
+      <p class="text-xs text-steel mb-16">R&eacute;servations par jour &mdash; 14 derniers jours</p>
+      <div style="display:flex; align-items:flex-end; gap:4px; height:80px;">
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:30%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:50%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:20%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:65%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:45%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:80%;"></div>
+        <div style="flex:1; background:var(--blue); border-radius:3px 3px 0 0; height:100%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:60%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:75%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:40%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:55%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:90%;"></div>
+        <div style="flex:1; background:var(--blue-dim); border-radius:3px 3px 0 0; height:70%;"></div>
+        <div style="flex:1; background:var(--blue); border-radius:3px 3px 0 0; height:85%;"></div>
+      </div>
+      <div class="flex justify-between mt-8">
+        <span class="text-xs text-steel">1 mar</span>
+        <span class="text-xs text-steel">14 mar</span>
+      </div>
+    </div>
+
+    <!-- Top Sessions -->
+    <div class="card">
+      <h3>Sessions les plus r&eacute;serv&eacute;es</h3>
+      <div style="margin-top:12px;">
+        <div class="flex justify-between items-center" style="padding:8px 0;">
+          <div>
+            <div class="text-sm" style="font-weight:600;">Consultation Business</div>
+            <div class="text-xs text-steel">22 r&eacute;servations</div>
+          </div>
+          <div class="text-sm" style="font-weight:700;">330 000 F</div>
+        </div>
+        <div class="progress-track" style="margin-bottom:12px;">
+          <div class="progress-fill" style="width:92%;"></div>
+        </div>
+        <div class="flex justify-between items-center" style="padding:8px 0;">
+          <div>
+            <div class="text-sm" style="font-weight:600;">Masterclass Marketing</div>
+            <div class="text-xs text-steel">10 r&eacute;servations</div>
+          </div>
+          <div class="text-sm" style="font-weight:700;">75 000 F</div>
+        </div>
+        <div class="progress-track" style="margin-bottom:12px;">
+          <div class="progress-fill" style="width:58%;"></div>
+        </div>
+        <div class="flex justify-between items-center" style="padding:8px 0;">
+          <div>
+            <div class="text-sm" style="font-weight:600;">Coaching Premium VIP</div>
+            <div class="text-xs text-steel">6 r&eacute;servations</div>
+          </div>
+          <div class="text-sm" style="font-weight:700;">300 000 F</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:40%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-tabbar">
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="btab-label">Accueil</span>
+      </div>
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="btab-label">Sessions</span>
+      </div>
+      <div class="btab-add">
+        <button class="btab-add-btn">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <div class="btab active">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="btab-label">Stats</span>
+      </div>
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <span class="btab-label">Fonds</span>
+      </div>
+    </nav>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SCREEN 5 — Gestion des Fonds / Payout            -->
+  <!-- ════════════════════════════════════════════════ -->
+  <section class="screen" id="screen5">
+    <span class="screen-label">Screen 5 / 5</span>
+    <h2>Gestion des Fonds</h2>
+
+    <!-- Balance Card -->
+    <div class="card" style="background:linear-gradient(135deg, #1a2744 0%, #0F172A 100%); border:1px solid var(--blue); position:relative; overflow:hidden;">
+      <!-- Decorative glow -->
+      <div style="position:absolute; top:-40px; right:-40px; width:120px; height:120px; background:radial-gradient(circle, var(--blue-glow) 0%, transparent 70%); pointer-events:none;"></div>
+      <div class="text-xs text-steel" style="margin-bottom:4px;">Solde disponible</div>
+      <div style="font-size:32px; font-weight:700; margin-bottom:2px;">
+        347 500
+        <span style="font-size:16px; font-weight:500; color:var(--steel-light);">FCFA</span>
+      </div>
+      <div class="text-xs text-steel mt-4">Dernier virement : 8 mars 2026</div>
+      <div class="divider"></div>
+      <div class="flex gap-10">
+        <div style="flex:1;">
+          <div class="text-xs text-steel">En attente</div>
+          <div class="text-sm" style="font-weight:700; color:var(--amber); margin-top:2px;">85 000 F</div>
+        </div>
+        <div style="flex:1;">
+          <div class="text-xs text-steel">Total per&ccedil;u</div>
+          <div class="text-sm" style="font-weight:700; color:var(--green); margin-top:2px;">1 245 000 F</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Withdraw CTA -->
+    <button class="btn btn-primary mb-16">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Demander un retrait
+    </button>
+
+    <!-- Withdrawal method -->
+    <div class="card">
+      <h3>Mode de retrait</h3>
+      <div class="session-item" style="margin-bottom:0;">
+        <div class="session-icon" style="background:var(--amber-dim);">
+          <svg viewBox="0 0 24 24" style="stroke:var(--amber);"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="session-info">
+          <h4>Orange Money</h4>
+          <div class="session-meta">+225 07 XX XX 89</div>
+        </div>
+        <div class="session-right">
+          <span class="badge badge-green">V&eacute;rifi&eacute;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payout History -->
+    <h3 class="mt-16">Historique des transactions</h3>
+    <div class="tab-row">
+      <div class="tab-item active">Tout</div>
+      <div class="tab-item">Entr&eacute;es</div>
+      <div class="tab-item">Retraits</div>
+    </div>
+
+    <div class="card">
+      <div class="tx-item">
+        <div class="tx-icon income">
+          <svg viewBox="0 0 24 24"><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div class="tx-info">
+          <h4>R&eacute;servation &mdash; Moussa T.</h4>
+          <p>Consultation standard &middot; 14 mar</p>
+        </div>
+        <div class="tx-amount text-green">+15 000 F</div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon income">
+          <svg viewBox="0 0 24 24"><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div class="tx-info">
+          <h4>R&eacute;servation &mdash; Fatou D.</h4>
+          <p>Coaching approfondi &middot; 13 mar</p>
+        </div>
+        <div class="tx-amount text-green">+25 000 F</div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon payout">
+          <svg viewBox="0 0 24 24"><polyline points="17 14 12 9 7 14"/><line x1="12" y1="9" x2="12" y2="21"/></svg>
+        </div>
+        <div class="tx-info">
+          <h4>Retrait &mdash; Orange Money</h4>
+          <p>Virement effectu&eacute; &middot; 8 mar</p>
+        </div>
+        <div class="tx-amount text-blue">-200 000 F</div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon income">
+          <svg viewBox="0 0 24 24"><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div class="tx-info">
+          <h4>R&eacute;servation &mdash; Kofi S.</h4>
+          <p>Consultation standard &middot; 7 mar</p>
+        </div>
+        <div class="tx-amount text-green">+15 000 F</div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon income">
+          <svg viewBox="0 0 24 24"><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div class="tx-info">
+          <h4>R&eacute;servation &mdash; Aminata B.</h4>
+          <p>Masterclass Marketing &middot; 5 mar</p>
+        </div>
+        <div class="tx-amount text-green">+7 500 F</div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon payout">
+          <svg viewBox="0 0 24 24"><polyline points="17 14 12 9 7 14"/><line x1="12" y1="9" x2="12" y2="21"/></svg>
+        </div>
+        <div class="tx-info">
+          <h4>Retrait &mdash; Orange Money</h4>
+          <p>Virement effectu&eacute; &middot; 1 mar</p>
+        </div>
+        <div class="tx-amount text-blue">-150 000 F</div>
+      </div>
+
+      <div class="tx-item">
+        <div class="tx-icon income">
+          <svg viewBox="0 0 24 24"><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div class="tx-info">
+          <h4>R&eacute;servation &mdash; Ibrahim K.</h4>
+          <p>Coaching Premium VIP &middot; 28 f&eacute;v</p>
+        </div>
+        <div class="tx-amount text-green">+50 000 F</div>
+      </div>
+    </div>
+
+    <!-- Withdrawal request form -->
+    <div class="card card-blue mt-16">
+      <h3>Demande de retrait</h3>
+      <div class="form-group">
+        <label class="form-label">Montant &agrave; retirer (FCFA)</label>
+        <input type="text" class="form-input" placeholder="Ex: 100 000" value="200 000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Destination</label>
+        <select class="form-input">
+          <option>Orange Money &mdash; +225 07 XX XX 89</option>
+          <option>MTN MoMo &mdash; +225 05 XX XX 12</option>
+        </select>
+      </div>
+      <div style="padding:12px; background:var(--blue-dim); border-radius:var(--radius-xs); border:1px solid rgba(59,130,246,.2); margin-bottom:16px;">
+        <div class="flex justify-between text-sm">
+          <span class="text-steel">Montant</span>
+          <span style="font-weight:600;">200 000 FCFA</span>
+        </div>
+        <div class="flex justify-between text-sm mt-4">
+          <span class="text-steel">Frais (2%)</span>
+          <span style="font-weight:600;">4 000 FCFA</span>
+        </div>
+        <div class="divider" style="margin:8px 0;"></div>
+        <div class="flex justify-between text-sm">
+          <span style="font-weight:700;">Net &agrave; recevoir</span>
+          <span style="font-weight:700; color:var(--blue);">196 000 FCFA</span>
+        </div>
+      </div>
+      <button class="btn btn-primary">
+        Confirmer le retrait
+      </button>
+      <p class="text-xs text-steel mt-8" style="text-align:center;">
+        D&eacute;lai de traitement : 24 &agrave; 48 heures ouvr&eacute;es
+      </p>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-tabbar">
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="btab-label">Accueil</span>
+      </div>
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="btab-label">Sessions</span>
+      </div>
+      <div class="btab-add">
+        <button class="btab-add-btn">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <div class="btab">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="btab-label">Stats</span>
+      </div>
+      <div class="btab active">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <span class="btab-label">Fonds</span>
+      </div>
+    </nav>
+  </section>
+
+</div><!-- end phone-frame -->
+
+</body>
+</html>
