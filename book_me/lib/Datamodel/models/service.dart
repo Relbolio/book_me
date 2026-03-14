@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'service.freezed.dart';
-part 'service.g.dart';
+part '../../../../Datamodel/models/service.freezed.dart';
+part '../../../../Datamodel/models/service.g.dart';
 
 @freezed
 class Service with _$Service {

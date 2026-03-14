@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'review.freezed.dart';
-part 'review.g.dart';
+part '../../../../Datamodel/models/review.freezed.dart';
+part '../../../../Datamodel/models/review.g.dart';
 
 @freezed
 class Review with _$Review {
@@ -16,6 +16,5 @@ class Review with _$Review {
     required DateTime createdAt,
   }) = _Review;
 
-  factory Review.fromJson(Map<String, dynamic> json) =>
-      _$ReviewFromJson(json);
+  factory Review.fromJson(Map<String, dynamic> json) => _$ReviewFromJson(json);
 }

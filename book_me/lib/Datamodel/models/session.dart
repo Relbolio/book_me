@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../enums/enums.dart';
 
-part 'session.freezed.dart';
-part 'session.g.dart';
+part '../../../../Datamodel/models/session.freezed.dart';
+part '../../../../Datamodel/models/session.g.dart';
 
 @freezed
 class Session with _$Session {

@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../enums/enums.dart';
 
-part 'payment.freezed.dart';
-part 'payment.g.dart';
+part '../../../../Datamodel/models/payment.freezed.dart';
+part '../../../../Datamodel/models/payment.g.dart';
 
 @freezed
 class Payment with _$Payment {

@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'unavailability_period.freezed.dart';
-part 'unavailability_period.g.dart';
+part '../../../../Datamodel/models/unavailability_period.freezed.dart';
+part '../../../../Datamodel/models/unavailability_period.g.dart';
 
 @freezed
 class UnavailabilityPeriod with _$UnavailabilityPeriod {

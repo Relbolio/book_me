@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../enums/enums.dart';
 
-part 'creator_profile.freezed.dart';
-part 'creator_profile.g.dart';
+part '../../../../Datamodel/models/creator_profile.freezed.dart';
+part '../../../../Datamodel/models/creator_profile.g.dart';
 
 @freezed
 class CreatorProfile with _$CreatorProfile {

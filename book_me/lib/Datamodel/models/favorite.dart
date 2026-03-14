@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'favorite.freezed.dart';
-part 'favorite.g.dart';
+part '../../../../Datamodel/models/favorite.freezed.dart';
+part '../../../../Datamodel/models/favorite.g.dart';
 
 @freezed
 class Favorite with _$Favorite {

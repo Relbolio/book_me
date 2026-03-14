@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../enums/enums.dart';
 
-part 'user.freezed.dart';
-part 'user.g.dart';
+part '../../../../Datamodel/models/user.freezed.dart';
+part '../../../../Datamodel/models/user.g.dart';
 
 @freezed
 class User with _$User {

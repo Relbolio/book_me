@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'reservation_sector_data.freezed.dart';
-part 'reservation_sector_data.g.dart';
+part '../../../../Datamodel/models/reservation_sector_data.freezed.dart';
+part '../../../../Datamodel/models/reservation_sector_data.g.dart';
 
 @freezed
 class ReservationSectorData with _$ReservationSectorData {

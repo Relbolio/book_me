@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../enums/enums.dart';
 
-part 'reservation.freezed.dart';
-part 'reservation.g.dart';
+part '../../../../Datamodel/models/reservation.freezed.dart';
+part '../../../../Datamodel/models/reservation.g.dart';
 
 @freezed
 class Reservation with _$Reservation {

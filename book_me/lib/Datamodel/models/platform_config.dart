@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'platform_config.freezed.dart';
-part 'platform_config.g.dart';
+part '../../../../Datamodel/models/platform_config.freezed.dart';
+part '../../../../Datamodel/models/platform_config.g.dart';
 
 @freezed
 class PlatformConfig with _$PlatformConfig {

@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../enums/enums.dart';
 
-part 'time_slot.freezed.dart';
-part 'time_slot.g.dart';
+part '../../../../Datamodel/models/time_slot.freezed.dart';
+part '../../../../Datamodel/models/time_slot.g.dart';
 
 @freezed
 class TimeSlot with _$TimeSlot {

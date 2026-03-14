@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../enums/enums.dart';
 
-part 'app_notification.freezed.dart';
-part 'app_notification.g.dart';
+part '../../../../Datamodel/models/app_notification.freezed.dart';
+part '../../../../Datamodel/models/app_notification.g.dart';
 
 @freezed
 class AppNotification with _$AppNotification {

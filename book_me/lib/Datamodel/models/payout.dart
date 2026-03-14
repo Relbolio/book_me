@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../enums/enums.dart';
 
-part 'payout.freezed.dart';
-part 'payout.g.dart';
+part '../../../../Datamodel/models/payout.freezed.dart';
+part '../../../../Datamodel/models/payout.g.dart';
 
 @freezed
 class Payout with _$Payout {
@@ -20,6 +20,5 @@ class Payout with _$Payout {
     String? failureReason,
   }) = _Payout;
 
-  factory Payout.fromJson(Map<String, dynamic> json) =>
-      _$PayoutFromJson(json);
+  factory Payout.fromJson(Map<String, dynamic> json) => _$PayoutFromJson(json);
 }

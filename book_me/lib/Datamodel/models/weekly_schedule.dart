@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../enums/enums.dart';
 
-part 'weekly_schedule.freezed.dart';
-part 'weekly_schedule.g.dart';
+part '../../../../Datamodel/models/weekly_schedule.freezed.dart';
+part '../../../../Datamodel/models/weekly_schedule.g.dart';
 
 @freezed
 class WeeklySchedule with _$WeeklySchedule {
