@@ -15,7 +15,9 @@
       "WebFetch(domain:ai.google.dev)",
       "WebFetch(domain:docs.cloud.google.com)",
       "Bash(curl:*)",
-      "WebFetch(domain:openrouter.ai)"
+      "WebFetch(domain:openrouter.ai)",
+      "Bash(git checkout:*)",
+      "Bash(git add:*)"
     ]
   }
 }
