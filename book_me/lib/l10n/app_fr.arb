@@ -1,0 +1,107 @@
+{
+  "@@locale": "fr",
+
+  "appTitle": "BookMe",
+  "@appTitle": { "description": "Nom de l'application" },
+
+  "login": "Connexion",
+  "register": "Inscription",
+  "roleSelection": "Sélection du rôle",
+  "forgotPassword": "Mot de passe oublié",
+  "onboarding": "Onboarding",
+
+  "onboardingCreateSessions": "Créez vos sessions",
+  "onboardingShareOneClick": "Partagez en un clic",
+  "onboardingReceiveBookings": "Recevez des réservations",
+  "onboardingGetPaid": "Soyez payé facilement",
+  "start": "Commencer",
+  "next": "Suivant",
+  "previous": "Précédent",
+  "skip": "Passer",
+
+  "iAmCreator": "Je suis un créateur",
+  "iLookForService": "Je cherche un service",
+
+  "creatorHome": "Accueil Créateur",
+  "creatorProfile": "Profil Créateur",
+  "createSession": "Création de session",
+  "sessionDetail": "Détail Session",
+  "reservations": "Réservations",
+  "reservationDetail": "Détail Réservation",
+  "dashboard": "Dashboard",
+  "payout": "Payout",
+
+  "createASession": "Créer une session",
+  "addService": "Ajouter un service",
+  "publish": "Publier",
+  "copyLink": "Copier le lien",
+  "shareViaWhatsApp": "Partager via WhatsApp",
+  "shareViaSms": "Partager via SMS",
+  "requestPayout": "Demander un retrait",
+
+  "bookerHome": "Accueil Réservant",
+  "searchResults": "Résultats de recherche",
+  "sessionPage": "Page Session",
+  "selectServiceSlot": "Sélection Service + Créneau",
+  "bookingForm": "Formulaire de réservation",
+  "payment": "Paiement",
+  "confirmation": "Confirmation",
+  "myReservations": "Mes Réservations",
+  "myFavorites": "Mes Favoris",
+  "leaveReview": "Laisser un avis",
+  "bookerProfile": "Profil Réservant",
+
+  "online": "En ligne",
+  "free": "Gratuit",
+  "viewAllSlots": "Voir tous les créneaux",
+  "viewAllReviews": "Voir tous les avis",
+  "book": "Réserver",
+
+  "noResults": "Aucun résultat",
+
+  "upcoming": "À venir",
+  "past": "Passées",
+  "cancel": "Annuler",
+  "rebook": "Re-réserver",
+
+  "nearby": "À proximité",
+  "featured": "En vedette",
+
+  "confirmAndPay": "Confirmer & Payer",
+  "confirm": "Confirmer",
+  "edit": "Modifier",
+
+  "bookingConfirmed": "Réservation confirmée !",
+  "viewMyReservations": "Voir mes réservations",
+  "backToHome": "Retour à l'accueil",
+
+  "thankYouForReview": "Merci pour votre avis !",
+
+  "payNow": "Payer maintenant",
+  "validationInProgress": "Validation en cours...",
+
+  "notifications": "Notifications",
+  "markAllAsRead": "Tout marquer comme lu",
+
+  "email": "E-mail",
+  "password": "Mot de passe",
+  "fullName": "Nom complet",
+  "phoneNumber": "Numéro de téléphone",
+
+  "error": "Erreur",
+  "retry": "Réessayer",
+  "save": "Enregistrer",
+  "delete": "Supprimer",
+  "close": "Fermer",
+  "search": "Rechercher",
+  "loading": "Chargement...",
+  "noData": "Aucune donnée",
+
+  "priceFormat": "{amount} FCFA",
+  "@priceFormat": {
+    "description": "Format d'affichage des prix en FCFA",
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  }
+}

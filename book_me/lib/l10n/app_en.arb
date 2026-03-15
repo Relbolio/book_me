@@ -1,0 +1,106 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "BookMe",
+
+  "login": "Login",
+  "register": "Sign up",
+  "roleSelection": "Role selection",
+  "forgotPassword": "Forgot password",
+  "onboarding": "Onboarding",
+
+  "onboardingCreateSessions": "Create your sessions",
+  "onboardingShareOneClick": "Share in one click",
+  "onboardingReceiveBookings": "Receive bookings",
+  "onboardingGetPaid": "Get paid easily",
+  "start": "Get started",
+  "next": "Next",
+  "previous": "Previous",
+  "skip": "Skip",
+
+  "iAmCreator": "I am a creator",
+  "iLookForService": "I'm looking for a service",
+
+  "creatorHome": "Creator Home",
+  "creatorProfile": "Creator Profile",
+  "createSession": "Create session",
+  "sessionDetail": "Session Detail",
+  "reservations": "Reservations",
+  "reservationDetail": "Reservation Detail",
+  "dashboard": "Dashboard",
+  "payout": "Payout",
+
+  "createASession": "Create a session",
+  "addService": "Add a service",
+  "publish": "Publish",
+  "copyLink": "Copy link",
+  "shareViaWhatsApp": "Share via WhatsApp",
+  "shareViaSms": "Share via SMS",
+  "requestPayout": "Request payout",
+
+  "bookerHome": "Booker Home",
+  "searchResults": "Search results",
+  "sessionPage": "Session Page",
+  "selectServiceSlot": "Select Service + Slot",
+  "bookingForm": "Booking form",
+  "payment": "Payment",
+  "confirmation": "Confirmation",
+  "myReservations": "My Reservations",
+  "myFavorites": "My Favorites",
+  "leaveReview": "Leave a review",
+  "bookerProfile": "Booker Profile",
+
+  "online": "Online",
+  "free": "Free",
+  "viewAllSlots": "View all slots",
+  "viewAllReviews": "View all reviews",
+  "book": "Book",
+
+  "noResults": "No results",
+
+  "upcoming": "Upcoming",
+  "past": "Past",
+  "cancel": "Cancel",
+  "rebook": "Rebook",
+
+  "nearby": "Nearby",
+  "featured": "Featured",
+
+  "confirmAndPay": "Confirm & Pay",
+  "confirm": "Confirm",
+  "edit": "Edit",
+
+  "bookingConfirmed": "Booking confirmed!",
+  "viewMyReservations": "View my reservations",
+  "backToHome": "Back to home",
+
+  "thankYouForReview": "Thank you for your review!",
+
+  "payNow": "Pay now",
+  "validationInProgress": "Validation in progress...",
+
+  "notifications": "Notifications",
+  "markAllAsRead": "Mark all as read",
+
+  "email": "Email",
+  "password": "Password",
+  "fullName": "Full name",
+  "phoneNumber": "Phone number",
+
+  "error": "Error",
+  "retry": "Retry",
+  "save": "Save",
+  "delete": "Delete",
+  "close": "Close",
+  "search": "Search",
+  "loading": "Loading...",
+  "noData": "No data",
+
+  "priceFormat": "{amount} FCFA",
+  "@priceFormat": {
+    "description": "Price display format in FCFA",
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  }
+}

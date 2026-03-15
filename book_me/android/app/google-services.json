@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "254780024847",
+    "project_id": "book-me-1e66b",
+    "storage_bucket": "book-me-1e66b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:254780024847:android:5850d900cd9295e6a0db7a",
+        "android_client_info": {
+          "package_name": "com.example.book_me"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "254780024847-jddoqjkk139koifqdp4is1klnh59agmf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCljRPj63z1eozR_J3JslNJ4dO-5O1Lp7s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "254780024847-jddoqjkk139koifqdp4is1klnh59agmf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "254780024847-l3r5qg9k10egqcklhqba80cpdiht2u58.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.bookMe"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

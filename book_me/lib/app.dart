@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'config/routes/app_router.dart';
@@ -15,6 +16,10 @@ class BookMeApp extends ConsumerWidget {
       title: 'BookMe',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      // Internationalisation
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('fr'),
       routerConfig: router,
     );
   }
