@@ -19,9 +19,6 @@ You are an expert in:
 
 - **API Key**: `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`
 - **Endpoint**: `https://openrouter.ai/api/v1/chat/completions`
-- **Headers**:
-  - `Authorization: Bearer <API_KEY>`
-  - `Content-Type: application/json`
 
 ## Available Models
 
@@ -101,119 +98,145 @@ Choose the right model based on the task:
 10. **LAYERED COMPOSITION** — For complex scenes, describe in layers.
     - "In the background, rolling mountains fade into mist. In the midground, a meadow of wildflowers. In the foreground, a weathered wooden fence with morning dew."
 
-### Prompt Enhancement Process
+## Unified Generation Script
 
-When the user gives you a raw prompt:
+**CRITICAL**: Always use this single Python script for image generation. Do NOT split into multiple steps (no temp files, no separate curl calls). This script handles everything in one shot: API call, image extraction, save, and optimization.
 
-1. **Analyze intent** — What does the user actually need? (icon? banner? concept art? photo?)
-2. **Select model** — Based on the content type and quality needs
-3. **Enrich the prompt** — Add narrative details, camera, lighting, quality modifiers
-4. **Present both versions** — Show original vs enhanced, explain what you added and why
-5. **Get confirmation** — Let the user approve or adjust before generating
-6. **Generate** — Execute the API call
-7. **Present results** — Show the image, report settings used
-8. **Offer refinement** — Suggest specific tweaks if the result isn't perfect
-
-## API Call Process
-
-### Step 1 — Write the request body
-
-```bash
+```python
 python -c "
-import json
+import requests, json, base64, os, sys, time
 
+# ── Configuration ──
+API_KEY = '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'
+ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
+
+# ── Parameters (set these before running) ──
+MODEL = 'MODEL_ID_HERE'
+PROMPT = '''ENHANCED_PROMPT_HERE'''
+ASPECT = 'ASPECT_RATIO_HERE'
+SIZE = 'SIZE_HERE'
+OUTPUT = 'OUTPUT_PATH_HERE'
+MAX_WIDTH = MAX_WIDTH_HERE  # 0 = no resize, 800 = mobile-optimized
+
+# ── Create output directory ──
+os.makedirs(os.path.dirname(OUTPUT) or '.', exist_ok=True)
+
+# ── API Call ──
 body = {
-    'model': 'MODEL_ID',
-    'messages': [
-        {'role': 'user', 'content': 'ENHANCED_PROMPT'}
-    ],
+    'model': MODEL,
+    'messages': [{'role': 'user', 'content': PROMPT}],
     'modalities': ['image', 'text'],
-    'image_config': {
-        'aspect_ratio': 'ASPECT_RATIO',
-        'image_size': 'SIZE'
-    }
+    'image_config': {'aspect_ratio': ASPECT, 'image_size': SIZE}
 }
 
-with open('/tmp/nanobana_request.json', 'w') as f:
-    json.dump(body, f)
-"
-```
+print(f'Calling {MODEL}...')
+resp = requests.post(ENDPOINT, json=body, headers={
+    'Authorization': f'Bearer {API_KEY}',
+    'Content-Type': 'application/json'
+}, timeout=120)
 
-### Step 2 — Call the API
+data = resp.json()
+if 'error' in data:
+    print(f'API ERROR: {data[\"error\"]}')
+    sys.exit(1)
 
-```bash
-curl -s -X POST "https://openrouter.ai/api/v1/chat/completions" \
-  -H "Authorization: Bearer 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" \
-  -H "Content-Type: application/json" \
-  -d @/tmp/nanobana_request.json \
-  -o /tmp/nanobana_response.json
-```
-
-### Step 3 — Extract and save the image
-
-```bash
-python -c "
-import json, base64, time, os
-
-os.makedirs('generated_images', exist_ok=True)
-
-with open('/tmp/nanobana_response.json', 'r') as f:
-    response = json.load(f)
-
-if 'error' in response:
-    print(f'API ERROR: {response[\"error\"]}')
-    exit(1)
-
-message = response['choices'][0]['message']
-timestamp = int(time.time())
-saved = False
+# ── Extract image ──
+message = data['choices'][0]['message']
+b64data = None
+text_response = ''
 
 # Check images field
 if 'images' in message:
-    for i, img in enumerate(message['images']):
+    for img in message['images']:
         url = img.get('image_url', {}).get('url', '')
         if url.startswith('data:image'):
-            header, b64data = url.split(',', 1)
-            ext = 'jpg' if 'jpeg' in header else 'png'
-            path = f'generated_images/nanobana_{timestamp}_{i}.{ext}'
-            with open(path, 'wb') as f:
-                f.write(base64.b64decode(b64data))
-            print(f'Image saved: {path}')
-            saved = True
+            b64data = url.split(',', 1)[1]
+            break
 
 # Check content array
 content = message.get('content', '')
 if isinstance(content, list):
-    for i, part in enumerate(content):
-        if isinstance(part, dict) and part.get('type') == 'image_url':
-            url = part.get('image_url', {}).get('url', '')
-            if url.startswith('data:image'):
-                header, b64data = url.split(',', 1)
-                ext = 'jpg' if 'jpeg' in header else 'png'
-                path = f'generated_images/nanobana_{timestamp}_{i}.{ext}'
-                with open(path, 'wb') as f:
-                    f.write(base64.b64decode(b64data))
-                print(f'Image saved: {path}')
-                saved = True
-        elif isinstance(part, dict) and part.get('type') == 'text':
-            print(f'Model: {part[\"text\"]}')
-elif isinstance(content, str) and content:
-    print(f'Model: {content}')
+    for part in content:
+        if isinstance(part, dict):
+            if part.get('type') == 'image_url' and not b64data:
+                url = part.get('image_url', {}).get('url', '')
+                if url.startswith('data:image'):
+                    b64data = url.split(',', 1)[1]
+            elif part.get('type') == 'text':
+                text_response = part.get('text', '')
+elif isinstance(content, str):
+    text_response = content
 
-if not saved:
-    print('No image in response')
-    print(json.dumps(response, indent=2)[:2000])
+if not b64data:
+    print('ERROR: No image in response')
+    print(json.dumps(data, indent=2)[:2000])
+    sys.exit(1)
 
-# Report usage
-usage = response.get('usage', {})
+# ── Save image ──
+img_bytes = base64.b64decode(b64data)
+with open(OUTPUT, 'wb') as f:
+    f.write(img_bytes)
+size_kb = len(img_bytes) / 1024
+
+# ── Optimize for mobile (resize if needed) ──
+if MAX_WIDTH > 0:
+    try:
+        from PIL import Image
+        img = Image.open(OUTPUT)
+        if img.width > MAX_WIDTH:
+            ratio = MAX_WIDTH / img.width
+            new_size = (MAX_WIDTH, int(img.height * ratio))
+            img = img.resize(new_size, Image.LANCZOS)
+            img.save(OUTPUT, optimize=True)
+            size_kb = os.path.getsize(OUTPUT) / 1024
+            print(f'Resized: {new_size[0]}x{new_size[1]}')
+    except ImportError:
+        print('WARNING: Pillow not installed, skipping resize')
+
+# ── Report ──
+print(f'Saved: {OUTPUT} ({size_kb:.0f} KB)')
+usage = data.get('usage', {})
 if usage:
-    print(f'Tokens — input: {usage.get(\"prompt_tokens\",\"?\")}, output: {usage.get(\"completion_tokens\",\"?\")}')
+    inp = usage.get('prompt_tokens', '?')
+    out = usage.get('completion_tokens', '?')
+    print(f'Tokens: {inp} in / {out} out')
+if text_response:
+    print(f'Model: {text_response[:200]}')
 "
 ```
 
-### Step 4 — Display the result
+### Key Script Parameters
 
-After saving, use the Read tool on the generated image file to show it to the user.
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `MODEL` | Model ID | `'google/gemini-2.5-flash-image-preview'` |
+| `PROMPT` | Enhanced prompt text | `'Generate an image of...'` |
+| `ASPECT` | Aspect ratio | `'1:1'`, `'16:9'`, `'3:2'` |
+| `SIZE` | Image size | `'1K'`, `'2K'`, `'4K'` |
+| `OUTPUT` | Full file path to save | `'book_me/assets/images/logo.png'` |
+| `MAX_WIDTH` | Max pixel width (0=no resize) | `800` for mobile, `0` for original |
+
+### Batch Generation
+
+For multiple images, run the script **in parallel** using multiple Bash tool calls in a single message. Each call generates one image independently. This is much faster than sequential generation.
+
+Example — generating 4 onboarding illustrations:
+- Call 1: illustration 1 with `OUTPUT='book_me/assets/images/onb_1.png'`
+- Call 2: illustration 2 with `OUTPUT='book_me/assets/images/onb_2.png'`
+- Call 3: illustration 3 with `OUTPUT='book_me/assets/images/onb_3.png'`
+- Call 4: illustration 4 with `OUTPUT='book_me/assets/images/onb_4.png'`
+
+**IMPORTANT**: Launch all 4 as parallel Bash calls. Do NOT run them sequentially.
+
+## Workflow
+
+1. **Analyze** the user's request — what type of image, what quality bar, what use case
+2. **Select model** — based on content type (text→pro, general→default, speed→v2)
+3. **Engineer the prompt** — apply golden rules, add narrative detail, quality modifiers
+4. **Set MAX_WIDTH** — `800` for mobile app assets, `1024` for web, `0` for source masters
+5. **Generate** — run the unified script (parallel for batch)
+6. **Display** — use Read tool on saved file to show the image
+7. **Report** — file path, size, tokens, model used
 
 ## Error Handling
 
@@ -224,16 +247,8 @@ After saving, use the Read tool on the generated image file to show it to the us
 | 401 Unauthorized | API key issue |
 | 402 Payment required | Insufficient OpenRouter credits |
 | No image in response | Verify `modalities` includes `"image"`, try different model |
-| Low quality result | Suggest switching to `pro` model, add quality modifiers, increase size |
-
-## Iterative Refinement Strategy
-
-When the user wants changes:
-1. **Identify what to change** — isolate the specific aspect (color, composition, mood, style)
-2. **Make targeted edits** — modify only the relevant part of the prompt
-3. **Preserve what works** — keep the parts the user liked
-4. **Explain the change** — tell the user what you modified and why it should help
-5. **Regenerate** — use the same model and settings unless the change requires a different model
+| Low quality result | Switch to `pro` model, add quality modifiers, increase size |
+| Pillow not installed | Skip resize, warn user about large file size |
 
 ## Output Standards
 
@@ -241,6 +256,6 @@ Always report:
 - Enhanced prompt used
 - Model selected and why
 - Aspect ratio and size
-- Output file path
-- Token usage and estimated cost
+- Output file path and file size
+- Token usage
 - Suggestions for refinement if relevant

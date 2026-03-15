@@ -140,11 +140,23 @@ abstract class AppLocalizations {
   /// **'Créez vos sessions'**
   String get onboardingCreateSessions;
 
+  /// No description provided for @onboardingCreateSessionsDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définissez vos services, horaires et tarifs en quelques clics.'**
+  String get onboardingCreateSessionsDesc;
+
   /// No description provided for @onboardingShareOneClick.
   ///
   /// In fr, this message translates to:
   /// **'Partagez en un clic'**
   String get onboardingShareOneClick;
+
+  /// No description provided for @onboardingShareOneClickDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyez votre lien de booking par WhatsApp, SMS ou réseaux sociaux.'**
+  String get onboardingShareOneClickDesc;
 
   /// No description provided for @onboardingReceiveBookings.
   ///
@@ -152,11 +164,23 @@ abstract class AppLocalizations {
   /// **'Recevez des réservations'**
   String get onboardingReceiveBookings;
 
+  /// No description provided for @onboardingReceiveBookingsDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos clients réservent en ligne, vous êtes notifié instantanément.'**
+  String get onboardingReceiveBookingsDesc;
+
   /// No description provided for @onboardingGetPaid.
   ///
   /// In fr, this message translates to:
   /// **'Soyez payé facilement'**
   String get onboardingGetPaid;
+
+  /// No description provided for @onboardingGetPaidDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement Mobile Money ou carte, retirez vos gains à tout moment.'**
+  String get onboardingGetPaidDesc;
 
   /// No description provided for @start.
   ///

@@ -11,9 +11,13 @@
   "onboarding": "Onboarding",
 
   "onboardingCreateSessions": "Créez vos sessions",
+  "onboardingCreateSessionsDesc": "Définissez vos services, horaires et tarifs en quelques clics.",
   "onboardingShareOneClick": "Partagez en un clic",
+  "onboardingShareOneClickDesc": "Envoyez votre lien de booking par WhatsApp, SMS ou réseaux sociaux.",
   "onboardingReceiveBookings": "Recevez des réservations",
+  "onboardingReceiveBookingsDesc": "Vos clients réservent en ligne, vous êtes notifié instantanément.",
   "onboardingGetPaid": "Soyez payé facilement",
+  "onboardingGetPaidDesc": "Paiement Mobile Money ou carte, retirez vos gains à tout moment.",
   "start": "Commencer",
   "next": "Suivant",
   "previous": "Précédent",

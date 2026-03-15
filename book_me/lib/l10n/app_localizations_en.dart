@@ -30,13 +30,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingCreateSessions => 'Create your sessions';
 
   @override
+  String get onboardingCreateSessionsDesc =>
+      'Set up your services, schedules and pricing in a few taps.';
+
+  @override
   String get onboardingShareOneClick => 'Share in one click';
+
+  @override
+  String get onboardingShareOneClickDesc =>
+      'Send your booking link via WhatsApp, SMS or social media.';
 
   @override
   String get onboardingReceiveBookings => 'Receive bookings';
 
   @override
+  String get onboardingReceiveBookingsDesc =>
+      'Your clients book online and you get notified instantly.';
+
+  @override
   String get onboardingGetPaid => 'Get paid easily';
+
+  @override
+  String get onboardingGetPaidDesc =>
+      'Mobile Money or card payment, withdraw your earnings anytime.';
 
   @override
   String get start => 'Get started';
