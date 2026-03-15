@@ -7,9 +7,13 @@ import 'app.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    // TODO: Generer firebase_options.dart avec FlutterFire CLI
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    // Firebase pas encore configure — l'app continue sans auth
+    debugPrint('Firebase init skipped: $e');
+  }
   runApp(const ProviderScope(child: BookMeApp()));
 }

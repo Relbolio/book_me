@@ -1,209 +1,143 @@
 ---
-description: Generate images using Google's Nano Banana 2 (Gemini 3.1 Flash Image) model via OpenRouter API
-allowed-tools: Bash(curl:*), Bash(python*), Bash(ls:*), Bash(mkdir:*), Read, Write
-argument-hint: [options] <image description>
+description: Generate images using Google's Nano Banana models (Gemini Image) via OpenRouter API
+allowed-tools: Bash, Read, Write, Glob
+argument-hint: [pro|v2] [ratio] [size] [--out path] [--max-width N] <image description>
 ---
 
-# Nano Banana 2 — Image Generation via OpenRouter
+# Nano Banana — Image Generation via OpenRouter
 
 ## API Configuration
 
 - **API Key**: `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`
 - **Endpoint**: `https://openrouter.ai/api/v1/chat/completions`
-- **Default model**: `google/gemini-2.5-flash-image-preview` (fast, cost-effective)
-- **Pro model**: `google/gemini-3-pro-image-preview` (best text rendering, highest fidelity)
-- **Latest model (v2)**: `google/gemini-3.1-flash-image-preview` (Nano Banana 2 — fastest, best instruction following, extended aspect ratios)
-
-## Rate Limits
-
-- **RPM**: 80 requests/minute
-- **RPD**: 2,000 requests/day
-
-## Pricing
-
-- Input: $0.50/M tokens | Output: $3.00/M tokens | Image output: $60/M tokens
+- **Models**:
+  - `google/gemini-2.5-flash-image-preview` — default (fast, cost-effective)
+  - `google/gemini-3-pro-image-preview` — `pro` (best text rendering, highest fidelity)
+  - `google/gemini-3.1-flash-image-preview` — `v2`/`latest` (fastest, best instruction following)
 
 ## Input
 
 The user provides: `$ARGUMENTS`
 
-This can be:
-1. A **text prompt** describing the image to generate
-2. A **text prompt + options** like aspect ratio, size, model choice, output path
-
 ## Your Task
 
-### Step 1 — Parse the user's request
+### Step 1 — Parse arguments
 
 Extract from `$ARGUMENTS`:
-- **Prompt**: The image description (required — everything that isn't an option flag)
-- **Aspect ratio**: Default `1:1`. Supported: `1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9`. Extended (v2 only): `1:4, 4:1, 1:8, 8:1`
-- **Size**: Default `1K`. Options: `0.5K` (v2 only), `1K, 2K, 4K`
-- **Model**: Default → `google/gemini-2.5-flash-image-preview`. Flags: `pro` → `google/gemini-3-pro-image-preview` | `latest` or `v2` → `google/gemini-3.1-flash-image-preview`
-- **Output path**: Default `./generated_images/nanobana_<timestamp>.png`
+- **Model flag**: `pro` → `google/gemini-3-pro-image-preview` | `v2`/`latest` → `google/gemini-3.1-flash-image-preview` | otherwise → `google/gemini-2.5-flash-image-preview`
+- **Aspect ratio**: any `N:N` pattern (default `1:1`). Supported: `1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9`
+- **Size**: `0.5K, 1K, 2K, 4K` (default `1K`)
+- **Output path**: `--out path/to/file.png` (default `./generated_images/nanobana_<timestamp>.png`)
+- **Max width**: `--max-width N` pixels for auto-resize (default `800` for mobile optimization, `0` to skip)
+- **Prompt**: everything else is the image description
 
-### Step 2 — Enhance the prompt (CRITICAL)
+### Step 2 — Enhance the prompt
 
-Apply these best practices from Google's official documentation to improve the user's raw prompt:
+Apply prompt engineering best practices:
+1. **Narrative over keywords** — write flowing descriptions
+2. **Be specific** — replace vague words with precise visual details
+3. **Add context** — mention the use case ("for a mobile app", "for a hero banner")
+4. **Positive framing** — describe what IS there, not what isn't
+5. **Camera/lighting** — add shot type, lighting, mood
+6. **Quality modifiers** — "high-quality, professional, detailed"
+7. **Start with intent** — "Generate an image of..." to ensure image output
 
-**Prompt Engineering Rules:**
+### Step 3 — Generate with unified script
 
-1. **Describe the scene narratively** — Don't just list keywords. Write a rich, flowing description.
-2. **Be specific** — Instead of "fantasy armor", say "ornate elven plate armor, etched with silver leaf patterns, catching the light of a sunset".
-3. **Provide context and intent** — Explain the purpose (e.g., "for a mobile app icon", "for a hero banner").
-4. **Use positive language** — Describe what you WANT, not what you don't. Instead of "no cars", say "an empty, deserted street".
-5. **Control the camera** — Use photographic terms: "wide-angle shot", "macro shot", "low-angle perspective", "bird's eye view".
-6. **Add quality modifiers** — Append: "high-quality, professional, detailed, sharp focus, vivid colors" when appropriate.
-7. **For photorealistic images** — Include: shot type, camera details, lighting, mood, lens specifications.
-8. **For stylized/artistic images** — Specify: art style, color palette, line style, background treatment.
-9. **For text in images** — Keep text under 25 characters, be explicit about font style, placement, spacing. Use `pro` model for best text rendering.
-10. **Start with intent phrase** — Begin with "Generate an image of" or "Create an image of" to ensure image output.
-11. **For complex scenes** — Split into layers: "First, the background shows... Then, in the foreground..."
-12. **Iterative refinement** — If the user is unhappy, make small targeted changes to the prompt rather than rewriting entirely.
+**CRITICAL**: Use this single Python script. Do NOT use curl or temp files.
 
-**Enhancement process:**
-- Take the user's raw prompt
-- Enrich it with descriptive details, quality modifiers, and camera/lighting terms
-- Show the user both the **original** and **enhanced** prompt before generating
-- Ask for confirmation or let them adjust
-
-### Step 3 — Generate the image
-
-Build and execute the curl command. Write the full JSON body to a temp file first to avoid shell escaping issues:
-
-```bash
-# Write request body to temp file
+```python
 python -c "
-import json, sys, time
+import requests, json, base64, os, sys
 
-prompt = '''ENHANCED_PROMPT_HERE'''
+API_KEY = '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'
+ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 
-body = {
-    'model': 'MODEL_ID',
-    'messages': [
-        {'role': 'user', 'content': prompt}
-    ],
+MODEL = 'MODEL_ID'
+PROMPT = '''ENHANCED_PROMPT'''
+ASPECT = 'ASPECT_RATIO'
+SIZE = 'IMAGE_SIZE'
+OUTPUT = 'OUTPUT_PATH'
+MAX_WIDTH = 800  # 0 = no resize
+
+os.makedirs(os.path.dirname(OUTPUT) or '.', exist_ok=True)
+
+resp = requests.post(ENDPOINT, json={
+    'model': MODEL,
+    'messages': [{'role': 'user', 'content': PROMPT}],
     'modalities': ['image', 'text'],
-    'image_config': {
-        'aspect_ratio': 'ASPECT_RATIO',
-        'image_size': 'SIZE'
-    }
-}
+    'image_config': {'aspect_ratio': ASPECT, 'image_size': SIZE}
+}, headers={
+    'Authorization': f'Bearer {API_KEY}',
+    'Content-Type': 'application/json'
+}, timeout=120)
 
-with open('/tmp/nanobana_request.json', 'w') as f:
-    json.dump(body, f)
-print('Request body written')
-"
-```
+data = resp.json()
+if 'error' in data:
+    print(f'ERROR: {data[\"error\"]}'); sys.exit(1)
 
-Then call the API:
+message = data['choices'][0]['message']
+b64data = None
 
-```bash
-curl -s -X POST "https://openrouter.ai/api/v1/chat/completions" \
-  -H "Authorization: Bearer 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" \
-  -H "Content-Type: application/json" \
-  -d @/tmp/nanobana_request.json \
-  -o /tmp/nanobana_response.json
-```
-
-### Step 4 — Save the image
-
-1. Create `./generated_images/` directory if it doesn't exist
-2. Extract and decode the base64 image from the OpenRouter response
-3. Save as PNG:
-
-```bash
-python -c "
-import json, base64, sys, time, os
-
-os.makedirs('generated_images', exist_ok=True)
-
-with open('/tmp/nanobana_response.json', 'r') as f:
-    response = json.load(f)
-
-if 'error' in response:
-    print(f'API ERROR: {response[\"error\"]}')
-    sys.exit(1)
-
-message = response['choices'][0]['message']
-timestamp = int(time.time())
-saved = False
-
-# Check for images in the response
 if 'images' in message:
-    for i, img in enumerate(message['images']):
+    for img in message['images']:
         url = img.get('image_url', {}).get('url', '')
         if url.startswith('data:image'):
-            header, b64data = url.split(',', 1)
-            ext = 'png'
-            if 'jpeg' in header or 'jpg' in header:
-                ext = 'jpg'
-            path = f'generated_images/nanobana_{timestamp}_{i}.{ext}'
-            with open(path, 'wb') as f:
-                f.write(base64.b64decode(b64data))
-            print(f'Image saved: {path}')
-            saved = True
+            b64data = url.split(',', 1)[1]; break
 
-# Also check content if it's a list (some models return images in content array)
 content = message.get('content', '')
 if isinstance(content, list):
-    for i, part in enumerate(content):
-        if isinstance(part, dict) and part.get('type') == 'image_url':
+    for part in content:
+        if isinstance(part, dict) and part.get('type') == 'image_url' and not b64data:
             url = part.get('image_url', {}).get('url', '')
             if url.startswith('data:image'):
-                header, b64data = url.split(',', 1)
-                ext = 'png'
-                if 'jpeg' in header or 'jpg' in header:
-                    ext = 'jpg'
-                path = f'generated_images/nanobana_{timestamp}_{i}.{ext}'
-                with open(path, 'wb') as f:
-                    f.write(base64.b64decode(b64data))
-                print(f'Image saved: {path}')
-                saved = True
+                b64data = url.split(',', 1)[1]
         elif isinstance(part, dict) and part.get('type') == 'text':
-            print(f'Model says: {part[\"text\"]}')
+            print(f'Model: {part[\"text\"][:200]}')
+elif isinstance(content, str) and content:
+    print(f'Model: {content[:200]}')
 
-if isinstance(content, str) and content:
-    print(f'Model says: {content}')
+if not b64data:
+    print('No image in response'); print(json.dumps(data, indent=2)[:1500]); sys.exit(1)
 
-if not saved:
-    print('WARNING: No image found in response. Full response:')
-    print(json.dumps(response, indent=2)[:2000])
+with open(OUTPUT, 'wb') as f:
+    f.write(base64.b64decode(b64data))
+
+if MAX_WIDTH > 0:
+    try:
+        from PIL import Image
+        img = Image.open(OUTPUT)
+        if img.width > MAX_WIDTH:
+            r = MAX_WIDTH / img.width
+            img = img.resize((MAX_WIDTH, int(img.height * r)), Image.LANCZOS)
+            img.save(OUTPUT, optimize=True)
+            print(f'Resized to {img.width}x{img.height}')
+    except ImportError:
+        print('Pillow not installed, skipping resize')
+
+size_kb = os.path.getsize(OUTPUT) / 1024
+print(f'Saved: {OUTPUT} ({size_kb:.0f} KB)')
+usage = data.get('usage', {})
+if usage:
+    print(f'Tokens: {usage.get(\"prompt_tokens\",\"?\")} in / {usage.get(\"completion_tokens\",\"?\")} out')
 "
 ```
 
-### Step 5 — Report results
+### Step 4 — Display result
 
-Tell the user:
-- The **enhanced prompt** used
-- The **model** used
-- The **output file path(s)**
-- The **aspect ratio** and **size**
-- Any **text response** from the model
-- The **cost estimate** based on token usage if available in the response
+Use the Read tool on the saved image file to show it to the user.
 
-### Step 6 — Open the image
+### Step 5 — Report
 
-After saving, use the Read tool to display the generated image to the user so they can see the result directly.
-
-## Error Handling
-
-- **Safety block**: Inform user, suggest rephrasing the prompt more specifically with artistic intent
-- **Rate limited**: Inform about limits (80 RPM, 2000 RPD)
-- **No image in response**: Verify `modalities` includes `"image"`, check if model supports image output
-- **401 Unauthorized**: API key issue — check key validity
-- **402 Payment Required**: Insufficient credits on OpenRouter
+Tell the user: enhanced prompt, model used, output path, file size, token usage.
 
 ## Examples
 
-User: `/nanobana a cute cat wearing a hat`
-→ Model: google/gemini-2.5-flash-image-preview, Ratio: 1:1, Size: 1K
-→ Enhanced: "Generate an image of an adorable fluffy tabby cat wearing a vintage knitted beanie hat, sitting on a sunlit wooden windowsill. Soft natural lighting, warm tones, shallow depth of field, high-quality, detailed fur texture, cozy atmosphere."
+`/nanobana a cute cat wearing a hat`
+→ default model, 1:1, 1K, auto-resize to 800px
 
-User: `/nanobana pro 16:9 a hero banner for a booking app`
-→ Model: google/gemini-3-pro-image-preview, Ratio: 16:9, Size: 1K
-→ Enhanced: "Generate an image of a modern, sleek hero banner for a premium booking and appointment scheduling mobile application. Clean gradient background transitioning from deep navy blue to soft teal. Abstract geometric shapes suggesting calendars and time. Minimalist style, professional, high-quality, sharp, suitable for a mobile app header."
+`/nanobana pro 16:9 --out book_me/assets/images/banner.png a hero banner for a booking app`
+→ pro model, 16:9, saves to specified path
 
-User: `/nanobana v2 4K 9:16 a professional headshot`
-→ Model: google/gemini-3.1-flash-image-preview, Ratio: 9:16, Size: 4K
-→ Enhanced: "Generate an image of a professional corporate headshot portrait. Subject facing slightly off-camera with a confident, approachable expression. Studio lighting with soft key light and subtle rim light. Clean neutral gray background with slight gradient. Sharp focus on eyes, shallow depth of field, high-quality, photorealistic, suitable for LinkedIn or company website."
+`/nanobana v2 4K --max-width 0 9:16 a professional headshot`
+→ v2 model, 4K, no resize (keep original resolution)
