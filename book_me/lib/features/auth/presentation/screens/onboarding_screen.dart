@@ -37,13 +37,33 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Future<void> _skip() async {
-    await markOnboardingCompleted(ref);
-    if (mounted) context.go(RouteNames.login);
+    debugPrint('[Onboarding] _skip() called');
+    try {
+      await markOnboardingCompleted(ref);
+      debugPrint('[Onboarding] markOnboardingCompleted done, mounted=$mounted');
+      if (mounted) {
+        debugPrint('[Onboarding] → context.go(${RouteNames.login})');
+        context.go(RouteNames.login);
+        debugPrint('[Onboarding] context.go() executed');
+      }
+    } catch (e, st) {
+      debugPrint('[Onboarding] _skip ERROR: $e\n$st');
+    }
   }
 
   Future<void> _start() async {
-    await markOnboardingCompleted(ref);
-    if (mounted) context.go(RouteNames.register);
+    debugPrint('[Onboarding] _start() called');
+    try {
+      await markOnboardingCompleted(ref);
+      debugPrint('[Onboarding] markOnboardingCompleted done, mounted=$mounted');
+      if (mounted) {
+        debugPrint('[Onboarding] → context.go(${RouteNames.register})');
+        context.go(RouteNames.register);
+        debugPrint('[Onboarding] context.go() executed');
+      }
+    } catch (e, st) {
+      debugPrint('[Onboarding] _start ERROR: $e\n$st');
+    }
   }
 
   @override

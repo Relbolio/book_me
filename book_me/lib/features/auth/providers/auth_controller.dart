@@ -69,6 +69,51 @@ class AuthController extends AsyncNotifier<void> {
     });
   }
 
+  /// Connexion par Google
+  Future<void> signInWithGoogle() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      final authService = ref.read(authServiceProvider);
+      final userService = ref.read(userFirestoreServiceProvider);
+
+      final credential = await authService.signInWithGoogle();
+      final uid = credential.user!.uid;
+
+      // Verifier si l'utilisateur existe deja dans Firestore
+      final existing = await userService.getById(uid);
+      if (existing == null) {
+        final googleUser = credential.user!;
+        final now = DateTime.now();
+        final names = (googleUser.displayName ?? '').split(' ');
+        final user = app.User(
+          id: uid,
+          email: googleUser.email ?? '',
+          firstName: names.isNotEmpty ? names.first : '',
+          lastName: names.length > 1 ? names.sublist(1).join(' ') : '',
+          role: UserRole.booker,
+          authProvider: app.AuthProvider.google,
+          profilePhotoUrl: googleUser.photoURL,
+          createdAt: now,
+          updatedAt: now,
+        );
+        await userService.create(uid, user);
+      }
+    });
+  }
+
+  /// Envoi d'un email de verification
+  Future<void> sendEmailVerification() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      await ref.read(authServiceProvider).sendEmailVerification();
+    });
+  }
+
+  /// Verifie si l'email est verifie
+  Future<bool> checkEmailVerified() async {
+    return ref.read(authServiceProvider).checkEmailVerified();
+  }
+
   /// Reinitialisation du mot de passe
   Future<void> resetPassword(String email) async {
     state = const AsyncLoading();

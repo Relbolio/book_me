@@ -6,10 +6,12 @@ export 'buttons/bm_ghost_button.dart';
 export 'buttons/bm_icon_button.dart';
 export 'buttons/bm_circle_button.dart';
 export 'buttons/bm_fab_button.dart';
+export 'buttons/bm_social_auth_button.dart';
 
 // Inputs
 export 'inputs/bm_text_field.dart';
 export 'inputs/bm_search_bar.dart';
+export 'inputs/bm_otp_input.dart';
 
 // Cards
 export 'cards/bm_card.dart';
@@ -21,6 +23,7 @@ export 'cards/bm_checkbox_item.dart';
 // Feedback
 export 'feedback/bm_badge.dart';
 export 'feedback/bm_success_circle.dart';
+export 'feedback/bm_password_strength_bar.dart';
 
 // Layout
 export 'layout/bm_top_bar.dart';
@@ -47,3 +50,6 @@ export 'selection/bm_category_item.dart';
 
 // Calendar
 export 'calendar/bm_calendar.dart';
+
+// Dialogs
+export 'dialogs/bm_confirm_dialog.dart';

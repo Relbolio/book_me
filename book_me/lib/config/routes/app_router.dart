@@ -12,6 +12,7 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/role_selection_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
+import '../../features/auth/presentation/screens/email_verification_screen.dart';
 import '../../features/creator/presentation/screens/creator_home_screen.dart';
 import '../../features/creator/presentation/screens/creator_profile_screen.dart';
 import '../../features/creator/presentation/screens/session_create/session_create_screen.dart';
@@ -102,18 +103,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         return RouteNames.onboarding;
       }
 
+      debugPrint('[Router] redirect called for location=$location');
       final authState = ref.read(authStateProvider);
       final isLoggedIn = authState.value != null;
       final isAuthRoute = location.startsWith('/auth');
+      debugPrint('[Router] isLoggedIn=$isLoggedIn, isAuthRoute=$isAuthRoute, authState=$authState');
 
       if (!isLoggedIn && !isAuthRoute) {
-        debugPrint('[Router] → redirect to splash');
+        debugPrint('[Router] → redirect to splash (not logged in, not auth route)');
         return RouteNames.splash;
       }
-      if (isLoggedIn && isAuthRoute) {
-        debugPrint('[Router] → redirect to creatorHome');
+      // Certains ecrans auth sont accessibles apres connexion (email non verifie, selection role)
+      final isPostSignUpRoute = location == RouteNames.emailVerification ||
+          location == RouteNames.roleSelection;
+      if (isLoggedIn && isAuthRoute && !isPostSignUpRoute) {
+        debugPrint('[Router] → redirect to creatorHome (logged in on auth route)');
         return RouteNames.creatorHome;
       }
+      debugPrint('[Router] → no redirect, showing $location');
       return null;
     },
     routes: [
@@ -141,6 +148,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.forgotPassword,
         builder: (_, __) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.emailVerification,
+        builder: (_, __) => const EmailVerificationScreen(),
       ),
 
       // ── Creator ──

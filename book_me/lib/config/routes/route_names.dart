@@ -9,6 +9,7 @@ class RouteNames {
   static const register = '/auth/register';
   static const roleSelection = '/auth/role-selection';
   static const forgotPassword = '/auth/forgot-password';
+  static const emailVerification = '/auth/email-verification';
 
   // Creator
   static const creatorHome = '/creator';

@@ -34,6 +34,9 @@ dependencies:
   # Typographie
   google_fonts: ^6.2.1
 
+  # Google Sign-In
+  google_sign_in: ^6.2.2
+
   # UI
   cached_network_image: ^3.4.1
   image_picker: ^1.2.1
