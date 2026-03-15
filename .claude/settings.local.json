@@ -7,7 +7,10 @@
       "Bash(node:*)",
       "Bash(cd:*)",
       "WebFetch(domain:pub.dev)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Read(//c/Users/Peex-10/.claude/skills/**)",
+      "Read(//c/Users/Peex-10/.claude/**)"
     ]
   }
 }
