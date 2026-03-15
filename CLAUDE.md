@@ -45,7 +45,7 @@ The Flutter source lives in `book_me/lib/` and follows **MVVM + Repository patte
 
 ## Key Technical Decisions
 
-- **State management**: flutter_riverpod with **manual syntax only** (no codegen — disabled due to analyzer ^9 incompatibility with flutter_test in SDK 3.38.7)
+- **State management**: flutter_riverpod with **manual syntax only** (no codegen — disabled due to analyzer ^9 incompatibility with flutter_test in SDK 3.38.7). **Important**: `AsyncValue.valueOrNull` does not exist in flutter_riverpod 3.x — use `.value` instead (returns `null` when loading/error)
 - **Routing**: go_router with deep linking (Universal Links / App Links)
 - **Backend**: Firebase (Firestore, Auth, Storage, FCM). Firebase init is currently commented in main.dart pending FlutterFire CLI setup
 - **Payment**: Mobile Money (Orange, MTN, Wave) + Card (Visa/MC). Commission: 8% booking + 1.5% payout

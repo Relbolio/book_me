@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/providers/auth_provider.dart';
+import '../../features/auth/providers/onboarding_provider.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/auth/presentation/screens/onboarding_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
@@ -31,18 +34,84 @@ import '../../features/booker/presentation/screens/booker_profile_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import 'route_names.dart';
 
+/// Pont entre Riverpod et le refreshListenable de GoRouter
+/// Inclut aussi le timer du splash screen
+class _RouterNotifier extends ChangeNotifier {
+  bool splashReady = false;
+
+  _RouterNotifier(Ref ref) {
+    ref.listen(authStateProvider, (prev, next) {
+      debugPrint('[RouterNotifier] authState: $prev → $next');
+      notifyListeners();
+    });
+
+    // Timer splash — apres 2.5s, notifie GoRouter pour rediriger
+    Timer(const Duration(milliseconds: 2500), () {
+      debugPrint('[RouterNotifier] Splash timer fired!');
+      splashReady = true;
+      notifyListeners();
+    });
+  }
+}
+
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final authState = ref.watch(authStateProvider);
+  final notifier = _RouterNotifier(ref);
 
   return GoRouter(
     initialLocation: RouteNames.splash,
+    refreshListenable: notifier,
     redirect: (context, state) {
-      final isLoggedIn = authState.value != null;
-      final isAuthRoute = state.matchedLocation.startsWith('/auth');
+      final location = state.matchedLocation;
+      final isSplash = location == RouteNames.splash;
 
-      if (!isLoggedIn && !isAuthRoute) return RouteNames.splash;
+      // Tant que le splash n'est pas pret, rester dessus
+      if (isSplash) {
+        if (!notifier.splashReady) {
+          debugPrint('[Router] splash not ready yet');
+          return null;
+        }
+
+        // Splash termine — determiner la destination
+        debugPrint('[Router] splash ready, computing target...');
+
+        // Verifier auth
+        try {
+          final authState = ref.read(authStateProvider);
+          if (authState.value != null) {
+            debugPrint('[Router] → creatorHome (logged in)');
+            return RouteNames.creatorHome;
+          }
+        } catch (e) {
+          debugPrint('[Router] auth check error: $e');
+        }
+
+        // Verifier onboarding (lecture synchrone)
+        try {
+          final onboarding = ref.read(onboardingCompletedProvider);
+          final done = onboarding.value ?? false;
+          debugPrint('[Router] onboardingCompleted=$done');
+          if (done) {
+            debugPrint('[Router] → login');
+            return RouteNames.login;
+          }
+        } catch (e) {
+          debugPrint('[Router] onboarding check error: $e');
+        }
+
+        debugPrint('[Router] → onboarding');
+        return RouteNames.onboarding;
+      }
+
+      final authState = ref.read(authStateProvider);
+      final isLoggedIn = authState.value != null;
+      final isAuthRoute = location.startsWith('/auth');
+
+      if (!isLoggedIn && !isAuthRoute) {
+        debugPrint('[Router] → redirect to splash');
+        return RouteNames.splash;
+      }
       if (isLoggedIn && isAuthRoute) {
-        // TODO: Rediriger selon le role (creator / booker)
+        debugPrint('[Router] → redirect to creatorHome');
         return RouteNames.creatorHome;
       }
       return null;
