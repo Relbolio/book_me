@@ -30,8 +30,16 @@ Analyze the files passed as argument, or if none, check recent git changes via `
 - [ ] Shared widgets prefixed `Bm*` (e.g., `BmPrimaryButton`)
 - [ ] `const` constructors used everywhere possible
 - [ ] Trailing commas for formatting
-- [ ] Language: UI messages in French, code identifiers in English
+- [ ] Code identifiers in English, comments in French
 - [ ] `final` for all non-reassigned variables
+
+### 2b. INTERNATIONALIZATION (i18n)
+
+- [ ] **No hardcoded user-facing strings** — all text visible to the user must use `context.l10n.keyName` (ARB files in `lib/l10n/`)
+- [ ] **No hardcoded default values in constructors** — user-visible defaults must be nullable and resolved in `build()` via `context.l10n` (e.g., `final effectiveHint = hint ?? context.l10n.searchHint;`)
+- [ ] **No hardcoded date/time labels** — month names, day names, and date formats must use `intl` `DateFormat` with `Localizations.localeOf(context)` locale
+- [ ] **Both ARB files updated** — new strings are present in both `app_fr.arb` and `app_en.arb`
+- [ ] **No duplicate ARB keys** — check existing keys before adding new ones (e.g., `confirm`, `cancel`, `search` already exist)
 
 ### 3. STATE MANAGEMENT (Riverpod)
 

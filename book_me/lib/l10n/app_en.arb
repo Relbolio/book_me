@@ -93,6 +93,8 @@
   "delete": "Delete",
   "close": "Close",
   "search": "Search",
+  "searchHint": "Search…",
+  "@searchHint": { "description": "Search bar placeholder" },
   "loading": "Loading...",
   "noData": "No data",
 

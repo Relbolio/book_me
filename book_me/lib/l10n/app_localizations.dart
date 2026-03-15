@@ -548,6 +548,12 @@ abstract class AppLocalizations {
   /// **'Rechercher'**
   String get search;
 
+  /// Placeholder de la barre de recherche
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher…'**
+  String get searchHint;
+
   /// No description provided for @loading.
   ///
   /// In fr, this message translates to:

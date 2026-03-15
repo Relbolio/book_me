@@ -234,6 +234,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'Search';
 
   @override
+  String get searchHint => 'Search…';
+
+  @override
   String get loading => 'Loading...';
 
   @override

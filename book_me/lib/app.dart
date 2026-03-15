@@ -15,7 +15,10 @@ class BookMeApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'BookMe',
       debugShowCheckedModeBanner: false,
+      // Thème dark + light — respecte la préférence système
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
       // Internationalisation
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

@@ -1,0 +1,48 @@
+/// Barrel principal — tous les widgets partagés Bm*
+// Boutons
+export 'buttons/bm_primary_button.dart';
+export 'buttons/bm_outline_button.dart';
+export 'buttons/bm_ghost_button.dart';
+export 'buttons/bm_icon_button.dart';
+export 'buttons/bm_circle_button.dart';
+export 'buttons/bm_fab_button.dart';
+
+// Inputs
+export 'inputs/bm_text_field.dart';
+export 'inputs/bm_search_bar.dart';
+
+// Cards
+export 'cards/bm_card.dart';
+export 'cards/bm_session_item.dart';
+export 'cards/bm_menu_item.dart';
+export 'cards/bm_pay_option.dart';
+export 'cards/bm_checkbox_item.dart';
+
+// Feedback
+export 'feedback/bm_badge.dart';
+export 'feedback/bm_success_circle.dart';
+
+// Layout
+export 'layout/bm_top_bar.dart';
+export 'layout/bm_bottom_tab_bar.dart';
+export 'layout/bm_section_header.dart';
+export 'layout/bm_screen_label.dart';
+export 'layout/bm_sticky_cta.dart';
+export 'layout/bm_step_indicator.dart';
+export 'layout/bm_tab_row.dart';
+export 'layout/bm_divider.dart';
+
+// Media
+export 'media/bm_avatar.dart';
+export 'media/bm_cover_image.dart';
+
+// Rating
+export 'rating/bm_star_rating.dart';
+
+// Selection
+export 'selection/bm_slot_chip.dart';
+export 'selection/bm_filter_chip.dart';
+export 'selection/bm_category_item.dart';
+
+// Calendar
+export 'calendar/bm_calendar.dart';

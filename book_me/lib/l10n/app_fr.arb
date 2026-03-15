@@ -94,6 +94,8 @@
   "delete": "Supprimer",
   "close": "Fermer",
   "search": "Rechercher",
+  "searchHint": "Rechercher…",
+  "@searchHint": { "description": "Placeholder de la barre de recherche" },
   "loading": "Chargement...",
   "noData": "Aucune donnée",
 
