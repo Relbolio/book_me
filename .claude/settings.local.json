@@ -10,7 +10,12 @@
       "Bash(ls:*)",
       "Bash(find:*)",
       "Read(//c/Users/Peex-10/.claude/skills/**)",
-      "Read(//c/Users/Peex-10/.claude/**)"
+      "Read(//c/Users/Peex-10/.claude/**)",
+      "WebSearch",
+      "WebFetch(domain:ai.google.dev)",
+      "WebFetch(domain:docs.cloud.google.com)",
+      "Bash(curl:*)",
+      "WebFetch(domain:openrouter.ai)"
     ]
   }
 }
