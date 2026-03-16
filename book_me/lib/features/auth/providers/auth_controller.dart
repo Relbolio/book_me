@@ -93,6 +93,7 @@ class AuthController extends AsyncNotifier<void> {
           lastName: names.length > 1 ? names.sublist(1).join(' ') : '',
           role: UserRole.booker,
           authProvider: app.AuthProvider.google,
+          emailVerified: true,
           profilePhotoUrl: googleUser.photoURL,
           createdAt: now,
           updatedAt: now,
@@ -110,9 +111,19 @@ class AuthController extends AsyncNotifier<void> {
     });
   }
 
-  /// Verifie si l'email est verifie
+  /// Verifie si l'email est verifie et met a jour Firestore si oui
   Future<bool> checkEmailVerified() async {
-    return ref.read(authServiceProvider).checkEmailVerified();
+    final verified = await ref.read(authServiceProvider).checkEmailVerified();
+    if (verified) {
+      final uid = ref.read(authServiceProvider).currentUser?.uid;
+      if (uid != null) {
+        await ref.read(userFirestoreServiceProvider).update(uid, {
+          'emailVerified': true,
+          'updatedAt': DateTime.now().toIso8601String(),
+        });
+      }
+    }
+    return verified;
   }
 
   /// Reinitialisation du mot de passe

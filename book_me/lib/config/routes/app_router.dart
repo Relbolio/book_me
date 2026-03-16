@@ -60,8 +60,14 @@ class _RouterNotifier extends ChangeNotifier {
   }
 }
 
-/// Determine la destination en fonction du role et du flag roleSelected
-String _roleBasedHome(UserRole role, bool roleSelected) {
+/// Determine la destination en fonction du profil utilisateur
+/// Priorite : emailVerified → roleSelected → home par role
+String _profileBasedTarget(
+  UserRole role, {
+  required bool emailVerified,
+  required bool roleSelected,
+}) {
+  if (!emailVerified) return RouteNames.emailVerification;
   if (!roleSelected) return RouteNames.roleSelection;
   return switch (role) {
     UserRole.creator || UserRole.dual => RouteNames.creatorHome,
@@ -98,7 +104,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               debugPrint('[Router] → splash (profile not loaded yet)');
               return null;
             }
-            final target = _roleBasedHome(profile.role, profile.roleSelected);
+            final target = _profileBasedTarget(
+              profile.role,
+              emailVerified: profile.emailVerified,
+              roleSelected: profile.roleSelected,
+            );
             debugPrint('[Router] → $target (logged in)');
             return target;
           }
@@ -138,9 +148,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           location == RouteNames.roleSelection;
       if (isLoggedIn && isAuthRoute && !isPostSignUpRoute) {
         final profile = ref.read(currentUserProfileProvider).value;
-        final target = profile != null
-            ? _roleBasedHome(profile.role, profile.roleSelected)
-            : RouteNames.roleSelection;
+        if (profile == null) {
+          debugPrint('[Router] → waiting for profile to load...');
+          return null; // Attendre que le profil Firestore soit charge
+        }
+        final target = _profileBasedTarget(
+          profile.role,
+          emailVerified: profile.emailVerified,
+          roleSelected: profile.roleSelected,
+        );
         debugPrint('[Router] → redirect to $target (logged in on auth route)');
         return target;
       }

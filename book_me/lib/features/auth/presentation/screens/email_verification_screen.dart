@@ -23,6 +23,12 @@ class _EmailVerificationScreenState extends ConsumerState<EmailVerificationScree
   bool _isChecking = false;
   bool _isResending = false;
 
+  Future<void> _onBack() async {
+    await ref.read(authControllerProvider.notifier).signOut();
+    if (!mounted) return;
+    context.go(RouteNames.login);
+  }
+
   Future<void> _checkVerified() async {
     setState(() => _isChecking = true);
     final verified = await ref.read(authControllerProvider.notifier).checkEmailVerified();
@@ -96,7 +102,11 @@ class _EmailVerificationScreenState extends ConsumerState<EmailVerificationScree
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
+    final isBusy = _isChecking || _isResending;
+
     return AuthBackgroundLayout(
+      onBack: isBusy ? null : _onBack,
+      backTooltip: l10n.backToLogin,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
