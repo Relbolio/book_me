@@ -10,8 +10,8 @@ User input: $ARGUMENTS
 
 ## CRITICAL SAFETY RULES
 
-- **NEVER force push** (`--force`, `-f`) to `main` or `dev`
-- **NEVER delete `main` or `dev` branches**
+- **NEVER force push** (`--force`, `-f`) to `main` or `dev` or`master` or`preprod`
+- **NEVER delete `main` or `dev` or `master` or `preprod` branches**
 - **NEVER use `git reset --hard`** without explicit user approval
 - **ALWAYS ask for user confirmation** before: merging, pushing to remote, deleting branches
 - **NEVER proceed silently** on conflicts — show them and ask the user how to resolve
