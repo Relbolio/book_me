@@ -883,6 +883,60 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les mots de passe ne correspondent pas'**
   String get passwordMismatch;
+
+  /// No description provided for @roleSelectionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue !'**
+  String get roleSelectionTitle;
+
+  /// No description provided for @roleSelectionSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment souhaitez-vous utiliser BookMe ?'**
+  String get roleSelectionSubtitle;
+
+  /// No description provided for @roleCreatorDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposez vos services et gérez vos réservations'**
+  String get roleCreatorDescription;
+
+  /// No description provided for @roleBookerDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrez et réservez des services près de vous'**
+  String get roleBookerDescription;
+
+  /// No description provided for @roleContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get roleContinue;
+
+  /// No description provided for @roleSwitcherCurrentMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode actuel'**
+  String get roleSwitcherCurrentMode;
+
+  /// No description provided for @roleSwitcherSwitch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer d\'espace'**
+  String get roleSwitcherSwitch;
+
+  /// No description provided for @roleCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créateur'**
+  String get roleCreator;
+
+  /// No description provided for @roleBooker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservant'**
+  String get roleBooker;
 }
 
 class _AppLocalizationsDelegate

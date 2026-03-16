@@ -64,6 +64,7 @@ class AuthController extends AsyncNotifier<void> {
     state = await AsyncValue.guard(() async {
       await ref.read(userFirestoreServiceProvider).update(userId, {
         'role': role.name,
+        'roleSelected': true,
         'updatedAt': DateTime.now().toIso8601String(),
       });
     });

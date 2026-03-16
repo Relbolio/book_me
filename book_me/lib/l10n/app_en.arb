@@ -163,5 +163,15 @@
   "passwordTooShort": "8 characters minimum",
   "passwordNoUppercase": "One uppercase letter required",
   "passwordNoDigit": "One digit required",
-  "passwordMismatch": "Passwords do not match"
+  "passwordMismatch": "Passwords do not match",
+
+  "roleSelectionTitle": "Welcome!",
+  "roleSelectionSubtitle": "How would you like to use BookMe?",
+  "roleCreatorDescription": "Offer your services and manage your bookings",
+  "roleBookerDescription": "Discover and book services near you",
+  "roleContinue": "Continue",
+  "roleSwitcherCurrentMode": "Current mode",
+  "roleSwitcherSwitch": "Switch space",
+  "roleCreator": "Creator",
+  "roleBooker": "Booker"
 }

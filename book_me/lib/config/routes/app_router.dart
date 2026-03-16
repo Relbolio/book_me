@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/Datamodel/enums/user_role.dart';
 import '../../features/auth/providers/auth_provider.dart';
 import '../../features/auth/providers/onboarding_provider.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
@@ -45,6 +46,10 @@ class _RouterNotifier extends ChangeNotifier {
       debugPrint('[RouterNotifier] authState: $prev → $next');
       notifyListeners();
     });
+    ref.listen(currentUserProfileProvider, (prev, next) {
+      debugPrint('[RouterNotifier] userProfile changed');
+      notifyListeners();
+    });
 
     // Timer splash — apres 2.5s, notifie GoRouter pour rediriger
     Timer(const Duration(milliseconds: 2500), () {
@@ -53,6 +58,15 @@ class _RouterNotifier extends ChangeNotifier {
       notifyListeners();
     });
   }
+}
+
+/// Determine la destination en fonction du role et du flag roleSelected
+String _roleBasedHome(UserRole role, bool roleSelected) {
+  if (!roleSelected) return RouteNames.roleSelection;
+  return switch (role) {
+    UserRole.creator || UserRole.dual => RouteNames.creatorHome,
+    UserRole.booker => RouteNames.bookerHome,
+  };
 }
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -79,8 +93,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         try {
           final authState = ref.read(authStateProvider);
           if (authState.value != null) {
-            debugPrint('[Router] → creatorHome (logged in)');
-            return RouteNames.creatorHome;
+            final profile = ref.read(currentUserProfileProvider).value;
+            if (profile == null) {
+              debugPrint('[Router] → splash (profile not loaded yet)');
+              return null;
+            }
+            final target = _roleBasedHome(profile.role, profile.roleSelected);
+            debugPrint('[Router] → $target (logged in)');
+            return target;
           }
         } catch (e) {
           debugPrint('[Router] auth check error: $e');
@@ -117,8 +137,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isPostSignUpRoute = location == RouteNames.emailVerification ||
           location == RouteNames.roleSelection;
       if (isLoggedIn && isAuthRoute && !isPostSignUpRoute) {
-        debugPrint('[Router] → redirect to creatorHome (logged in on auth route)');
-        return RouteNames.creatorHome;
+        final profile = ref.read(currentUserProfileProvider).value;
+        final target = profile != null
+            ? _roleBasedHome(profile.role, profile.roleSelected)
+            : RouteNames.roleSelection;
+        debugPrint('[Router] → redirect to $target (logged in on auth route)');
+        return target;
       }
       debugPrint('[Router] → no redirect, showing $location');
       return null;

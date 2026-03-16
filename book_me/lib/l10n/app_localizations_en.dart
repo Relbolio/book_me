@@ -410,4 +410,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordMismatch => 'Passwords do not match';
+
+  @override
+  String get roleSelectionTitle => 'Welcome!';
+
+  @override
+  String get roleSelectionSubtitle => 'How would you like to use BookMe?';
+
+  @override
+  String get roleCreatorDescription =>
+      'Offer your services and manage your bookings';
+
+  @override
+  String get roleBookerDescription => 'Discover and book services near you';
+
+  @override
+  String get roleContinue => 'Continue';
+
+  @override
+  String get roleSwitcherCurrentMode => 'Current mode';
+
+  @override
+  String get roleSwitcherSwitch => 'Switch space';
+
+  @override
+  String get roleCreator => 'Creator';
+
+  @override
+  String get roleBooker => 'Booker';
 }

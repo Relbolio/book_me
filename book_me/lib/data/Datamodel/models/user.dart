@@ -18,6 +18,7 @@ abstract class User with _$User {
     @Default(false) bool emailVerified,
     @Default(false) bool phoneVerified,
     @Default(false) bool onboardingCompleted,
+    @Default(false) bool roleSelected,
     String? fcmToken,
     required DateTime createdAt,
     required DateTime updatedAt,

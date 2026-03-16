@@ -164,5 +164,15 @@
   "passwordTooShort": "8 caractères minimum",
   "passwordNoUppercase": "Une majuscule requise",
   "passwordNoDigit": "Un chiffre requis",
-  "passwordMismatch": "Les mots de passe ne correspondent pas"
+  "passwordMismatch": "Les mots de passe ne correspondent pas",
+
+  "roleSelectionTitle": "Bienvenue !",
+  "roleSelectionSubtitle": "Comment souhaitez-vous utiliser BookMe ?",
+  "roleCreatorDescription": "Proposez vos services et gérez vos réservations",
+  "roleBookerDescription": "Découvrez et réservez des services près de vous",
+  "roleContinue": "Continuer",
+  "roleSwitcherCurrentMode": "Mode actuel",
+  "roleSwitcherSwitch": "Changer d'espace",
+  "roleCreator": "Créateur",
+  "roleBooker": "Réservant"
 }
