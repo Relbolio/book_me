@@ -9,6 +9,7 @@ import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/extensions/context_ext.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../providers/auth_controller.dart';
+import '../widgets/auth_background_layout.dart';
 
 /// Ecran d'attente de vérification email — envoi / vérification du lien.
 class EmailVerificationScreen extends ConsumerStatefulWidget {
@@ -48,43 +49,83 @@ class _EmailVerificationScreenState extends ConsumerState<EmailVerificationScree
     }
   }
 
+  // === PREVIOUS IMPLEMENTATION (flat layout) ===
+  // @override
+  // Widget build(BuildContext context) {
+  //   final colors = AppColors.of(context);
+  //   final l10n = context.l10n;
+  //
+  //   return Scaffold(
+  //     backgroundColor: colors.background,
+  //     body: SafeArea(
+  //       child: Padding(
+  //         padding: const EdgeInsets.symmetric(horizontal: AppDimensions.screenPadding),
+  //         child: Column(
+  //           mainAxisAlignment: MainAxisAlignment.center,
+  //           children: [
+  //             _EmailCircle(),
+  //             const SizedBox(height: AppDimensions.sectionMarginTop),
+  //             Text(l10n.emailVerificationTitle, style: AppTextStyles.h2(context), textAlign: TextAlign.center),
+  //             const SizedBox(height: AppDimensions.gap8),
+  //             Text(
+  //               l10n.emailVerificationDesc,
+  //               style: AppTextStyles.bodySm(context),
+  //               textAlign: TextAlign.center,
+  //             ),
+  //             const SizedBox(height: AppDimensions.sectionMarginTop),
+  //             BmPrimaryButton(
+  //               label: l10n.verifyEmail,
+  //               isLoading: _isChecking,
+  //               onPressed: _isChecking ? null : _checkVerified,
+  //             ),
+  //             const SizedBox(height: AppDimensions.cardGap),
+  //             BmGhostButton(
+  //               label: l10n.resendEmail,
+  //               width: double.infinity,
+  //               onPressed: _isResending ? null : _resend,
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
+  // === END PREVIOUS IMPLEMENTATION ===
+
   @override
   Widget build(BuildContext context) {
-    final colors = AppColors.of(context);
     final l10n = context.l10n;
 
-    return Scaffold(
-      backgroundColor: colors.background,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppDimensions.screenPadding),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _EmailCircle(),
-              const SizedBox(height: AppDimensions.sectionMarginTop),
-              Text(l10n.emailVerificationTitle, style: AppTextStyles.h2(context), textAlign: TextAlign.center),
-              const SizedBox(height: AppDimensions.gap8),
-              Text(
-                l10n.emailVerificationDesc,
-                style: AppTextStyles.bodySm(context),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppDimensions.sectionMarginTop),
-              BmPrimaryButton(
-                label: l10n.verifyEmail,
-                isLoading: _isChecking,
-                onPressed: _isChecking ? null : _checkVerified,
-              ),
-              const SizedBox(height: AppDimensions.cardGap),
-              BmGhostButton(
-                label: l10n.resendEmail,
-                width: double.infinity,
-                onPressed: _isResending ? null : _resend,
-              ),
-            ],
+    return AuthBackgroundLayout(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Center(child: _EmailCircle()),
+          const SizedBox(height: AppDimensions.sectionMarginTop),
+          Text(
+            l10n.emailVerificationTitle,
+            style: AppTextStyles.h2(context),
+            textAlign: TextAlign.center,
           ),
-        ),
+          const SizedBox(height: AppDimensions.gap8),
+          Text(
+            l10n.emailVerificationDesc,
+            style: AppTextStyles.bodySm(context),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: AppDimensions.sectionMarginTop),
+          BmPrimaryButton(
+            label: l10n.verifyEmail,
+            isLoading: _isChecking,
+            onPressed: _isChecking ? null : _checkVerified,
+          ),
+          const SizedBox(height: AppDimensions.cardGap),
+          BmGhostButton(
+            label: l10n.resendEmail,
+            width: double.infinity,
+            onPressed: _isResending ? null : _resend,
+          ),
+        ],
       ),
     );
   }
@@ -92,6 +133,8 @@ class _EmailVerificationScreenState extends ConsumerState<EmailVerificationScree
 
 /// Cercle de statut email — même style que BmSuccessCircle mais avec icône email.
 class _EmailCircle extends StatelessWidget {
+  const _EmailCircle();
+
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);

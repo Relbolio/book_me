@@ -10,6 +10,7 @@ import '../../../../core/extensions/context_ext.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../../providers/auth_controller.dart';
 import '../../providers/register_form_provider.dart';
+import '../widgets/auth_background_layout.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/auth_social_section.dart';
 
@@ -69,42 +70,79 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     }
   }
 
+  // === PREVIOUS IMPLEMENTATION (flat layout) ===
+  // @override
+  // Widget build(BuildContext context) {
+  //   final formState = ref.watch(registerFormProvider);
+  //   final colors = AppColors.of(context);
+  //   final l10n = context.l10n;
+  //
+  //   return Scaffold(
+  //     backgroundColor: colors.background,
+  //     body: SafeArea(
+  //       child: Form(
+  //         key: _formKey,
+  //         child: ListView(
+  //           padding: const EdgeInsets.symmetric(
+  //             horizontal: AppDimensions.screenPadding,
+  //             vertical: AppDimensions.sectionMarginTop,
+  //           ),
+  //           children: [
+  //             AuthHeader(title: l10n.registerTitle, subtitle: l10n.registerSubtitle),
+  //             const SizedBox(height: AppDimensions.sectionMarginTop),
+  //             _buildFields(context, formState, l10n),
+  //             const SizedBox(height: AppDimensions.cardGap),
+  //             BmPrimaryButton(
+  //               label: l10n.createAccount,
+  //               isLoading: formState.isSubmitting,
+  //               onPressed: formState.isSubmitting ? null : _submit,
+  //             ),
+  //             const SizedBox(height: AppDimensions.sectionMarginTop),
+  //             AuthSocialSection(
+  //               orLabel: l10n.orSeparator,
+  //               googleLabel: l10n.continueWithGoogle,
+  //               onGooglePressed: _googleSignIn,
+  //             ),
+  //             const SizedBox(height: AppDimensions.sectionMarginTop),
+  //             _buildFooter(context, l10n),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
+  // === END PREVIOUS IMPLEMENTATION ===
+
   @override
   Widget build(BuildContext context) {
     final formState = ref.watch(registerFormProvider);
-    final colors = AppColors.of(context);
     final l10n = context.l10n;
 
-    return Scaffold(
-      backgroundColor: colors.background,
-      body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: ListView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.screenPadding,
-              vertical: AppDimensions.sectionMarginTop,
+    return AuthBackgroundLayout(
+      sheetHeightFactor: 0.85,
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AuthHeader(title: l10n.registerTitle, subtitle: l10n.registerSubtitle),
+            const SizedBox(height: AppDimensions.sectionMarginTop),
+            _buildFields(context, formState, l10n),
+            const SizedBox(height: AppDimensions.cardGap),
+            BmPrimaryButton(
+              label: l10n.createAccount,
+              isLoading: formState.isSubmitting,
+              onPressed: formState.isSubmitting ? null : _submit,
             ),
-            children: [
-              AuthHeader(title: l10n.registerTitle, subtitle: l10n.registerSubtitle),
-              const SizedBox(height: AppDimensions.sectionMarginTop),
-              _buildFields(context, formState, l10n),
-              const SizedBox(height: AppDimensions.cardGap),
-              BmPrimaryButton(
-                label: l10n.createAccount,
-                isLoading: formState.isSubmitting,
-                onPressed: formState.isSubmitting ? null : _submit,
-              ),
-              const SizedBox(height: AppDimensions.sectionMarginTop),
-              AuthSocialSection(
-                orLabel: l10n.orSeparator,
-                googleLabel: l10n.continueWithGoogle,
-                onGooglePressed: _googleSignIn,
-              ),
-              const SizedBox(height: AppDimensions.sectionMarginTop),
-              _buildFooter(context, l10n),
-            ],
-          ),
+            const SizedBox(height: AppDimensions.sectionMarginTop),
+            AuthSocialSection(
+              orLabel: l10n.orSeparator,
+              googleLabel: l10n.continueWithGoogle,
+              onGooglePressed: _googleSignIn,
+            ),
+            const SizedBox(height: AppDimensions.sectionMarginTop),
+            _buildFooter(context, l10n),
+          ],
         ),
       ),
     );

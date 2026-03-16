@@ -124,8 +124,9 @@ class AuthService {
     }
   }
 
-  /// Deconnexion
+  /// Deconnexion (Firebase + Google si applicable)
   Future<void> signOut() async {
+    await GoogleSignIn().signOut();
     await auth.signOut();
   }
 }

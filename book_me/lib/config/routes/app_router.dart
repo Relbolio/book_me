@@ -110,8 +110,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       debugPrint('[Router] isLoggedIn=$isLoggedIn, isAuthRoute=$isAuthRoute, authState=$authState');
 
       if (!isLoggedIn && !isAuthRoute) {
-        debugPrint('[Router] → redirect to splash (not logged in, not auth route)');
-        return RouteNames.splash;
+        debugPrint('[Router] → redirect to login (not logged in, not auth route)');
+        return RouteNames.login;
       }
       // Certains ecrans auth sont accessibles apres connexion (email non verifie, selection role)
       final isPostSignUpRoute = location == RouteNames.emailVerification ||
