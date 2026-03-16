@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../core/exceptions/app_exception.dart';
 
@@ -46,8 +47,43 @@ class AuthService {
 
   /// Connexion par Google
   Future<UserCredential> signInWithGoogle() async {
-    // TODO: Implementer Google Sign-In
-    throw const AuthException('Google Sign-In non implemente');
+    try {
+      final googleUser = await GoogleSignIn().signIn();
+      if (googleUser == null) {
+        throw const AuthException('Connexion Google annulee', code: 'cancelled');
+      }
+
+      final googleAuth = await googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      return await auth.signInWithCredential(credential);
+    } on AuthException {
+      rethrow;
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(e.message ?? 'Erreur Google Sign-In', code: e.code);
+    } catch (e) {
+      throw AuthException('Erreur Google Sign-In: $e');
+    }
+  }
+
+  /// Envoi d'un email de verification
+  Future<void> sendEmailVerification() async {
+    final user = auth.currentUser;
+    if (user == null) {
+      throw const AuthException('Aucun utilisateur connecte');
+    }
+    await user.sendEmailVerification();
+  }
+
+  /// Verifie si l'email de l'utilisateur est verifie
+  Future<bool> checkEmailVerified() async {
+    final user = auth.currentUser;
+    if (user == null) return false;
+    await user.reload();
+    return auth.currentUser?.emailVerified ?? false;
   }
 
   /// Envoi du code OTP par telephone
@@ -88,8 +124,9 @@ class AuthService {
     }
   }
 
-  /// Deconnexion
+  /// Deconnexion (Firebase + Google si applicable)
   Future<void> signOut() async {
+    await GoogleSignIn().signOut();
     await auth.signOut();
   }
 }

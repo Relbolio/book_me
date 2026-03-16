@@ -262,4 +262,153 @@ class AppLocalizationsFr extends AppLocalizations {
   String priceFormat(String amount) {
     return '$amount FCFA';
   }
+
+  @override
+  String get registerTitle => 'Créer un compte';
+
+  @override
+  String get registerSubtitle =>
+      'Rejoignez BookMe et commencez à réserver ou créer des sessions';
+
+  @override
+  String get firstName => 'Prénom';
+
+  @override
+  String get lastName => 'Nom';
+
+  @override
+  String get confirmPassword => 'Confirmer le mot de passe';
+
+  @override
+  String get createAccount => 'Créer un compte';
+
+  @override
+  String get alreadyHaveAccount => 'Déjà un compte ?';
+
+  @override
+  String get signInLink => 'Se connecter';
+
+  @override
+  String get continueWithGoogle => 'Continuer avec Google';
+
+  @override
+  String get orSeparator => 'ou';
+
+  @override
+  String get passwordHint => '8 caractères min., 1 majuscule, 1 chiffre';
+
+  @override
+  String get emailAlreadyUsed => 'Cet e-mail est déjà utilisé';
+
+  @override
+  String get registrationSuccess => 'Compte créé avec succès !';
+
+  @override
+  String get loginTitle => 'Bon retour !';
+
+  @override
+  String get loginSubtitle => 'Connectez-vous pour accéder à votre espace';
+
+  @override
+  String get signIn => 'Se connecter';
+
+  @override
+  String get noAccount => 'Pas de compte ?';
+
+  @override
+  String get signUpLink => 'S\'inscrire';
+
+  @override
+  String get forgotPasswordLink => 'Mot de passe oublié ?';
+
+  @override
+  String get invalidCredentials => 'E-mail ou mot de passe incorrect';
+
+  @override
+  String get loginSuccess => 'Connexion réussie !';
+
+  @override
+  String get forgotPasswordTitle => 'Mot de passe oublié';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Entrez votre e-mail pour recevoir un lien de réinitialisation';
+
+  @override
+  String get sendResetLink => 'Envoyer le lien';
+
+  @override
+  String get resetLinkSent => 'Lien envoyé !';
+
+  @override
+  String get resetLinkSentDesc =>
+      'Vérifiez votre boîte e-mail pour réinitialiser votre mot de passe';
+
+  @override
+  String get backToLogin => 'Retour à la connexion';
+
+  @override
+  String get emailVerificationTitle => 'Vérifiez votre e-mail';
+
+  @override
+  String get emailVerificationDesc =>
+      'Un e-mail de vérification a été envoyé à votre adresse. Cliquez sur le lien pour activer votre compte.';
+
+  @override
+  String get resendEmail => 'Renvoyer l\'e-mail';
+
+  @override
+  String get emailVerified => 'E-mail vérifié !';
+
+  @override
+  String get verifyEmail => 'Vérifier';
+
+  @override
+  String get passwordWeak => 'Faible';
+
+  @override
+  String get passwordMedium => 'Moyen';
+
+  @override
+  String get passwordStrong => 'Fort';
+
+  @override
+  String get signOut => 'Déconnexion';
+
+  @override
+  String get signOutConfirmTitle => 'Se déconnecter ?';
+
+  @override
+  String get signOutConfirmDesc =>
+      'Vous devrez vous reconnecter pour accéder à votre compte';
+
+  @override
+  String get signOutConfirmYes => 'Se déconnecter';
+
+  @override
+  String get signOutConfirmNo => 'Annuler';
+
+  @override
+  String get emailRequired => 'L\'e-mail est requis';
+
+  @override
+  String get passwordRequired => 'Le mot de passe est requis';
+
+  @override
+  String get firstNameRequired => 'Le prénom est requis';
+
+  @override
+  String get lastNameRequired => 'Le nom est requis';
+
+  @override
+  String get passwordTooShort => '8 caractères minimum';
+
+  @override
+  String get passwordNoUppercase => 'Une majuscule requise';
+
+  @override
+  String get passwordNoDigit => 'Un chiffre requis';
+
+  @override
+  String get passwordMismatch => 'Les mots de passe ne correspondent pas';
 }

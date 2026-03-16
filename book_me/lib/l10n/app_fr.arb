@@ -109,5 +109,60 @@
     "placeholders": {
       "amount": { "type": "String" }
     }
-  }
+  },
+
+  "registerTitle": "Créer un compte",
+  "registerSubtitle": "Rejoignez BookMe et commencez à réserver ou créer des sessions",
+  "firstName": "Prénom",
+  "lastName": "Nom",
+  "confirmPassword": "Confirmer le mot de passe",
+  "createAccount": "Créer un compte",
+  "alreadyHaveAccount": "Déjà un compte ?",
+  "signInLink": "Se connecter",
+  "continueWithGoogle": "Continuer avec Google",
+  "orSeparator": "ou",
+  "passwordHint": "8 caractères min., 1 majuscule, 1 chiffre",
+  "emailAlreadyUsed": "Cet e-mail est déjà utilisé",
+  "registrationSuccess": "Compte créé avec succès !",
+
+  "loginTitle": "Bon retour !",
+  "loginSubtitle": "Connectez-vous pour accéder à votre espace",
+  "signIn": "Se connecter",
+  "noAccount": "Pas de compte ?",
+  "signUpLink": "S'inscrire",
+  "forgotPasswordLink": "Mot de passe oublié ?",
+  "invalidCredentials": "E-mail ou mot de passe incorrect",
+  "loginSuccess": "Connexion réussie !",
+
+  "forgotPasswordTitle": "Mot de passe oublié",
+  "forgotPasswordSubtitle": "Entrez votre e-mail pour recevoir un lien de réinitialisation",
+  "sendResetLink": "Envoyer le lien",
+  "resetLinkSent": "Lien envoyé !",
+  "resetLinkSentDesc": "Vérifiez votre boîte e-mail pour réinitialiser votre mot de passe",
+  "backToLogin": "Retour à la connexion",
+
+  "emailVerificationTitle": "Vérifiez votre e-mail",
+  "emailVerificationDesc": "Un e-mail de vérification a été envoyé à votre adresse. Cliquez sur le lien pour activer votre compte.",
+  "resendEmail": "Renvoyer l'e-mail",
+  "emailVerified": "E-mail vérifié !",
+  "verifyEmail": "Vérifier",
+
+  "passwordWeak": "Faible",
+  "passwordMedium": "Moyen",
+  "passwordStrong": "Fort",
+
+  "signOut": "Déconnexion",
+  "signOutConfirmTitle": "Se déconnecter ?",
+  "signOutConfirmDesc": "Vous devrez vous reconnecter pour accéder à votre compte",
+  "signOutConfirmYes": "Se déconnecter",
+  "signOutConfirmNo": "Annuler",
+
+  "emailRequired": "L'e-mail est requis",
+  "passwordRequired": "Le mot de passe est requis",
+  "firstNameRequired": "Le prénom est requis",
+  "lastNameRequired": "Le nom est requis",
+  "passwordTooShort": "8 caractères minimum",
+  "passwordNoUppercase": "Une majuscule requise",
+  "passwordNoDigit": "Un chiffre requis",
+  "passwordMismatch": "Les mots de passe ne correspondent pas"
 }

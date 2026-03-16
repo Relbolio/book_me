@@ -595,6 +595,294 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} FCFA'**
   String priceFormat(String amount);
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get registerTitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoignez BookMe et commencez à réserver ou créer des sessions'**
+  String get registerSubtitle;
+
+  /// No description provided for @firstName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom'**
+  String get firstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get lastName;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le mot de passe'**
+  String get confirmPassword;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get createAccount;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà un compte ?'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @signInLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get signInLink;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @orSeparator.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get orSeparator;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'8 caractères min., 1 majuscule, 1 chiffre'**
+  String get passwordHint;
+
+  /// No description provided for @emailAlreadyUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet e-mail est déjà utilisé'**
+  String get emailAlreadyUsed;
+
+  /// No description provided for @registrationSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte créé avec succès !'**
+  String get registrationSuccess;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon retour !'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour accéder à votre espace'**
+  String get loginSubtitle;
+
+  /// No description provided for @signIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get signIn;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de compte ?'**
+  String get noAccount;
+
+  /// No description provided for @signUpLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'inscrire'**
+  String get signUpLink;
+
+  /// No description provided for @forgotPasswordLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get forgotPasswordLink;
+
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail ou mot de passe incorrect'**
+  String get invalidCredentials;
+
+  /// No description provided for @loginSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion réussie !'**
+  String get loginSuccess;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre e-mail pour recevoir un lien de réinitialisation'**
+  String get forgotPasswordSubtitle;
+
+  /// No description provided for @sendResetLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le lien'**
+  String get sendResetLink;
+
+  /// No description provided for @resetLinkSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien envoyé !'**
+  String get resetLinkSent;
+
+  /// No description provided for @resetLinkSentDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez votre boîte e-mail pour réinitialiser votre mot de passe'**
+  String get resetLinkSentDesc;
+
+  /// No description provided for @backToLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à la connexion'**
+  String get backToLogin;
+
+  /// No description provided for @emailVerificationTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez votre e-mail'**
+  String get emailVerificationTitle;
+
+  /// No description provided for @emailVerificationDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un e-mail de vérification a été envoyé à votre adresse. Cliquez sur le lien pour activer votre compte.'**
+  String get emailVerificationDesc;
+
+  /// No description provided for @resendEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer l\'e-mail'**
+  String get resendEmail;
+
+  /// No description provided for @emailVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail vérifié !'**
+  String get emailVerified;
+
+  /// No description provided for @verifyEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier'**
+  String get verifyEmail;
+
+  /// No description provided for @passwordWeak.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faible'**
+  String get passwordWeak;
+
+  /// No description provided for @passwordMedium.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen'**
+  String get passwordMedium;
+
+  /// No description provided for @passwordStrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fort'**
+  String get passwordStrong;
+
+  /// No description provided for @signOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnexion'**
+  String get signOut;
+
+  /// No description provided for @signOutConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter ?'**
+  String get signOutConfirmTitle;
+
+  /// No description provided for @signOutConfirmDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous devrez vous reconnecter pour accéder à votre compte'**
+  String get signOutConfirmDesc;
+
+  /// No description provided for @signOutConfirmYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get signOutConfirmYes;
+
+  /// No description provided for @signOutConfirmNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get signOutConfirmNo;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'e-mail est requis'**
+  String get emailRequired;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mot de passe est requis'**
+  String get passwordRequired;
+
+  /// No description provided for @firstNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prénom est requis'**
+  String get firstNameRequired;
+
+  /// No description provided for @lastNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom est requis'**
+  String get lastNameRequired;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'8 caractères minimum'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordNoUppercase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une majuscule requise'**
+  String get passwordNoUppercase;
+
+  /// No description provided for @passwordNoDigit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un chiffre requis'**
+  String get passwordNoDigit;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les mots de passe ne correspondent pas'**
+  String get passwordMismatch;
 }
 
 class _AppLocalizationsDelegate

@@ -108,5 +108,60 @@
     "placeholders": {
       "amount": { "type": "String" }
     }
-  }
+  },
+
+  "registerTitle": "Create an account",
+  "registerSubtitle": "Join BookMe and start booking or creating sessions",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "confirmPassword": "Confirm password",
+  "createAccount": "Create account",
+  "alreadyHaveAccount": "Already have an account?",
+  "signInLink": "Sign in",
+  "continueWithGoogle": "Continue with Google",
+  "orSeparator": "or",
+  "passwordHint": "8+ characters, 1 uppercase, 1 digit",
+  "emailAlreadyUsed": "This email is already in use",
+  "registrationSuccess": "Account created successfully!",
+
+  "loginTitle": "Welcome back!",
+  "loginSubtitle": "Sign in to access your account",
+  "signIn": "Sign in",
+  "noAccount": "Don't have an account?",
+  "signUpLink": "Sign up",
+  "forgotPasswordLink": "Forgot password?",
+  "invalidCredentials": "Invalid email or password",
+  "loginSuccess": "Signed in successfully!",
+
+  "forgotPasswordTitle": "Forgot password",
+  "forgotPasswordSubtitle": "Enter your email to receive a reset link",
+  "sendResetLink": "Send reset link",
+  "resetLinkSent": "Link sent!",
+  "resetLinkSentDesc": "Check your inbox to reset your password",
+  "backToLogin": "Back to sign in",
+
+  "emailVerificationTitle": "Verify your email",
+  "emailVerificationDesc": "A verification email has been sent to your address. Click the link to activate your account.",
+  "resendEmail": "Resend email",
+  "emailVerified": "Email verified!",
+  "verifyEmail": "Verify",
+
+  "passwordWeak": "Weak",
+  "passwordMedium": "Medium",
+  "passwordStrong": "Strong",
+
+  "signOut": "Sign out",
+  "signOutConfirmTitle": "Sign out?",
+  "signOutConfirmDesc": "You will need to sign in again to access your account",
+  "signOutConfirmYes": "Sign out",
+  "signOutConfirmNo": "Cancel",
+
+  "emailRequired": "Email is required",
+  "passwordRequired": "Password is required",
+  "firstNameRequired": "First name is required",
+  "lastNameRequired": "Last name is required",
+  "passwordTooShort": "8 characters minimum",
+  "passwordNoUppercase": "One uppercase letter required",
+  "passwordNoDigit": "One digit required",
+  "passwordMismatch": "Passwords do not match"
 }

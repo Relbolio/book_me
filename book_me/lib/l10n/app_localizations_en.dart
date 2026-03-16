@@ -262,4 +262,152 @@ class AppLocalizationsEn extends AppLocalizations {
   String priceFormat(String amount) {
     return '$amount FCFA';
   }
+
+  @override
+  String get registerTitle => 'Create an account';
+
+  @override
+  String get registerSubtitle =>
+      'Join BookMe and start booking or creating sessions';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get lastName => 'Last name';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account?';
+
+  @override
+  String get signInLink => 'Sign in';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get orSeparator => 'or';
+
+  @override
+  String get passwordHint => '8+ characters, 1 uppercase, 1 digit';
+
+  @override
+  String get emailAlreadyUsed => 'This email is already in use';
+
+  @override
+  String get registrationSuccess => 'Account created successfully!';
+
+  @override
+  String get loginTitle => 'Welcome back!';
+
+  @override
+  String get loginSubtitle => 'Sign in to access your account';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get noAccount => 'Don\'t have an account?';
+
+  @override
+  String get signUpLink => 'Sign up';
+
+  @override
+  String get forgotPasswordLink => 'Forgot password?';
+
+  @override
+  String get invalidCredentials => 'Invalid email or password';
+
+  @override
+  String get loginSuccess => 'Signed in successfully!';
+
+  @override
+  String get forgotPasswordTitle => 'Forgot password';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Enter your email to receive a reset link';
+
+  @override
+  String get sendResetLink => 'Send reset link';
+
+  @override
+  String get resetLinkSent => 'Link sent!';
+
+  @override
+  String get resetLinkSentDesc => 'Check your inbox to reset your password';
+
+  @override
+  String get backToLogin => 'Back to sign in';
+
+  @override
+  String get emailVerificationTitle => 'Verify your email';
+
+  @override
+  String get emailVerificationDesc =>
+      'A verification email has been sent to your address. Click the link to activate your account.';
+
+  @override
+  String get resendEmail => 'Resend email';
+
+  @override
+  String get emailVerified => 'Email verified!';
+
+  @override
+  String get verifyEmail => 'Verify';
+
+  @override
+  String get passwordWeak => 'Weak';
+
+  @override
+  String get passwordMedium => 'Medium';
+
+  @override
+  String get passwordStrong => 'Strong';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutConfirmTitle => 'Sign out?';
+
+  @override
+  String get signOutConfirmDesc =>
+      'You will need to sign in again to access your account';
+
+  @override
+  String get signOutConfirmYes => 'Sign out';
+
+  @override
+  String get signOutConfirmNo => 'Cancel';
+
+  @override
+  String get emailRequired => 'Email is required';
+
+  @override
+  String get passwordRequired => 'Password is required';
+
+  @override
+  String get firstNameRequired => 'First name is required';
+
+  @override
+  String get lastNameRequired => 'Last name is required';
+
+  @override
+  String get passwordTooShort => '8 characters minimum';
+
+  @override
+  String get passwordNoUppercase => 'One uppercase letter required';
+
+  @override
+  String get passwordNoDigit => 'One digit required';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match';
 }
