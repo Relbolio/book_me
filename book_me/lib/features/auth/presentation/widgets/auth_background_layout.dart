@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_dimensions.dart';
+import '../../../../shared/widgets/buttons/bm_circle_button.dart';
 
 /// Layout d'arriere-plan pour les ecrans d'authentification.
 /// Affiche une image en fond et un conteneur style bottom sheet a 70%.
+/// Si [onBack] est fourni, un bouton circulaire glassmorphisme est affiché
+/// en haut à gauche de la zone image (au-dessus du sheet).
 class AuthBackgroundLayout extends StatelessWidget {
   const AuthBackgroundLayout({
     super.key,
     required this.child,
     this.sheetHeightFactor = 0.70,
+    this.onBack,
+    this.backTooltip,
   });
 
   /// Contenu scrollable du formulaire affiché dans le panneau inférieur.
@@ -17,13 +22,23 @@ class AuthBackgroundLayout extends StatelessWidget {
   /// Proportion de l'ecran occupee par le sheet (0.70 par defaut, 0.85 pour signup).
   final double sheetHeightFactor;
 
+  /// Callback de retour optionnel. Si non nul, un BmCircleButton est affiché
+  /// en haut à gauche dans la zone de l'image de fond.
+  final VoidCallback? onBack;
+
+  /// Tooltip/semantics label du bouton retour (optionnel).
+  final String? backTooltip;
+
   double get _sheetHeightFactor => sheetHeightFactor;
   static const double _sheetRadius = 24.0;
   static const double _gradientHeight = 80.0;
+  // Positionnement du bouton retour dans la zone image
+  static const double _backButtonInset = AppDimensions.screenPadding;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    final topPadding = MediaQuery.of(context).padding.top;
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -94,6 +109,21 @@ class AuthBackgroundLayout extends StatelessWidget {
               ),
             ),
           ),
+
+          // ── Bouton retour optionnel (zone image, haut-gauche) ──
+          if (onBack != null)
+            Positioned(
+              top: topPadding + _backButtonInset,
+              left: _backButtonInset,
+              child: Semantics(
+                label: backTooltip,
+                button: true,
+                child: BmCircleButton(
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: onBack,
+                ),
+              ),
+            ),
         ],
       ),
     );

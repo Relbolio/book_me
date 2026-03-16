@@ -411,4 +411,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get passwordMismatch => 'Les mots de passe ne correspondent pas';
+
+  @override
+  String get roleSelectionTitle => 'Bienvenue !';
+
+  @override
+  String get roleSelectionSubtitle =>
+      'Comment souhaitez-vous utiliser BookMe ?';
+
+  @override
+  String get roleCreatorDescription =>
+      'Proposez vos services et gérez vos réservations';
+
+  @override
+  String get roleBookerDescription =>
+      'Découvrez et réservez des services près de vous';
+
+  @override
+  String get roleContinue => 'Continuer';
+
+  @override
+  String get roleSwitcherCurrentMode => 'Mode actuel';
+
+  @override
+  String get roleSwitcherSwitch => 'Changer d\'espace';
+
+  @override
+  String get roleCreator => 'Créateur';
+
+  @override
+  String get roleBooker => 'Réservant';
 }

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/routes/route_names.dart';
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_dimensions.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/extensions/context_ext.dart';
@@ -12,12 +11,15 @@ import '../../providers/auth_controller.dart';
 import '../widgets/auth_background_layout.dart';
 import '../widgets/auth_header.dart';
 
-/// Ecran de récupération de mot de passe — email → lien de réinitialisation.
+/// Écran de récupération de mot de passe — email → lien de réinitialisation.
+/// Le bouton retour est rendu via AuthBackgroundLayout.onBack (BmCircleButton
+/// dans la zone image), ce qui est cohérent avec RoleSelectionScreen.
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const ForgotPasswordScreen({super.key});
 
   @override
-  ConsumerState<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+  ConsumerState<ForgotPasswordScreen> createState() =>
+      _ForgotPasswordScreenState();
 }
 
 class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
@@ -35,7 +37,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isLoading = true);
-    await ref.read(authControllerProvider.notifier).resetPassword(_emailCtrl.text.trim());
+    await ref
+        .read(authControllerProvider.notifier)
+        .resetPassword(_emailCtrl.text.trim());
     if (!mounted) return;
     setState(() => _isLoading = false);
     final authState = ref.read(authControllerProvider);
@@ -46,106 +50,37 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     }
   }
 
-  // === PREVIOUS IMPLEMENTATION (flat layout) ===
-  // @override
-  // Widget build(BuildContext context) {
-  //   final colors = AppColors.of(context);
-  //   final l10n = context.l10n;
-  //
-  //   return Scaffold(
-  //     backgroundColor: colors.background,
-  //     body: SafeArea(
-  //       child: _submitted
-  //           ? _buildSuccessState(context, l10n, colors)
-  //           : _buildFormState(context, l10n, colors),
-  //     ),
-  //   );
-  // }
-  //
-  // Widget _buildFormState(BuildContext context, dynamic l10n, AppColorsScheme colors) {
-  //   return Form(
-  //     key: _formKey,
-  //     child: ListView(
-  //       padding: const EdgeInsets.symmetric(
-  //         horizontal: AppDimensions.screenPadding,
-  //         vertical: AppDimensions.sectionMarginTop,
-  //       ),
-  //       children: [
-  //         GestureDetector(
-  //           onTap: () => context.canPop() ? context.pop() : context.go(RouteNames.login),
-  //           child: Icon(Icons.arrow_back, color: colors.textPrimary),
-  //         ),
-  //         const SizedBox(height: AppDimensions.sectionMarginTop),
-  //         AuthHeader(title: l10n.forgotPasswordTitle, subtitle: l10n.forgotPasswordSubtitle),
-  //         const SizedBox(height: AppDimensions.sectionMarginTop),
-  //         BmTextField(
-  //           controller: _emailCtrl,
-  //           label: l10n.email,
-  //           keyboardType: TextInputType.emailAddress,
-  //           validator: (v) {
-  //             if (v == null || v.trim().isEmpty) return l10n.emailRequired;
-  //             if (!RegExp(r'^[\w\-\.]+@([\w\-]+\.)+[\w\-]{2,4}$').hasMatch(v)) return l10n.emailRequired;
-  //             return null;
-  //           },
-  //         ),
-  //         const SizedBox(height: AppDimensions.cardGap),
-  //         BmPrimaryButton(
-  //           label: l10n.sendResetLink,
-  //           isLoading: _isLoading,
-  //           onPressed: _isLoading ? null : _submit,
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-  //
-  // Widget _buildSuccessState(BuildContext context, dynamic l10n, AppColorsScheme colors) {
-  //   return Padding(
-  //     padding: const EdgeInsets.symmetric(horizontal: AppDimensions.screenPadding),
-  //     child: Column(
-  //       mainAxisAlignment: MainAxisAlignment.center,
-  //       children: [
-  //         const BmSuccessCircle(),
-  //         const SizedBox(height: AppDimensions.sectionMarginTop),
-  //         Text(l10n.resetLinkSent, style: AppTextStyles.h2(context), textAlign: TextAlign.center),
-  //         const SizedBox(height: AppDimensions.gap8),
-  //         Text(l10n.resetLinkSentDesc, style: AppTextStyles.bodySm(context), textAlign: TextAlign.center),
-  //         const SizedBox(height: AppDimensions.sectionMarginTop),
-  //         BmGhostButton(
-  //           label: l10n.backToLogin,
-  //           width: double.infinity,
-  //           onPressed: () => context.go(RouteNames.login),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-  // === END PREVIOUS IMPLEMENTATION ===
+  void _onBack() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(RouteNames.login);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final colors = AppColors.of(context);
     final l10n = context.l10n;
 
     return AuthBackgroundLayout(
+      // Le bouton retour est masqué sur l'écran de confirmation de succès
+      onBack: _submitted ? null : _onBack,
       child: _submitted
           ? _buildSuccessContent(context, l10n)
-          : _buildFormContent(context, l10n, colors),
+          : _buildFormContent(context, l10n),
     );
   }
 
-  Widget _buildFormContent(BuildContext context, dynamic l10n, AppColorsScheme colors) {
+  Widget _buildFormContent(BuildContext context, dynamic l10n) {
     return Form(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          GestureDetector(
-            onTap: () => context.canPop() ? context.pop() : context.go(RouteNames.login),
-            child: Icon(Icons.arrow_back, color: colors.textPrimary),
+          AuthHeader(
+            title: l10n.forgotPasswordTitle,
+            subtitle: l10n.forgotPasswordSubtitle,
           ),
-          const SizedBox(height: AppDimensions.sectionMarginTop),
-          AuthHeader(title: l10n.forgotPasswordTitle, subtitle: l10n.forgotPasswordSubtitle),
           const SizedBox(height: AppDimensions.sectionMarginTop),
           BmTextField(
             controller: _emailCtrl,
@@ -153,7 +88,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             keyboardType: TextInputType.emailAddress,
             validator: (v) {
               if (v == null || v.trim().isEmpty) return l10n.emailRequired;
-              if (!RegExp(r'^[\w\-\.]+@([\w\-]+\.)+[\w\-]{2,4}$').hasMatch(v)) return l10n.emailRequired;
+              if (!RegExp(r'^[\w\-\.]+@([\w\-]+\.)+[\w\-]{2,4}$')
+                  .hasMatch(v)) return l10n.emailRequired;
               return null;
             },
           ),
@@ -174,9 +110,17 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       children: [
         const Center(child: BmSuccessCircle()),
         const SizedBox(height: AppDimensions.sectionMarginTop),
-        Text(l10n.resetLinkSent, style: AppTextStyles.h2(context), textAlign: TextAlign.center),
+        Text(
+          l10n.resetLinkSent,
+          style: AppTextStyles.h2(context),
+          textAlign: TextAlign.center,
+        ),
         const SizedBox(height: AppDimensions.gap8),
-        Text(l10n.resetLinkSentDesc, style: AppTextStyles.bodySm(context), textAlign: TextAlign.center),
+        Text(
+          l10n.resetLinkSentDesc,
+          style: AppTextStyles.bodySm(context),
+          textAlign: TextAlign.center,
+        ),
         const SizedBox(height: AppDimensions.sectionMarginTop),
         BmGhostButton(
           label: l10n.backToLogin,

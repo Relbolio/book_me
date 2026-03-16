@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:book_me/l10n/app_localizations.dart';
+import 'package:book_me/shared/widgets/feedback/bm_snack_bar.dart';
 
 /// Extensions utilitaires sur BuildContext
 extension ContextExt on BuildContext {
@@ -27,13 +28,26 @@ extension ContextExt on BuildContext {
   /// Padding systeme (safe area)
   EdgeInsets get viewPadding => MediaQuery.viewPaddingOf(this);
 
-  /// Afficher un SnackBar
+  /// Afficher un SnackBar stylise (success par defaut, error si isError: true)
   void showSnackBar(String message, {bool isError = false}) {
+    ScaffoldMessenger.of(this).hideCurrentSnackBar();
     ScaffoldMessenger.of(this).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: isError ? colorScheme.error : null,
+      buildBmSnackBar(
+        context: this,
+        message: message,
+        variant: isError ? BmSnackBarVariant.error : BmSnackBarVariant.success,
       ),
+    );
+  }
+
+  /// Afficher un SnackBar avec variante specifique (success / error / info)
+  void showBmSnackBar(
+    String message, {
+    BmSnackBarVariant variant = BmSnackBarVariant.info,
+  }) {
+    ScaffoldMessenger.of(this).hideCurrentSnackBar();
+    ScaffoldMessenger.of(this).showSnackBar(
+      buildBmSnackBar(context: this, message: message, variant: variant),
     );
   }
 }
