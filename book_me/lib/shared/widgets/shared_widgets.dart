@@ -39,6 +39,7 @@ export 'layout/bm_step_indicator.dart';
 export 'layout/bm_tab_row.dart';
 export 'layout/bm_divider.dart';
 export 'layout/bm_page_dots.dart';
+export 'layout/bm_content_constraint.dart';
 
 // Media
 export 'media/bm_avatar.dart';

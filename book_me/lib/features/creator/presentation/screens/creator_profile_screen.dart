@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../providers/profile_form_provider.dart';
 import '../../../../config/routes/route_names.dart';
-import '../../../../config/theme/app_dimensions.dart';
 import '../../../../core/extensions/context_ext.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../widgets/creator_profile_form_body.dart';
@@ -90,15 +89,14 @@ class _CreatorProfileScreenState extends ConsumerState<CreatorProfileScreen> {
             Form(
               key: _formKey,
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppDimensions.screenPadding,
-                ),
-                child: CreatorProfileFormBody(
-                  nameController: _nameCtrl,
-                  descController: _descCtrl,
-                  addressController: _addressCtrl,
-                  visioController: _visioCtrl,
-                  descCount: _descCount,
+                child: BmContentConstraint(
+                  child: CreatorProfileFormBody(
+                    nameController: _nameCtrl,
+                    descController: _descCtrl,
+                    addressController: _addressCtrl,
+                    visioController: _visioCtrl,
+                    descCount: _descCount,
+                  ),
                 ),
               ),
             ),

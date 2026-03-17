@@ -25,8 +25,8 @@ class CreatorHomeScreen extends ConsumerWidget {
       backgroundColor: colors.background,
       body: SafeArea(
         child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: BmContentConstraint(
+            wide: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
