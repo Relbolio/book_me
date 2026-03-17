@@ -1177,6 +1177,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucune réservation aujourd\'hui'**
   String get noReservationsToday;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get tabHome;
+
+  /// No description provided for @tabBookings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations'**
+  String get tabBookings;
+
+  /// No description provided for @tabStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stats'**
+  String get tabStats;
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get tabProfile;
 }
 
 class _AppLocalizationsDelegate

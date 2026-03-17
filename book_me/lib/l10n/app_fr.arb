@@ -224,5 +224,10 @@
   "todayReservations": "Réservations du jour",
   "mySessions": "Mes sessions",
   "noSessionsYet": "Aucune session créée",
-  "noReservationsToday": "Aucune réservation aujourd'hui"
+  "noReservationsToday": "Aucune réservation aujourd'hui",
+
+  "tabHome": "Accueil",
+  "tabBookings": "Réservations",
+  "tabStats": "Stats",
+  "tabProfile": "Profil"
 }

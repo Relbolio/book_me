@@ -36,7 +36,8 @@
       "Read(//c/Users/Peex-10/Documents/my-projet/new/**)",
       "Bash(sed \"s|^|  |\")",
       "Bash(done)",
-      "Bash(flutter gen-l10n:*)"
+      "Bash(flutter gen-l10n:*)",
+      "Bash(git commit:*)"
     ]
   }
 }

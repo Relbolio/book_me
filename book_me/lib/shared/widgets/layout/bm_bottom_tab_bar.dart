@@ -39,7 +39,9 @@ class BmBottomTabBar extends StatelessWidget {
     final leftTabs = tabs.take(2).toList();
     final rightTabs = tabs.skip(2).toList();
 
-    Widget bar = Container(
+    Widget bar = SizedBox(
+      height: 82,
+      child: Container(
       decoration: BoxDecoration(
         color: isDark
             ? const Color(0xFF0F172A).withValues(alpha: 0.94)
@@ -62,6 +64,7 @@ class BmBottomTabBar extends StatelessWidget {
               ),
         ],
       ),
+    ),
     );
 
     if (isDark) {
@@ -117,6 +120,8 @@ class BmBottomTabBar extends StatelessWidget {
                     style: AppTextStyles.tabLabel(context).copyWith(
                       color: isActive ? AppColors.blue : const Color(0xFF64748B),
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),

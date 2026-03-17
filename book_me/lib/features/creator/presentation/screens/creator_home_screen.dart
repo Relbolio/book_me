@@ -25,13 +25,12 @@ class CreatorHomeScreen extends ConsumerWidget {
       backgroundColor: colors.background,
       body: SafeArea(
         child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // ── TopBar ──────────────────────────────────
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: BmTopBar(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                BmTopBar(
                   greeting: l10n.greetingCreator,
                   name: profile?.businessName ?? '...',
                   avatarImageUrl: profile?.businessLogoUrl,
@@ -46,52 +45,28 @@ class CreatorHomeScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
-              ),
-
-              // ── Stats card ──────────────────────────────
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: const CreatorStatsCard(),
-              ),
-
-              const SizedBox(height: 8),
-
-              // ── CTA créer session ───────────────────────
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: BmPrimaryButton(
+                const CreatorStatsCard(),
+                const SizedBox(height: 8),
+                BmPrimaryButton(
                   label: l10n.createASession,
                   icon: const Icon(Icons.add, size: 18),
                   onPressed: () {},
                 ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // ── Réservations du jour ────────────────────
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: _HomeSection(
+                const SizedBox(height: 24),
+                _HomeSection(
                   title: l10n.todayReservations,
                   emptyIcon: Icons.calendar_today_outlined,
                   emptyLabel: l10n.noReservationsToday,
                 ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // ── Mes sessions ────────────────────────────
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: _HomeSection(
+                const SizedBox(height: 24),
+                _HomeSection(
                   title: l10n.mySessions,
                   emptyIcon: Icons.event_note_outlined,
                   emptyLabel: l10n.noSessionsYet,
                 ),
-              ),
-
-              const SizedBox(height: 24),
-            ],
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),
@@ -100,10 +75,10 @@ class CreatorHomeScreen extends ConsumerWidget {
         onTap: (_) {},
         onFabTap: () {},
         tabs: [
-          BmTabItem(icon: Icons.home_outlined, label: l10n.creatorHome),
-          BmTabItem(icon: Icons.calendar_month_outlined, label: l10n.reservations),
-          BmTabItem(icon: Icons.bar_chart_outlined, label: l10n.dashboard),
-          BmTabItem(icon: Icons.person_outline, label: l10n.creatorProfile),
+          BmTabItem(icon: Icons.home_outlined, label: l10n.tabHome),
+          BmTabItem(icon: Icons.calendar_month_outlined, label: l10n.tabBookings),
+          BmTabItem(icon: Icons.bar_chart_outlined, label: l10n.tabStats),
+          BmTabItem(icon: Icons.person_outline, label: l10n.tabProfile),
         ],
       ),
     );

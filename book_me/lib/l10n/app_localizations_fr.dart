@@ -565,4 +565,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noReservationsToday => 'Aucune réservation aujourd\'hui';
+
+  @override
+  String get tabHome => 'Accueil';
+
+  @override
+  String get tabBookings => 'Réservations';
+
+  @override
+  String get tabStats => 'Stats';
+
+  @override
+  String get tabProfile => 'Profil';
 }
