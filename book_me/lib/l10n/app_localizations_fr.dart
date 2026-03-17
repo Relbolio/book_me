@@ -441,4 +441,128 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get roleBooker => 'Réservant';
+
+  @override
+  String get businessProfileTitle => 'Profil Business';
+
+  @override
+  String get businessName => 'Nom du business';
+
+  @override
+  String get businessNameHint => 'Ex : Studio Beauté Aya';
+
+  @override
+  String get businessDescription => 'Description';
+
+  @override
+  String get businessDescriptionHint =>
+      'Décrivez votre activité en quelques mots...';
+
+  @override
+  String get sectorSelection => 'Secteur d\'activité';
+
+  @override
+  String get physicalAddress => 'Adresse physique';
+
+  @override
+  String get physicalAddressHint => 'Ex : 123 Rue de Cocody, Abidjan';
+
+  @override
+  String get visioLink => 'Lien visioconférence';
+
+  @override
+  String get visioLinkHint => 'Ex : https://meet.google.com/xxx';
+
+  @override
+  String get createMyProfile => 'Créer mon profil';
+
+  @override
+  String get optionalLabel => 'Optionnel';
+
+  @override
+  String get requiredFields => 'Champs obligatoires';
+
+  @override
+  String get addressOrVisioRequired =>
+      'Veuillez renseigner une adresse ou un lien visio';
+
+  @override
+  String get sectorHotellerie => 'Hôtellerie';
+
+  @override
+  String get sectorRestauration => 'Restauration';
+
+  @override
+  String get sectorMedical => 'Médical';
+
+  @override
+  String get sectorBeaute => 'Beauté';
+
+  @override
+  String get sectorSport => 'Sport';
+
+  @override
+  String get sectorFormation => 'Formation';
+
+  @override
+  String get sectorConseil => 'Conseil';
+
+  @override
+  String get sectorServicesDomicile => 'Services à domicile';
+
+  @override
+  String get sectorTourisme => 'Tourisme';
+
+  @override
+  String get uploadLogo => 'Ajouter un logo';
+
+  @override
+  String get chooseFromGallery => 'Choisir depuis la galerie';
+
+  @override
+  String get takePhoto => 'Prendre une photo';
+
+  @override
+  String get removeImage => 'Supprimer l\'image';
+
+  @override
+  String get imageTooLarge => 'L\'image ne doit pas dépasser 2 Mo';
+
+  @override
+  String get invalidImageFormat => 'Format invalide. Utilisez JPG, PNG ou WEBP';
+
+  @override
+  String get fieldRequired => 'Ce champ est requis';
+
+  @override
+  String get descriptionTooLong => '300 caractères maximum';
+
+  @override
+  String characterCount(int count) {
+    return '$count/300';
+  }
+
+  @override
+  String get greetingCreator => 'Bonjour,';
+
+  @override
+  String get totalSessions => 'Sessions';
+
+  @override
+  String get fillRate => 'Taux remplissage';
+
+  @override
+  String get revenue => 'Revenus';
+
+  @override
+  String get todayReservations => 'Réservations du jour';
+
+  @override
+  String get mySessions => 'Mes sessions';
+
+  @override
+  String get noSessionsYet => 'Aucune session créée';
+
+  @override
+  String get noReservationsToday => 'Aucune réservation aujourd\'hui';
 }

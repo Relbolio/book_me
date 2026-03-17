@@ -61,16 +61,19 @@ class _RouterNotifier extends ChangeNotifier {
 }
 
 /// Determine la destination en fonction du profil utilisateur
-/// Priorite : emailVerified → roleSelected → home par role
+/// Priorite : emailVerified → roleSelected → onboardingCompleted → home par role
 String _profileBasedTarget(
   UserRole role, {
   required bool emailVerified,
   required bool roleSelected,
+  required bool onboardingCompleted,
 }) {
   if (!emailVerified) return RouteNames.emailVerification;
   if (!roleSelected) return RouteNames.roleSelection;
   return switch (role) {
-    UserRole.creator || UserRole.dual => RouteNames.creatorHome,
+    UserRole.creator || UserRole.dual => onboardingCompleted
+        ? RouteNames.creatorHome
+        : RouteNames.creatorProfile,
     UserRole.booker => RouteNames.bookerHome,
   };
 }
@@ -108,6 +111,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               profile.role,
               emailVerified: profile.emailVerified,
               roleSelected: profile.roleSelected,
+              onboardingCompleted: profile.onboardingCompleted,
             );
             debugPrint('[Router] → $target (logged in)');
             return target;
@@ -145,7 +149,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
       // Certains ecrans auth sont accessibles apres connexion (email non verifie, selection role)
       final isPostSignUpRoute = location == RouteNames.emailVerification ||
-          location == RouteNames.roleSelection;
+          location == RouteNames.roleSelection ||
+          location == RouteNames.creatorProfile;
       if (isLoggedIn && isAuthRoute && !isPostSignUpRoute) {
         final profile = ref.read(currentUserProfileProvider).value;
         if (profile == null) {
@@ -156,6 +161,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           profile.role,
           emailVerified: profile.emailVerified,
           roleSelected: profile.roleSelected,
+          onboardingCompleted: profile.onboardingCompleted,
         );
         debugPrint('[Router] → redirect to $target (logged in on auth route)');
         return target;

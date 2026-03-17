@@ -174,5 +174,55 @@
   "roleSwitcherCurrentMode": "Mode actuel",
   "roleSwitcherSwitch": "Changer d'espace",
   "roleCreator": "Créateur",
-  "roleBooker": "Réservant"
+  "roleBooker": "Réservant",
+
+  "businessProfileTitle": "Profil Business",
+  "businessName": "Nom du business",
+  "businessNameHint": "Ex : Studio Beauté Aya",
+  "businessDescription": "Description",
+  "businessDescriptionHint": "Décrivez votre activité en quelques mots...",
+  "sectorSelection": "Secteur d'activité",
+  "physicalAddress": "Adresse physique",
+  "physicalAddressHint": "Ex : 123 Rue de Cocody, Abidjan",
+  "visioLink": "Lien visioconférence",
+  "visioLinkHint": "Ex : https://meet.google.com/xxx",
+  "createMyProfile": "Créer mon profil",
+  "optionalLabel": "Optionnel",
+  "requiredFields": "Champs obligatoires",
+  "addressOrVisioRequired": "Veuillez renseigner une adresse ou un lien visio",
+
+  "sectorHotellerie": "Hôtellerie",
+  "sectorRestauration": "Restauration",
+  "sectorMedical": "Médical",
+  "sectorBeaute": "Beauté",
+  "sectorSport": "Sport",
+  "sectorFormation": "Formation",
+  "sectorConseil": "Conseil",
+  "sectorServicesDomicile": "Services à domicile",
+  "sectorTourisme": "Tourisme",
+
+  "uploadLogo": "Ajouter un logo",
+  "chooseFromGallery": "Choisir depuis la galerie",
+  "takePhoto": "Prendre une photo",
+  "removeImage": "Supprimer l'image",
+  "imageTooLarge": "L'image ne doit pas dépasser 2 Mo",
+  "invalidImageFormat": "Format invalide. Utilisez JPG, PNG ou WEBP",
+
+  "fieldRequired": "Ce champ est requis",
+  "descriptionTooLong": "300 caractères maximum",
+  "characterCount": "{count}/300",
+  "@characterCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "greetingCreator": "Bonjour,",
+  "totalSessions": "Sessions",
+  "fillRate": "Taux remplissage",
+  "revenue": "Revenus",
+  "todayReservations": "Réservations du jour",
+  "mySessions": "Mes sessions",
+  "noSessionsYet": "Aucune session créée",
+  "noReservationsToday": "Aucune réservation aujourd'hui"
 }

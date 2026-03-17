@@ -937,6 +937,246 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Réservant'**
   String get roleBooker;
+
+  /// No description provided for @businessProfileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil Business'**
+  String get businessProfileTitle;
+
+  /// No description provided for @businessName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du business'**
+  String get businessName;
+
+  /// No description provided for @businessNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex : Studio Beauté Aya'**
+  String get businessNameHint;
+
+  /// No description provided for @businessDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get businessDescription;
+
+  /// No description provided for @businessDescriptionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez votre activité en quelques mots...'**
+  String get businessDescriptionHint;
+
+  /// No description provided for @sectorSelection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Secteur d\'activité'**
+  String get sectorSelection;
+
+  /// No description provided for @physicalAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse physique'**
+  String get physicalAddress;
+
+  /// No description provided for @physicalAddressHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex : 123 Rue de Cocody, Abidjan'**
+  String get physicalAddressHint;
+
+  /// No description provided for @visioLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien visioconférence'**
+  String get visioLink;
+
+  /// No description provided for @visioLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex : https://meet.google.com/xxx'**
+  String get visioLinkHint;
+
+  /// No description provided for @createMyProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer mon profil'**
+  String get createMyProfile;
+
+  /// No description provided for @optionalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Optionnel'**
+  String get optionalLabel;
+
+  /// No description provided for @requiredFields.
+  ///
+  /// In fr, this message translates to:
+  /// **'Champs obligatoires'**
+  String get requiredFields;
+
+  /// No description provided for @addressOrVisioRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez renseigner une adresse ou un lien visio'**
+  String get addressOrVisioRequired;
+
+  /// No description provided for @sectorHotellerie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hôtellerie'**
+  String get sectorHotellerie;
+
+  /// No description provided for @sectorRestauration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restauration'**
+  String get sectorRestauration;
+
+  /// No description provided for @sectorMedical.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médical'**
+  String get sectorMedical;
+
+  /// No description provided for @sectorBeaute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Beauté'**
+  String get sectorBeaute;
+
+  /// No description provided for @sectorSport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport'**
+  String get sectorSport;
+
+  /// No description provided for @sectorFormation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formation'**
+  String get sectorFormation;
+
+  /// No description provided for @sectorConseil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseil'**
+  String get sectorConseil;
+
+  /// No description provided for @sectorServicesDomicile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services à domicile'**
+  String get sectorServicesDomicile;
+
+  /// No description provided for @sectorTourisme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tourisme'**
+  String get sectorTourisme;
+
+  /// No description provided for @uploadLogo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un logo'**
+  String get uploadLogo;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir depuis la galerie'**
+  String get chooseFromGallery;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre une photo'**
+  String get takePhoto;
+
+  /// No description provided for @removeImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'image'**
+  String get removeImage;
+
+  /// No description provided for @imageTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'image ne doit pas dépasser 2 Mo'**
+  String get imageTooLarge;
+
+  /// No description provided for @invalidImageFormat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format invalide. Utilisez JPG, PNG ou WEBP'**
+  String get invalidImageFormat;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce champ est requis'**
+  String get fieldRequired;
+
+  /// No description provided for @descriptionTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'300 caractères maximum'**
+  String get descriptionTooLong;
+
+  /// No description provided for @characterCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count}/300'**
+  String characterCount(int count);
+
+  /// No description provided for @greetingCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour,'**
+  String get greetingCreator;
+
+  /// No description provided for @totalSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sessions'**
+  String get totalSessions;
+
+  /// No description provided for @fillRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux remplissage'**
+  String get fillRate;
+
+  /// No description provided for @revenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus'**
+  String get revenue;
+
+  /// No description provided for @todayReservations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations du jour'**
+  String get todayReservations;
+
+  /// No description provided for @mySessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes sessions'**
+  String get mySessions;
+
+  /// No description provided for @noSessionsYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune session créée'**
+  String get noSessionsYet;
+
+  /// No description provided for @noReservationsToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réservation aujourd\'hui'**
+  String get noReservationsToday;
 }
 
 class _AppLocalizationsDelegate
