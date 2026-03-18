@@ -28,7 +28,16 @@ class BmStickyCta extends StatelessWidget {
             : Colors.white.withValues(alpha: 0.95),
         border: Border(top: BorderSide(color: colors.glassBorder)),
       ),
-      child: child,
+      child: AppDimensions.isTablet(context)
+          ? Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppDimensions.contentMaxWidthWide,
+                ),
+                child: child,
+              ),
+            )
+          : child,
     );
 
     if (isDark) {

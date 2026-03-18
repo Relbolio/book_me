@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_dimensions.dart';
 import '../../../../shared/widgets/buttons/bm_circle_button.dart';
+import '../../../../shared/widgets/layout/bm_content_constraint.dart';
 
 /// Layout d'arriere-plan pour les ecrans d'authentification.
 /// Affiche une image en fond et un conteneur style bottom sheet a 70%.
@@ -78,8 +79,11 @@ class AuthBackgroundLayout extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             child: FractionallySizedBox(
               heightFactor: _sheetHeightFactor,
-              widthFactor: 1.0,
+              widthFactor: AppDimensions.isTablet(context) ? null : 1.0,
               child: Container(
+                constraints: AppDimensions.isTablet(context)
+                    ? const BoxConstraints(maxWidth: AppDimensions.contentMaxWidthWide)
+                    : null,
                 decoration: BoxDecoration(
                   color: colors.background,
                   borderRadius: const BorderRadius.only(
@@ -98,13 +102,12 @@ class AuthBackgroundLayout extends StatelessWidget {
                   ],
                 ),
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppDimensions.screenPadding,
-                    AppDimensions.sectionMarginTop,
-                    AppDimensions.screenPadding,
-                    AppDimensions.sectionMarginTop,
+                  padding: EdgeInsets.symmetric(
+                    vertical: AppDimensions.sectionMarginTop,
                   ),
-                  child: child,
+                  child: BmContentConstraint(
+                    child: child,
+                  ),
                 ),
               ),
             ),

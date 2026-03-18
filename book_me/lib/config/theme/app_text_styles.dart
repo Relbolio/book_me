@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
+import 'app_dimensions.dart';
 
 /// Styles typographiques BookMe — DM Sans, tous les styles définis.
 /// Les couleurs sont contextuelles (mode dark/light via AppColors.of(context)).
 /// Utilisation : AppTextStyles.h2(context)
 class AppTextStyles {
   AppTextStyles._();
+
+  /// Facteur d'echelle headings sur tablette (+12%)
+  static double _headingScale(BuildContext context) =>
+      AppDimensions.isTablet(context) ? 1.12 : 1.0;
 
   static TextStyle _base({
     required double size,
@@ -22,15 +27,15 @@ class AppTextStyles {
       );
 
   // ── Headings ────────────────────────────────────
-  /// h2 : 20px, weight 700
-  static TextStyle h2(BuildContext context) => _base(size: 20, weight: FontWeight.w700).copyWith(
-        color: AppColors.of(context).textPrimary,
-      );
+  /// h2 : 20px (22.4px tablette), weight 700
+  static TextStyle h2(BuildContext context) => _base(
+        size: 20 * _headingScale(context), weight: FontWeight.w700,
+      ).copyWith(color: AppColors.of(context).textPrimary);
 
-  /// h3 : 16px, weight 700
-  static TextStyle h3(BuildContext context) => _base(size: 16, weight: FontWeight.w700).copyWith(
-        color: AppColors.of(context).textPrimary,
-      );
+  /// h3 : 16px (17.9px tablette), weight 700
+  static TextStyle h3(BuildContext context) => _base(
+        size: 16 * _headingScale(context), weight: FontWeight.w700,
+      ).copyWith(color: AppColors.of(context).textPrimary);
 
   // ── Body ────────────────────────────────────────
   /// body : 14px, weight 400

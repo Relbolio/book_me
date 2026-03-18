@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -23,6 +24,31 @@ class CreatorProfileController extends AsyncNotifier<void> {
     state = await AsyncValue.guard(() async {
       final userId = ref.read(currentFirebaseUserProvider)!.uid;
       await ref.read(userFirestoreServiceProvider).createCreatorProfile(userId, profile);
+    });
+  }
+
+  /// Cree le profil avec upload logo optionnel + marque onboardingCompleted
+  Future<void> createProfileWithLogo(CreatorProfile profile, File? logoFile) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      final userId = ref.read(currentFirebaseUserProvider)!.uid;
+
+      String? logoUrl;
+      if (logoFile != null) {
+        logoUrl = await ref.read(storageServiceProvider).uploadBusinessLogo(userId, logoFile);
+      }
+
+      final finalProfile = logoUrl != null
+          ? profile.copyWith(businessLogoUrl: logoUrl)
+          : profile;
+
+      await ref.read(userFirestoreServiceProvider).createCreatorProfile(userId, finalProfile);
+
+      // Marquer onboarding comme termine
+      await ref.read(userFirestoreServiceProvider).update(
+        userId,
+        {'onboardingCompleted': true},
+      );
     });
   }
 

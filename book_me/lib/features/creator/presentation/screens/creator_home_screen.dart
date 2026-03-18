@@ -2,56 +2,128 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../providers/creator_profile_provider.dart';
 import '../../../../config/routes/route_names.dart';
 import '../../../../config/theme/app_colors.dart';
-import '../../../../config/theme/app_dimensions.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/extensions/context_ext.dart';
-import '../../../../shared/widgets/buttons/bm_primary_button.dart';
-import '../../../auth/providers/auth_controller.dart';
+import '../../../../shared/widgets/shared_widgets.dart';
+import '../widgets/creator_stats_card.dart';
 
-/// Ecran #5 — Accueil Createur
-/// - Liste de mes sessions (grille ou liste)
-/// - Bouton "Creer une session" (CTA principal)
-/// - Apercu des reservations du jour
-/// - Stats rapides : reservations a venir, solde total
+/// Ecran #5 — Tableau de bord du créateur.
+/// Affiche stats, CTA créer session, réservations du jour et sessions.
 class CreatorHomeScreen extends ConsumerWidget {
   const CreatorHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // TODO: Implementer le contenu complet de l'ecran
+    final colors = AppColors.of(context);
+    final l10n = context.l10n;
+    final profile = ref.watch(creatorProfileProvider).value;
+
     return Scaffold(
-      backgroundColor: AppColors.of(context).background,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppDimensions.screenPadding),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                context.l10n.creatorHome,
-                style: AppTextStyles.h2(context),
-              ),
-              const SizedBox(height: AppDimensions.sectionMarginTop),
-              // CTA principal — creation de session
-              BmPrimaryButton(
-                label: context.l10n.createASession,
-                icon: const Icon(Icons.add, color: Colors.white, size: AppDimensions.iconLg),
-                onPressed: () => context.push(RouteNames.sessionCreate),
-              ),
-              const SizedBox(height: AppDimensions.gap16),
-              // Bouton provisoire de deconnexion
-              ElevatedButton.icon(
-                onPressed: () => ref.read(authControllerProvider.notifier).signOut(),
-                icon: const Icon(Icons.logout),
-                label: const Text('Se deconnecter'),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-              ),
-            ],
+      backgroundColor: colors.background,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: BmContentConstraint(
+            wide: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                BmTopBar(
+                  greeting: l10n.greetingCreator,
+                  name: profile?.businessName ?? '...',
+                  avatarImageUrl: profile?.businessLogoUrl,
+                  actions: [
+                    BmIconButton(
+                      icon: const Icon(Icons.notifications_outlined),
+                      onPressed: () => context.push(RouteNames.notifications),
+                    ),
+                    BmIconButton(
+                      icon: const Icon(Icons.settings_outlined),
+                      onPressed: () {},
+                    ),
+                  ],
+                ),
+                const CreatorStatsCard(),
+                const SizedBox(height: 8),
+                BmPrimaryButton(
+                  label: l10n.createASession,
+                  icon: const Icon(Icons.add, size: 18),
+                  onPressed: () => context.push(RouteNames.sessionCreate),
+                ),
+                const SizedBox(height: 24),
+                _HomeSection(
+                  title: l10n.todayReservations,
+                  emptyIcon: Icons.calendar_today_outlined,
+                  emptyLabel: l10n.noReservationsToday,
+                ),
+                const SizedBox(height: 24),
+                _HomeSection(
+                  title: l10n.mySessions,
+                  emptyIcon: Icons.event_note_outlined,
+                  emptyLabel: l10n.noSessionsYet,
+                ),
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),
+      bottomNavigationBar: BmBottomTabBar(
+        currentIndex: 0,
+        onTap: (_) {},
+        onFabTap: () {},
+        tabs: [
+          BmTabItem(icon: Icons.home_outlined, label: l10n.tabHome),
+          BmTabItem(
+            icon: Icons.calendar_month_outlined,
+            label: l10n.tabBookings,
+          ),
+          BmTabItem(icon: Icons.bar_chart_outlined, label: l10n.tabStats),
+          BmTabItem(icon: Icons.person_outline, label: l10n.tabProfile),
+        ],
+      ),
+    );
+  }
+}
+
+/// Section générique avec en-tête et état vide.
+class _HomeSection extends StatelessWidget {
+  const _HomeSection({
+    required this.title,
+    required this.emptyIcon,
+    required this.emptyLabel,
+  });
+
+  final String title;
+  final IconData emptyIcon;
+  final String emptyLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        BmSectionHeader(title: title),
+        BmCard(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(emptyIcon, size: 40, color: colors.textTertiary),
+                  const SizedBox(height: 12),
+                  Text(emptyLabel, style: AppTextStyles.secondary(context)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

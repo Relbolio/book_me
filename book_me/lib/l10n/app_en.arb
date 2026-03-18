@@ -324,6 +324,21 @@
   "publishedShare": "Share",
   "publishedViewSessions": "View my sessions",
 
+  "businessProfileTitle": "Business Profile",
+  "businessName": "Business name",
+  "businessNameHint": "E.g. Aya Beauty Studio",
+  "businessDescription": "Description",
+  "businessDescriptionHint": "Describe your business in a few words...",
+  "sectorSelection": "Business sector",
+  "physicalAddress": "Physical address",
+  "physicalAddressHint": "E.g. 123 Cocody Street, Abidjan",
+  "visioLink": "Video conference link",
+  "visioLinkHint": "E.g. https://meet.google.com/xxx",
+  "createMyProfile": "Create my profile",
+  "optionalLabel": "Optional",
+  "requiredFields": "Required fields",
+  "addressOrVisioRequired": "Please provide an address or a video link",
+
   "sectorHotellerie": "Hospitality",
   "sectorRestauration": "Restaurant",
   "sectorMedical": "Medical",
@@ -332,6 +347,7 @@
   "sectorFormation": "Training",
   "sectorConseil": "Consulting",
   "sectorDomicile": "Home services",
+  "sectorServicesDomicile": "Home services",
   "sectorTourisme": "Tourism & Leisure",
 
   "sectorHotellerieServiceName": "Room type name",
@@ -503,5 +519,35 @@
   "draftRestoreTitle": "Draft available",
   "draftRestoreDesc": "You have an unfinished session. Would you like to resume?",
   "draftRestoreRestore": "Restore",
-  "draftRestoreIgnore": "Ignore"
+  "draftRestoreIgnore": "Ignore",
+
+  "uploadLogo": "Add a logo",
+  "chooseFromGallery": "Choose from gallery",
+  "takePhoto": "Take a photo",
+  "removeImage": "Remove image",
+  "imageTooLarge": "Image must not exceed 2 MB",
+  "invalidImageFormat": "Invalid format. Use JPG, PNG or WEBP",
+
+  "fieldRequired": "This field is required",
+  "descriptionTooLong": "300 characters maximum",
+  "characterCount": "{count}/300",
+  "@characterCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "greetingCreator": "Hello,",
+  "totalSessions": "Sessions",
+  "fillRate": "Fill rate",
+  "revenue": "Revenue",
+  "todayReservations": "Today's reservations",
+  "mySessions": "My sessions",
+  "noSessionsYet": "No sessions created yet",
+  "noReservationsToday": "No reservations today",
+
+  "tabHome": "Home",
+  "tabBookings": "Bookings",
+  "tabStats": "Stats",
+  "tabProfile": "Profile"
 }

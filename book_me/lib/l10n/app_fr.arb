@@ -325,6 +325,21 @@
   "publishedShare": "Partager",
   "publishedViewSessions": "Voir mes sessions",
 
+  "businessProfileTitle": "Profil Business",
+  "businessName": "Nom du business",
+  "businessNameHint": "Ex : Studio Beauté Aya",
+  "businessDescription": "Description",
+  "businessDescriptionHint": "Décrivez votre activité en quelques mots...",
+  "sectorSelection": "Secteur d'activité",
+  "physicalAddress": "Adresse physique",
+  "physicalAddressHint": "Ex : 123 Rue de Cocody, Abidjan",
+  "visioLink": "Lien visioconférence",
+  "visioLinkHint": "Ex : https://meet.google.com/xxx",
+  "createMyProfile": "Créer mon profil",
+  "optionalLabel": "Optionnel",
+  "requiredFields": "Champs obligatoires",
+  "addressOrVisioRequired": "Veuillez renseigner une adresse ou un lien visio",
+
   "sectorHotellerie": "Hôtellerie",
   "sectorRestauration": "Restauration",
   "sectorMedical": "Médical",
@@ -333,6 +348,7 @@
   "sectorFormation": "Formation",
   "sectorConseil": "Conseil",
   "sectorDomicile": "Services à domicile",
+  "sectorServicesDomicile": "Services à domicile",
   "sectorTourisme": "Tourisme & Loisirs",
 
   "sectorHotellerieServiceName": "Nom du type de chambre",
@@ -504,5 +520,35 @@
   "draftRestoreTitle": "Brouillon disponible",
   "draftRestoreDesc": "Vous avez une session en cours de création. Souhaitez-vous la reprendre ?",
   "draftRestoreRestore": "Restaurer",
-  "draftRestoreIgnore": "Ignorer"
+  "draftRestoreIgnore": "Ignorer",
+
+  "uploadLogo": "Ajouter un logo",
+  "chooseFromGallery": "Choisir depuis la galerie",
+  "takePhoto": "Prendre une photo",
+  "removeImage": "Supprimer l'image",
+  "imageTooLarge": "L'image ne doit pas dépasser 2 Mo",
+  "invalidImageFormat": "Format invalide. Utilisez JPG, PNG ou WEBP",
+
+  "fieldRequired": "Ce champ est requis",
+  "descriptionTooLong": "300 caractères maximum",
+  "characterCount": "{count}/300",
+  "@characterCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "greetingCreator": "Bonjour,",
+  "totalSessions": "Sessions",
+  "fillRate": "Taux remplissage",
+  "revenue": "Revenus",
+  "todayReservations": "Réservations du jour",
+  "mySessions": "Mes sessions",
+  "noSessionsYet": "Aucune session créée",
+  "noReservationsToday": "Aucune réservation aujourd'hui",
+
+  "tabHome": "Accueil",
+  "tabBookings": "Réservations",
+  "tabStats": "Stats",
+  "tabProfile": "Profil"
 }

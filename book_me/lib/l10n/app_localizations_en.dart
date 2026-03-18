@@ -776,6 +776,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishedViewSessions => 'View my sessions';
 
   @override
+  String get businessProfileTitle => 'Business Profile';
+
+  @override
+  String get businessName => 'Business name';
+
+  @override
+  String get businessNameHint => 'E.g. Aya Beauty Studio';
+
+  @override
+  String get businessDescription => 'Description';
+
+  @override
+  String get businessDescriptionHint =>
+      'Describe your business in a few words...';
+
+  @override
+  String get sectorSelection => 'Business sector';
+
+  @override
+  String get physicalAddress => 'Physical address';
+
+  @override
+  String get physicalAddressHint => 'E.g. 123 Cocody Street, Abidjan';
+
+  @override
+  String get visioLink => 'Video conference link';
+
+  @override
+  String get visioLinkHint => 'E.g. https://meet.google.com/xxx';
+
+  @override
+  String get createMyProfile => 'Create my profile';
+
+  @override
+  String get optionalLabel => 'Optional';
+
+  @override
+  String get requiredFields => 'Required fields';
+
+  @override
+  String get addressOrVisioRequired =>
+      'Please provide an address or a video link';
+
+  @override
   String get sectorHotellerie => 'Hospitality';
 
   @override
@@ -798,6 +842,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sectorDomicile => 'Home services';
+
+  @override
+  String get sectorServicesDomicile => 'Home services';
 
   @override
   String get sectorTourisme => 'Tourism & Leisure';
@@ -1281,4 +1328,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get draftRestoreIgnore => 'Ignore';
+
+  @override
+  String get uploadLogo => 'Add a logo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get removeImage => 'Remove image';
+
+  @override
+  String get imageTooLarge => 'Image must not exceed 2 MB';
+
+  @override
+  String get invalidImageFormat => 'Invalid format. Use JPG, PNG or WEBP';
+
+  @override
+  String get fieldRequired => 'This field is required';
+
+  @override
+  String get descriptionTooLong => '300 characters maximum';
+
+  @override
+  String characterCount(int count) {
+    return '$count/300';
+  }
+
+  @override
+  String get greetingCreator => 'Hello,';
+
+  @override
+  String get totalSessions => 'Sessions';
+
+  @override
+  String get fillRate => 'Fill rate';
+
+  @override
+  String get revenue => 'Revenue';
+
+  @override
+  String get todayReservations => 'Today\'s reservations';
+
+  @override
+  String get mySessions => 'My sessions';
+
+  @override
+  String get noSessionsYet => 'No sessions created yet';
+
+  @override
+  String get noReservationsToday => 'No reservations today';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabBookings => 'Bookings';
+
+  @override
+  String get tabStats => 'Stats';
+
+  @override
+  String get tabProfile => 'Profile';
 }

@@ -5,9 +5,15 @@ import '../../../core/providers/firebase_providers.dart';
 import '../../../core/providers/shared_providers.dart';
 import '../../../data/Datamodel/models/user.dart' as app;
 
-/// Stream de l'etat d'authentification Firebase
+/// Stream de l'etat d'authentification Firebase.
+/// Renvoie Stream.value(null) si Firebase n'est pas encore initialise
+/// (ex: dev sans FlutterFire CLI).
 final authStateProvider = StreamProvider<User?>((ref) {
-  return ref.watch(firebaseAuthProvider).authStateChanges();
+  try {
+    return ref.watch(firebaseAuthProvider).authStateChanges();
+  } catch (_) {
+    return Stream.value(null);
+  }
 });
 
 /// Utilisateur Firebase courant
