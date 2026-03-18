@@ -6,13 +6,13 @@
 
 Feature centrale de BookMe (Phase 2 — Fonctionnalites Createur, priorite P0). Ce spec couvre les user stories US-050 a US-055 (`userStories/05_creation_session_generale.md`) et US-060 a US-068 (`userStories/06_creation_session_par_secteur.md`).
 
-L'objectif est d'implementer le flux complet de creation de session en 4 etapes avec adaptation dynamique selon le secteur d'activite du createur. C'est le point fort de l'application — le flow doit etre intuitif, moderne, et extensible.
+L'objectif est d'implementer le flux complet de creation de session en 5 etapes avec adaptation dynamique selon le secteur d'activite du createur. C'est le point fort de l'application — le flow doit etre intuitif, moderne, et extensible.
 
 **Etat actuel du code** :
 - `SessionCreateScreen` existe comme placeholder (TODO) avec un `_currentStep` mais aucune UI — `book_me/lib/features/creator/presentation/screens/session_create/session_create_screen.dart`
-- Les 4 ecrans d'etapes existent comme placeholders (TODO, retournent `SizedBox.shrink()`) : `step_info_screen.dart`, `step_services_screen.dart`, `step_schedule_screen.dart`, `step_config_screen.dart`
+- Les 4 ecrans d'etapes existent comme placeholders (TODO, retournent `SizedBox.shrink()`) : `step_info_screen.dart`, `step_services_screen.dart`, `step_schedule_screen.dart`, `step_config_screen.dart`. Un 5eme ecran (`step_summary_screen.dart`) sera cree pour le recapitulatif avant publication
 - Le modele `Session` est complet avec tous les champs necessaires (sector, visibility, reservationType, capacityPerSlot, confirmationMode, cancellationPolicyHours, isRecurrent, recurrencePattern)
-- Le modele `Service` est generique (name, description, durationMinutes, priceInFCFA, displayOrder, isActive) — ne contient pas encore de champs specifiques par secteur
+- Le modele `Service` est generique (name, description, durationMinutes, priceInFCFA, displayOrder, isActive) — la duree et le prix seront migres vers les donnees sectorielles car leur semantique varie trop entre secteurs (nuitee vs minutes, par personne vs forfait, "devis sur place" vs prix fixe)
 - Les modeles `WeeklySchedule` et `TimeSlot` existent et sont fonctionnels
 - Le `SessionController` gere create/update/delete mais ne gere pas les WeeklySchedule ni les donnees sectorielles
 - L'enum `Sector` definit les 9 secteurs
@@ -33,8 +33,8 @@ L'objectif est d'implementer le flux complet de creation de session en 4 etapes 
 #### Criteres d'acceptation
 
 - CA1 : Un bouton "Creer une session" est visible sur l'accueil createur
-- CA2 : Le clic ouvre un formulaire multi-etapes (4 etapes)
-- CA3 : Un indicateur de progression affiche l'etape actuelle (1/4, 2/4, etc.)
+- CA2 : Le clic ouvre un formulaire multi-etapes (5 etapes)
+- CA3 : Un indicateur de progression affiche l'etape actuelle (1/5, 2/5, etc.)
 - CA4 : L'utilisateur peut naviguer entre les etapes (suivant / precedent)
 - CA5 : Les donnees saisies sont conservees lors de la navigation entre etapes
 
@@ -61,7 +61,7 @@ L'objectif est d'implementer le flux complet de creation de session en 4 etapes 
 #### Criteres d'acceptation
 
 - CA1 : Un bouton "Ajouter un service" permet de creer un nouveau service
-- CA2 : Pour chaque service : nom (obligatoire), description (optionnel), duree en minutes (obligatoire), prix en FCFA (obligatoire, 0 si gratuit)
+- CA2 : Pour chaque service : nom (obligatoire), description (optionnel), plus les champs specifiques au secteur (duree, tarification, capacite, etc. — definis par le `SectorConfig`)
 - CA3 : Au moins un service doit etre ajoute pour valider l'etape
 - CA4 : Les services peuvent etre reordonnes par glisser-deposer
 - CA5 : Un service peut etre modifie ou supprime
@@ -96,17 +96,18 @@ L'objectif est d'implementer le flux complet de creation de session en 4 etapes 
 - CA4 : Politique d'annulation configurable (delai : 24h, 48h, 72h, ou personnalise)
 - CA5 : Mode de confirmation : instantane (auto) ou validation manuelle par le createur
 - CA6 : Visibilite : publique (visible dans l'exploration) ou privee (lien direct uniquement)
-- CA7 : Un recapitulatif complet de la session est affiche avant la publication
 
-### US-055 : Publication de la session
+### US-055 : Etape 5 — Recapitulatif et publication
 
 **En tant que** createur
-**Je veux** publier ma session apres avoir complete les 4 etapes
-**Afin de** la rendre accessible aux reservants
+**Je veux** voir un resume complet de ma session avant de la publier
+**Afin de** verifier toutes les informations et corriger si necessaire
 
 #### Criteres d'acceptation
 
-- CA1 : Un bouton "Publier" est disponible apres validation de l'etape 4
+- CA1 : Un recapitulatif complet affiche toutes les informations des etapes 1 a 4 en mode lecture seule
+- CA2 : Chaque section du recapitulatif est cliquable pour revenir a l'etape correspondante et modifier
+- CA3 : Un bouton "Publier" est disponible en bas du recapitulatif
 - CA2 : Un lien unique est genere automatiquement pour la session
 - CA3 : La session apparait dans la liste "Mes sessions" sur l'accueil createur
 - CA4 : Si visibilite publique, la session est indexee dans l'exploration
@@ -137,8 +138,8 @@ Chaque secteur ajoute des champs, des comportements et des regles specifiques au
 
 - **Pattern Strategy par secteur** : Creer une interface `SectorConfig` qui definit le contrat pour chaque secteur (champs de service specifiques, type de calendrier, contraintes de capacite, regles de tarification). Chaque secteur implemente cette interface via une classe concrete (ex: `HotellerieSectorConfig`, `MedicalSectorConfig`). Un factory/registry centralise fournit le `SectorConfig` correspondant au `Sector` enum du createur
 - **Extensibilite** : L'ajout d'un nouveau secteur consiste a creer une nouvelle implementation de `SectorConfig` et l'enregistrer dans le registry — aucune modification des ecrans ou du flow commun
-- **Champs sectoriels dynamiques** : L'etape 2 (Services) affiche les champs generiques (nom, description, duree, prix) plus les champs specifiques retournes par `SectorConfig.serviceFields`. L'etape 3 (Creneaux) utilise le type de calendrier retourne par `SectorConfig.scheduleType` (hebdomadaire, continu, plages larges, dates specifiques)
-- **Donnees sectorielles** : Etendre le modele `Service` avec un champ `Map<String, dynamic> sectorData` (ou un modele Freezed `ServiceSectorData` avec unions par secteur) pour stocker les champs specifiques (type de chambre, nb couverts, menu, etc.) sans modifier la structure generique
+- **Champs sectoriels dynamiques** : L'etape 2 (Services) affiche uniquement le nom et la description comme champs generiques — tous les autres champs (duree, tarification, capacite, champs metier) sont fournis par `SectorConfig.serviceFields` et varient selon le secteur. L'etape 3 (Creneaux) utilise le type de calendrier retourne par `SectorConfig.scheduleType` (hebdomadaire, continu, plages larges, dates specifiques)
+- **Donnees sectorielles** : Refactorer le modele `Service` pour ne garder que les champs universels (id, sessionId, name, description, displayOrder, isActive) et deplacer duree/prix dans un champ `Map<String, dynamic> sectorData` (ou un modele Freezed `ServiceSectorData` avec unions par secteur). Chaque secteur definit ses propres champs de tarification et de duree avec la bonne semantique (nuitee, par personne, forfait, "devis sur place", duree cumulee, etc.)
 
 #### Etape 1 — Informations generales
 
@@ -150,10 +151,29 @@ Chaque secteur ajoute des champs, des comportements et des regles specifiques au
 
 #### Etape 2 — Services proposes (avec adaptation sectorielle)
 
-- **Flow generique** : Bouton "Ajouter un service" ouvre un bottom sheet ou un formulaire inline avec les champs generiques (nom, description, duree, prix). Liste des services ajoutees avec `BmServiceCard` (nom + badge, metadata duree/prix/places, boutons edit/delete). Drag-to-reorder via `ReorderableListView`. Recapitulatif en bas (nb services, fourchette de prix)
-- **Champs sectoriels** : En plus des champs generiques, le formulaire de service affiche les champs specifiques au secteur actif (fournis par `SectorConfig.serviceFields`). Exemples : "Type de chambre" pour Hotellerie, "Nb couverts" pour Restauration, "Type de consultation" pour Medical
-- **Services combinables (Beaute)** : Si le secteur est Beaute, les services sont marques comme "combinables" et le reservant pourra en selectionner plusieurs. Afficher un indicateur visuel sur chaque `BmServiceCard`
-- **Validation** : Au moins un service requis pour passer a l'etape 3. Chaque service doit avoir un nom et une duree valides
+- **Flow generique** : Bouton "Ajouter un service" ouvre un bottom sheet ou un formulaire inline. Seuls le **nom** et la **description** sont des champs generiques presents pour tous les secteurs. Tous les autres champs (duree, prix, capacite, champs metier) sont determines par `SectorConfig.serviceFields` et affiches dynamiquement selon le secteur actif. Liste des services ajoutees avec `BmServiceCard` (nom + badge, metadata sectorielle, boutons edit/delete). Drag-to-reorder via `ReorderableListView`. Recapitulatif en bas (nb services, resume sectoriel)
+- **Labels et placeholders contextuels** : Meme les champs generiques (nom, description) ont des labels et placeholders adaptes au secteur via `SectorConfig.serviceLabels`. Le `SectorConfig` fournit pour chaque champ un `label` et un `placeholder` specifiques au metier du createur. Cela aide l'utilisateur a comprendre ce qu'on attend de lui dans son contexte. Exemples :
+  - **Hotellerie** : nom → label "Nom du type de chambre", placeholder "Ex: Suite Deluxe vue mer" ; description → "Description de la chambre", "Lit king-size, balcon, minibar..."
+  - **Restauration** : nom → "Nom du service", placeholder "Ex: Menu degustation 5 plats" ; description → "Description du menu", "Entree, plat, fromage, dessert, mignardises"
+  - **Medical** : nom → "Nom de la consultation", placeholder "Ex: Consultation generaliste" ; description → "Details de la consultation", "Bilan de sante complet avec prise de sang"
+  - **Beaute** : nom → "Nom de la prestation", placeholder "Ex: Coloration + Brushing" ; description → "Details de la prestation", "Coloration racines + brushing lisse"
+  - **Sport** : nom → "Nom du cours", placeholder "Ex: Cours collectif HIIT" ; description → "Description du cours", "Seance de 45min, tous niveaux, materiel fourni"
+  - **Formation** : nom → "Nom de la formation", placeholder "Ex: Masterclass UX Design" ; description → "Programme de la formation", "Module 1: Recherche utilisateur, Module 2: Prototypage..."
+  - **Conseil** : nom → "Type de consultation", placeholder "Ex: Consultation en droit des affaires" ; description → "Domaine d'expertise", "Redaction de contrats, litiges commerciaux..."
+  - **Services Domicile** : nom → "Nom de l'intervention", placeholder "Ex: Depannage plomberie" ; description → "Description de l'intervention", "Reparation fuite, remplacement robinet..."
+  - **Tourisme** : nom → "Nom de l'activite", placeholder "Ex: Excursion en pirogue dans la mangrove" ; description → "Description de l'activite", "Depart 8h, retour 12h, guide francophone inclus"
+- **Champs sectoriels par secteur** (tarification, duree, champs metier) :
+  - **Hotellerie** : type de chambre, capacite/chambre, tarif a la nuitee (FCFA)
+  - **Restauration** : nb couverts, menu associe, prix par personne ou par table
+  - **Medical** : type de consultation, duree (15/30/45/60 min), tarif consultation
+  - **Beaute** : duree en minutes, prix unitaire, flag "combinable" (multi-selection possible par le reservant)
+  - **Sport** : type (seance, cours collectif, coaching, essai, stage), duree, tarif unitaire
+  - **Formation** : format (en ligne/presentiel/hybride), duree (1h-8h), supports pedagogiques, tarif par session
+  - **Conseil** : mode de tarification (horaire/forfaitaire), duree (30min-2h), tarif
+  - **Services Domicile** : plage horaire (matin/apres-midi/journee), option "Devis sur place" ou prix fixe
+  - **Tourisme** : capacite par groupe, tarif (par personne ou par groupe), conditions/recommandations, point de rendez-vous
+- **Services combinables (Beaute)** : Si le secteur est Beaute, les services sont marques comme "combinables" et le reservant pourra en selectionner plusieurs. La duree et le prix cumules sont calcules automatiquement. Afficher un indicateur visuel sur chaque `BmServiceCard`
+- **Validation** : Au moins un service requis pour passer a l'etape 3. Chaque service doit avoir un nom et les champs obligatoires de son secteur remplis
 
 #### Etape 3 — Creneaux et horaires (avec adaptation sectorielle)
 
@@ -175,11 +195,12 @@ Le type de calendrier/planification depend du secteur via `SectorConfig.schedule
 - **Politique d'annulation** : Selecteur de delai (24h, 48h, 72h, personnalise) via chips ou dropdown
 - **Mode de confirmation** : Toggle entre instantane (auto-confirmation) et validation manuelle. `BmCheckboxItem` ou switch
 - **Visibilite** : Toggle publique/privee avec explication de chaque option
-- **Recapitulatif complet** : Avant publication, affichage de toutes les informations saisies sur les 4 etapes en mode lecture seule. Chaque section est cliquable pour revenir a l'etape correspondante et modifier
 
-#### Publication (US-055)
+#### Etape 5 — Recapitulatif et publication (US-055)
 
-- Bouton "Publier" apres validation du recapitulatif
+- **Recapitulatif complet** : Affichage de toutes les informations saisies sur les 4 etapes en mode lecture seule, organise en sections (Infos generales, Services, Creneaux, Configuration). Chaque section affiche un resume concis des donnees avec un bouton "Modifier" qui ramene a l'etape correspondante
+- **Donnees sectorielles** : Le recapitulatif affiche les champs specifiques au secteur avec les bons labels (ex: "Tarif par nuitee" pour Hotellerie, "Tarif par consultation" pour Medical)
+- Bouton "Publier" en bas du recapitulatif, actif uniquement si toutes les etapes sont valides
 - Generation d'un lien unique au format `bookme.app/s/{session_id}`
 - Ecran de confirmation avec le lien, QR code, et options de partage (copier, WhatsApp, etc.)
 - La session passe en status `published` et apparait dans "Mes sessions"
@@ -209,7 +230,7 @@ Le type de calendrier/planification depend du secteur via `SectorConfig.schedule
 ### Layout et Spacing
 
 - Ecran plein avec scroll vertical, padding horizontal 16px (`AppDimensions.screenPadding`)
-- `BmStepIndicator` en haut avec 4 etapes (Infos / Services / Creneaux / Config) — composant existant, aucune modification requise
+- `BmStepIndicator` en haut avec 5 etapes (Infos / Services / Creneaux / Config / Resume) — composant existant, aucune modification requise
 - Carte active avec bordure bleue gauche 3px (`BmCard` avec `borderLeft: AppColors.blue`) — pattern `card-blue` du wireframe
 - Etapes precedentes : carte recap a opacity 0.7. Etapes futures : carte verrouillee a opacity 0.5
 - Navigation en bas : ratio flex 1:2 — `BmGhostButton` "Retour" + `BmPrimaryButton` "Suivant" avec gap 10px
@@ -235,9 +256,9 @@ Le type de calendrier/planification depend du secteur via `SectorConfig.schedule
 
 ### Composants Bm* existants a reutiliser
 
-- `BmStepIndicator` — progression 4 etapes
+- `BmStepIndicator` — progression 5 etapes
 - `BmCard` — conteneur de chaque etape (avec/sans bordure bleue)
-- `BmTextField` — tous les champs de saisie (nom, description, duree, prix, capacite, lien visio)
+- `BmTextField` — tous les champs de saisie (nom, description, champs sectoriels, capacite, lien visio)
 - `BmTabRow` — selecteur jour de semaine, type de reservation, format
 - `BmSlotChip` — affichage des creneaux generes
 - `BmCheckboxItem` — toggles de configuration (visibilite, confirmation)
@@ -254,7 +275,7 @@ Le type de calendrier/planification depend du secteur via `SectorConfig.schedule
 
 ### Nouveaux composants a creer
 
-- **`BmServiceCard`** (`shared/widgets/cards/`) — carte compacte de service avec nom + badge, metadata row (duree/prix/places), boutons edit/delete. Background `colors.nightLight` dark / `colors.surface` light + `glassBorder`. Supporte le drag-to-reorder
+- **`BmServiceCard`** (`shared/widgets/cards/`) — carte compacte de service avec nom + badge, metadata row sectorielle (champs variables selon le secteur — ex: duree/prix pour Medical, nuitee/tarif pour Hotellerie, "Devis sur place" pour Services Domicile), boutons edit/delete. Background `colors.nightLight` dark / `colors.surface` light + `glassBorder`. Supporte le drag-to-reorder
 - **`BmWeekDayPicker`** (`shared/widgets/selection/`) — row horizontale de 7 cercles selectionnables (L M M J V S D). Cercle 34x34px, inactif = `colors.surface` + `glassBorder`, actif = `AppColors.blue` bg. Multi-selection
 - **`BmDateRangePicker`** (`shared/widgets/calendar/`) — extension du langage visuel de `BmCalendar` pour la selection de plage de dates (debut + fin). Dates entre debut et fin avec remplissage `colors.blueDim`. Pour Hotellerie et Tourisme
 - **`BmTimeRangeInput`** (`shared/widgets/inputs/`) — row inline "debut → fin" avec deux zones tap ouvrant un time picker natif, connectees par une fleche. Affiche le compteur de creneaux generes via `BmBadge`
@@ -271,13 +292,14 @@ Le type de calendrier/planification depend du secteur via `SectorConfig.schedule
 
 ### In scope
 
-- Implementation complete du flux de creation de session en 4 etapes (remplacement des placeholders actuels)
+- Implementation complete du flux de creation de session en 5 etapes (remplacement des placeholders actuels)
 - Architecture sectorielle evolutive (pattern Strategy avec `SectorConfig` interface + implementations pour les 9 secteurs)
-- Extension du modele `Service` avec donnees sectorielles
+- Refactoring du modele `Service` : champs generiques (nom, description, ordre, actif) + donnees sectorielles (duree, tarification, champs metier) via `sectorData`
 - Etape 1 : formulaire d'informations generales avec upload d'image
-- Etape 2 : gestion des services avec champs specifiques par secteur, drag-to-reorder
+- Etape 2 : gestion des services avec formulaire entierement sectoriel (seuls nom + description sont generiques), drag-to-reorder
 - Etape 3 : configuration des creneaux/horaires avec 4 modes de calendrier (hebdomadaire, continu, plages larges, dates specifiques)
-- Etape 4 : configuration avancee avec contraintes sectorielles + recapitulatif
+- Etape 4 : configuration avancee avec contraintes sectorielles
+- Etape 5 : recapitulatif complet en lecture seule avec possibilite de modifier chaque section + publication
 - Publication de la session avec generation de lien unique
 - Ecran de confirmation post-publication avec partage
 - Provider Riverpod pour le brouillon de session (draft state across steps)
@@ -301,13 +323,13 @@ Le type de calendrier/planification depend du secteur via `SectorConfig.schedule
 
 ## Success Metrics
 
-- Le bouton "Creer une session" sur l'accueil createur ouvre le flux multi-etapes avec le `BmStepIndicator` affichant 4 etapes
+- Le bouton "Creer une session" sur l'accueil createur ouvre le flux multi-etapes avec le `BmStepIndicator` affichant 5 etapes
 - L'etape 1 permet de saisir nom, description, image de couverture et secteur — la validation empeche de passer a l'etape 2 sans les champs obligatoires
-- L'etape 2 affiche les champs generiques + les champs specifiques au secteur selectionne (ex: "Type de chambre" pour Hotellerie, "Nb couverts" pour Restauration)
+- L'etape 2 affiche uniquement nom + description en generique, et tous les autres champs (duree, tarification, champs metier) sont determines par le secteur selectionne (ex: "Type de chambre + tarif nuitee" pour Hotellerie, "Nb couverts + menu" pour Restauration, "Type consultation + duree" pour Medical)
 - L'etape 3 affiche le bon type de calendrier selon le secteur (hebdomadaire pour Medical, range picker pour Hotellerie, plages larges pour Services Domicile, dates specifiques pour Tourisme)
 - L'apercu des creneaux generes est affiche correctement
 - L'etape 4 respecte les contraintes de capacite du secteur (forcee a 1 pour Medical/Conseil, variable pour Sport)
-- Le recapitulatif affiche toutes les informations des 4 etapes avant publication
+- L'etape 5 affiche un recapitulatif complet des 4 etapes precedentes en lecture seule, avec bouton "Modifier" par section
 - La publication cree la session en Firestore avec le status `published`, genere un lien unique, et affiche l'ecran de confirmation
 - La navigation entre etapes conserve les donnees saisies
 - Le flow fonctionne correctement en dark mode et light mode
