@@ -1269,4 +1269,30 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get validationStepConfigCapacity =>
       'La capacité doit être entre 1 et 500';
+
+  @override
+  String get draftExitTitle => 'Quitter la création ?';
+
+  @override
+  String get draftExitDesc =>
+      'Votre session n\'est pas terminée. Votre brouillon sera sauvegardé.';
+
+  @override
+  String get draftExitQuit => 'Quitter';
+
+  @override
+  String get draftExitContinue => 'Continuer';
+
+  @override
+  String get draftRestoreTitle => 'Brouillon disponible';
+
+  @override
+  String get draftRestoreDesc =>
+      'Vous avez une session en cours de création. Souhaitez-vous la reprendre ?';
+
+  @override
+  String get draftRestoreRestore => 'Restaurer';
+
+  @override
+  String get draftRestoreIgnore => 'Ignorer';
 }

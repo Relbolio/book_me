@@ -23,8 +23,6 @@ import 'step_services_screen.dart';
 import 'step_summary_screen.dart';
 
 /// Ecran parent du flux multi-etapes de creation de session.
-/// Orchestre les 5 etapes via IndexedStack et BmStepIndicator.
-/// Navigation via sessionDraftProvider.currentStep (base 0).
 class SessionCreateScreen extends ConsumerStatefulWidget {
   const SessionCreateScreen({super.key});
 
@@ -39,12 +37,99 @@ class _SessionCreateScreenState extends ConsumerState<SessionCreateScreen> {
 
   bool _isPublishing = false;
 
+  /// Cle pour forcer la reconstruction de l'IndexedStack apres restauration
+  int _stackKey = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Verifier s'il existe un brouillon sauvegarde
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkForDraft());
+  }
+
+  Future<void> _checkForDraft() async {
+    final hasDraft = await SessionDraftController.hasSavedDraft();
+    if (!hasDraft || !mounted) return;
+
+    final shouldRestore = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => AlertDialog(
+        title: Text(context.l10n.draftRestoreTitle),
+        content: Text(context.l10n.draftRestoreDesc),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(context.l10n.draftRestoreIgnore),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(
+              context.l10n.draftRestoreRestore,
+              style: const TextStyle(color: AppColors.blue),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (!mounted) return;
+
+    if (shouldRestore == true) {
+      await ref.read(sessionDraftProvider.notifier).loadDraft();
+      // Forcer la re-creation des widgets (TextEditingControllers dans initState)
+      setState(() => _stackKey++);
+    } else {
+      // Ignorer = effacer le brouillon et repartir de zero
+      await ref.read(sessionDraftProvider.notifier).clearDraft();
+      ref.read(sessionDraftProvider.notifier).reset();
+    }
+  }
+
+  /// Sauvegarde le draft et montre un dialog de confirmation avant de quitter
+  Future<bool> _onWillPop() async {
+    final draft = ref.read(sessionDraftProvider);
+    final hasData = draft.sessionName.isNotEmpty ||
+        draft.services.isNotEmpty ||
+        draft.weeklySchedules.isNotEmpty;
+
+    if (!hasData) return true; // rien a sauvegarder
+
+    // Sauvegarder automatiquement le brouillon
+    await ref.read(sessionDraftProvider.notifier).saveDraft();
+
+    if (!mounted) return true;
+
+    final shouldQuit = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text(context.l10n.draftExitTitle),
+        content: Text(context.l10n.draftExitDesc),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(context.l10n.draftExitContinue),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(
+              context.l10n.draftExitQuit,
+              style: const TextStyle(color: AppColors.red),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return shouldQuit ?? false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final draft = ref.watch(sessionDraftProvider);
     final draftController = ref.read(sessionDraftProvider.notifier);
     final colors = AppColors.of(context);
-    final step = draft.currentStep; // base 0
+    final step = draft.currentStep;
 
     final stepLabels = [
       context.l10n.stepInfos,
@@ -54,38 +139,49 @@ class _SessionCreateScreenState extends ConsumerState<SessionCreateScreen> {
       context.l10n.stepSummary,
     ];
 
-    return Scaffold(
-      backgroundColor: colors.background,
-      appBar: _buildAppBar(context, colors),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppDimensions.screenPadding,
-              AppDimensions.gap16,
-              AppDimensions.screenPadding,
-              0,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final canLeave = await _onWillPop();
+        if (canLeave && mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: colors.background,
+        appBar: _buildAppBar(context, colors),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppDimensions.screenPadding,
+                AppDimensions.gap16,
+                AppDimensions.screenPadding,
+                0,
+              ),
+              child: BmStepIndicator(
+                totalSteps: _totalSteps,
+                currentStep: step + 1,
+                labels: stepLabels,
+              ),
             ),
-            child: BmStepIndicator(
-              totalSteps: _totalSteps,
-              currentStep: step + 1, // BmStepIndicator attend base 1
-              labels: stepLabels,
+            Expanded(
+              child: IndexedStack(
+                key: ValueKey(_stackKey),
+                index: step,
+                children: [
+                  const StepInfoScreen(),
+                  const StepServicesScreen(),
+                  const StepScheduleScreen(),
+                  const StepConfigScreen(),
+                  StepSummaryScreen(onGoToStep: _onGoToStep),
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: IndexedStack(
-              index: step,
-              children: [
-                const StepInfoScreen(),
-                const StepServicesScreen(),
-                const StepScheduleScreen(),
-                const StepConfigScreen(),
-                StepSummaryScreen(onGoToStep: _onGoToStep),
-              ],
-            ),
-          ),
-          _buildBottomBar(context, step, draftController, colors),
-        ],
+            _buildBottomBar(context, step, draftController, colors),
+          ],
+        ),
       ),
     );
   }
@@ -101,7 +197,12 @@ class _SessionCreateScreenState extends ConsumerState<SessionCreateScreen> {
       leading: IconButton(
         icon: Icon(Icons.arrow_back_ios_new_rounded,
             color: colors.textPrimary, size: AppDimensions.iconMd),
-        onPressed: () => Navigator.of(context).maybePop(),
+        onPressed: () async {
+          final canLeave = await _onWillPop();
+          if (canLeave && mounted) {
+            Navigator.of(context).pop();
+          }
+        },
       ),
       title: Text(
         context.l10n.sessionCreateTitle,
@@ -160,13 +261,15 @@ class _SessionCreateScreenState extends ConsumerState<SessionCreateScreen> {
     );
   }
 
-  /// Valide l'etape courante avant de passer a la suivante
+  /// Valide l'etape courante, sauvegarde le draft, puis avance
   void _onNext(int currentStep, SessionDraftController controller) {
     final draft = ref.read(sessionDraftProvider);
     final validation = validateStep(currentStep, draft);
 
     if (validation.isValid) {
       controller.goToStep(currentStep + 1);
+      // Sauvegarde auto du brouillon a chaque changement d'etape
+      unawaited(controller.saveDraft());
     } else if (validation.errorKey != null) {
       final message = resolveValidationKey(
         context.l10n,
@@ -203,7 +306,6 @@ class _SessionCreateScreenState extends ConsumerState<SessionCreateScreen> {
       if (!mounted) return;
 
       if (sessionId != null) {
-        // Effacer le brouillon local (memoire + SharedPreferences) apres publication
         draftController.reset();
         unawaited(draftController.clearDraft());
         if (!mounted) return;

@@ -1255,4 +1255,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get validationStepConfigCapacity =>
       'Capacity must be between 1 and 500';
+
+  @override
+  String get draftExitTitle => 'Leave creation?';
+
+  @override
+  String get draftExitDesc =>
+      'Your session is not finished. Your draft will be saved.';
+
+  @override
+  String get draftExitQuit => 'Leave';
+
+  @override
+  String get draftExitContinue => 'Continue';
+
+  @override
+  String get draftRestoreTitle => 'Draft available';
+
+  @override
+  String get draftRestoreDesc =>
+      'You have an unfinished session. Would you like to resume?';
+
+  @override
+  String get draftRestoreRestore => 'Restore';
+
+  @override
+  String get draftRestoreIgnore => 'Ignore';
 }

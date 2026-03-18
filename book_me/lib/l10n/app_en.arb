@@ -494,5 +494,14 @@
   "validationStepScheduleDateRange": "Select check-in and check-out dates",
   "validationStepScheduleSpecificDates": "Select at least one date",
   "validationStepScheduleLargePlages": "Select a time slot",
-  "validationStepConfigCapacity": "Capacity must be between 1 and 500"
+  "validationStepConfigCapacity": "Capacity must be between 1 and 500",
+
+  "draftExitTitle": "Leave creation?",
+  "draftExitDesc": "Your session is not finished. Your draft will be saved.",
+  "draftExitQuit": "Leave",
+  "draftExitContinue": "Continue",
+  "draftRestoreTitle": "Draft available",
+  "draftRestoreDesc": "You have an unfinished session. Would you like to resume?",
+  "draftRestoreRestore": "Restore",
+  "draftRestoreIgnore": "Ignore"
 }

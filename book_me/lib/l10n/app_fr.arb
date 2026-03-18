@@ -495,5 +495,14 @@
   "validationStepScheduleDateRange": "Sélectionnez les dates d'arrivée et de départ",
   "validationStepScheduleSpecificDates": "Sélectionnez au moins une date",
   "validationStepScheduleLargePlages": "Sélectionnez une plage horaire",
-  "validationStepConfigCapacity": "La capacité doit être entre 1 et 500"
+  "validationStepConfigCapacity": "La capacité doit être entre 1 et 500",
+
+  "draftExitTitle": "Quitter la création ?",
+  "draftExitDesc": "Votre session n'est pas terminée. Votre brouillon sera sauvegardé.",
+  "draftExitQuit": "Quitter",
+  "draftExitContinue": "Continuer",
+  "draftRestoreTitle": "Brouillon disponible",
+  "draftRestoreDesc": "Vous avez une session en cours de création. Souhaitez-vous la reprendre ?",
+  "draftRestoreRestore": "Restaurer",
+  "draftRestoreIgnore": "Ignorer"
 }

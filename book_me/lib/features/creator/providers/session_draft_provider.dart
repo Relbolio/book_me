@@ -382,19 +382,28 @@ class SessionDraftController extends Notifier<SessionDraftState> {
     await prefs.setString(_draftKey, jsonEncode(state.toJson()));
   }
 
-  Future<void> loadDraft() async {
+  /// Charge le brouillon depuis SharedPreferences. Retourne true si un draft existait.
+  Future<bool> loadDraft() async {
     final prefs = await SharedPreferences.getInstance();
     final json = prefs.getString(_draftKey);
     if (json != null) {
       state = SessionDraftState.fromJson(
         jsonDecode(json) as Map<String, dynamic>,
       );
+      return true;
     }
+    return false;
   }
 
   Future<void> clearDraft() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_draftKey);
+  }
+
+  /// Verifie si un brouillon existe en local (sans le charger)
+  static Future<bool> hasSavedDraft() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.containsKey(_draftKey);
   }
 
   // -- Reset --

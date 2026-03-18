@@ -2497,6 +2497,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'La capacité doit être entre 1 et 500'**
   String get validationStepConfigCapacity;
+
+  /// No description provided for @draftExitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter la création ?'**
+  String get draftExitTitle;
+
+  /// No description provided for @draftExitDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre session n\'est pas terminée. Votre brouillon sera sauvegardé.'**
+  String get draftExitDesc;
+
+  /// No description provided for @draftExitQuit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter'**
+  String get draftExitQuit;
+
+  /// No description provided for @draftExitContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get draftExitContinue;
+
+  /// No description provided for @draftRestoreTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon disponible'**
+  String get draftRestoreTitle;
+
+  /// No description provided for @draftRestoreDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez une session en cours de création. Souhaitez-vous la reprendre ?'**
+  String get draftRestoreDesc;
+
+  /// No description provided for @draftRestoreRestore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer'**
+  String get draftRestoreRestore;
+
+  /// No description provided for @draftRestoreIgnore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ignorer'**
+  String get draftRestoreIgnore;
 }
 
 class _AppLocalizationsDelegate
