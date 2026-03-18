@@ -11,10 +11,11 @@ _Service _$ServiceFromJson(Map<String, dynamic> json) => _Service(
   sessionId: json['sessionId'] as String,
   name: json['name'] as String,
   description: json['description'] as String?,
-  durationMinutes: (json['durationMinutes'] as num).toInt(),
-  priceInFCFA: (json['priceInFCFA'] as num?)?.toInt() ?? 0,
+  durationMinutes: (json['durationMinutes'] as num?)?.toInt(),
+  priceInFCFA: (json['priceInFCFA'] as num?)?.toInt(),
   displayOrder: (json['displayOrder'] as num?)?.toInt() ?? 0,
   isActive: json['isActive'] as bool? ?? true,
+  sectorData: json['sectorData'] as Map<String, dynamic>?,
   createdAt: DateTime.parse(json['createdAt'] as String),
   updatedAt: DateTime.parse(json['updatedAt'] as String),
 );
@@ -28,6 +29,7 @@ Map<String, dynamic> _$ServiceToJson(_Service instance) => <String, dynamic>{
   'priceInFCFA': instance.priceInFCFA,
   'displayOrder': instance.displayOrder,
   'isActive': instance.isActive,
+  'sectorData': instance.sectorData,
   'createdAt': instance.createdAt.toIso8601String(),
   'updatedAt': instance.updatedAt.toIso8601String(),
 };

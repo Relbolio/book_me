@@ -441,4 +441,802 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get roleBooker => 'Réservant';
+
+  @override
+  String get sessionCreateTitle => 'Créer une session';
+
+  @override
+  String get stepInfos => 'Infos';
+
+  @override
+  String get stepServices => 'Services';
+
+  @override
+  String get stepSchedule => 'Créneaux';
+
+  @override
+  String get stepConfig => 'Config';
+
+  @override
+  String get stepSummary => 'Résumé';
+
+  @override
+  String get back => 'Retour';
+
+  @override
+  String get sessionNameLabel => 'Nom de la session';
+
+  @override
+  String get sessionNameHint => 'Ex: Consultation générale';
+
+  @override
+  String get sessionNameRequired => 'Le nom est requis';
+
+  @override
+  String get sessionDescLabel => 'Description détaillée';
+
+  @override
+  String get sessionDescHint => 'Décrivez votre session...';
+
+  @override
+  String get sessionDescRequired => 'La description est requise';
+
+  @override
+  String get sessionCoverImage => 'Image de couverture';
+
+  @override
+  String get sessionCoverImageHint => 'Appuyez pour ajouter une image';
+
+  @override
+  String get sessionSectorLabel => 'Secteur d\'activité';
+
+  @override
+  String get sessionSectorChangeTitle => 'Changer de secteur ?';
+
+  @override
+  String get sessionSectorChangeDesc =>
+      'Les données des étapes Services et Créneaux seront réinitialisées.';
+
+  @override
+  String charCounter(String current, String max) {
+    return '$current/$max';
+  }
+
+  @override
+  String get serviceNameLabel => 'Nom du service';
+
+  @override
+  String get serviceNameHint => 'Ex: Service standard';
+
+  @override
+  String get serviceDescLabel => 'Description';
+
+  @override
+  String get serviceDescHint => 'Décrivez le service...';
+
+  @override
+  String get serviceNameRequired => 'Le nom du service est requis';
+
+  @override
+  String get serviceAtLeastOne => 'Ajoutez au moins un service';
+
+  @override
+  String serviceCount(String count) {
+    return '$count service(s)';
+  }
+
+  @override
+  String get editService => 'Modifier le service';
+
+  @override
+  String get deleteService => 'Supprimer le service';
+
+  @override
+  String get deleteServiceConfirm => 'Supprimer ce service ?';
+
+  @override
+  String get scheduleTitle => 'Disponibilités';
+
+  @override
+  String get scheduleDays => 'Jours d\'ouverture';
+
+  @override
+  String get scheduleStartTime => 'Début';
+
+  @override
+  String get scheduleEndTime => 'Fin';
+
+  @override
+  String get scheduleSlotDuration => 'Durée du créneau';
+
+  @override
+  String get schedulePreview => 'Aperçu des créneaux';
+
+  @override
+  String get scheduleNoSlots => 'Aucun créneau généré';
+
+  @override
+  String scheduleSlotsCount(String count) {
+    return '$count créneau(x)';
+  }
+
+  @override
+  String get scheduleDateRange => 'Plage de dates';
+
+  @override
+  String get scheduleDateRangeStart => 'Date d\'arrivée';
+
+  @override
+  String get scheduleDateRangeEnd => 'Date de départ';
+
+  @override
+  String get scheduleLargePlages => 'Plages horaires';
+
+  @override
+  String get scheduleMorning => 'Matin (8h-12h)';
+
+  @override
+  String get scheduleAfternoon => 'Après-midi (13h-18h)';
+
+  @override
+  String get scheduleFullDay => 'Journée (8h-18h)';
+
+  @override
+  String get scheduleSpecificDates => 'Dates spécifiques';
+
+  @override
+  String get scheduleAddDate => 'Ajouter une date';
+
+  @override
+  String get scheduleRecurrence => 'Session récurrente';
+
+  @override
+  String get scheduleRecurrenceWeeks => 'Horizon (semaines)';
+
+  @override
+  String get scheduleRecurrence4w => '4 semaines';
+
+  @override
+  String get scheduleRecurrence8w => '8 semaines';
+
+  @override
+  String get scheduleRecurrence12w => '12 semaines';
+
+  @override
+  String get schedulePauseBetween => 'Pause entre RDV (min)';
+
+  @override
+  String get configCapacity => 'Capacité par créneau';
+
+  @override
+  String get configCapacityHint => '1';
+
+  @override
+  String configCapacityForced(String count) {
+    return 'Capacité fixée à $count';
+  }
+
+  @override
+  String get configReservationType => 'Type de réservation';
+
+  @override
+  String get configPresentiel => 'Présentiel';
+
+  @override
+  String get configOnline => 'En ligne';
+
+  @override
+  String get configHybrid => 'Hybride';
+
+  @override
+  String get configVisioLink => 'Lien visioconférence';
+
+  @override
+  String get configVisioLinkHint => 'https://...';
+
+  @override
+  String get configCancellationPolicy => 'Politique d\'annulation';
+
+  @override
+  String get configCancellation24h => '24 heures';
+
+  @override
+  String get configCancellation48h => '48 heures';
+
+  @override
+  String get configCancellation72h => '72 heures';
+
+  @override
+  String get configCancellationCustom => 'Personnalisé';
+
+  @override
+  String get configConfirmationMode => 'Mode de confirmation';
+
+  @override
+  String get configConfirmationInstant => 'Confirmation instantanée';
+
+  @override
+  String get configConfirmationManual => 'Validation manuelle';
+
+  @override
+  String get configVisibility => 'Visibilité';
+
+  @override
+  String get configVisibilityPublic => 'Publique';
+
+  @override
+  String get configVisibilityPublicDesc =>
+      'Visible dans l\'exploration et le moteur de recherche';
+
+  @override
+  String get configVisibilityPrivate => 'Privée';
+
+  @override
+  String get configVisibilityPrivateDesc =>
+      'Accessible uniquement via le lien direct';
+
+  @override
+  String get summaryTitle => 'Récapitulatif';
+
+  @override
+  String get summaryInfoSection => 'Informations générales';
+
+  @override
+  String get summaryServicesSection => 'Services';
+
+  @override
+  String get summaryScheduleSection => 'Créneaux & Horaires';
+
+  @override
+  String get summaryConfigSection => 'Configuration';
+
+  @override
+  String get summaryModify => 'Modifier';
+
+  @override
+  String get summaryPublish => 'Publier la session';
+
+  @override
+  String get summaryPublishing => 'Publication en cours...';
+
+  @override
+  String get summarySector => 'Secteur';
+
+  @override
+  String get summaryNoCoverImage => 'Aucune image';
+
+  @override
+  String get summaryScheduleWeekly => 'Hebdomadaire';
+
+  @override
+  String get summaryScheduleContinuous => 'Continu (nuitées)';
+
+  @override
+  String get summaryScheduleLargePlages => 'Plages larges';
+
+  @override
+  String get summaryScheduleSpecificDates => 'Dates spécifiques';
+
+  @override
+  String summaryOpenDays(String count) {
+    return '$count jour(s) actif(s)';
+  }
+
+  @override
+  String summaryDateFrom(String start, String end) {
+    return 'Du $start au $end';
+  }
+
+  @override
+  String summarySpecificDatesCount(String count) {
+    return '$count date(s)';
+  }
+
+  @override
+  String summaryRecurrenceInfo(String weeks) {
+    return 'Récurrence : $weeks sem.';
+  }
+
+  @override
+  String summaryPauseBetween(String minutes) {
+    return 'Pause : $minutes min';
+  }
+
+  @override
+  String get summaryCapacity => 'Capacité / créneau';
+
+  @override
+  String get summaryReservationType => 'Type de réservation';
+
+  @override
+  String get summaryCancellation => 'Annulation';
+
+  @override
+  String summaryCancellationHours(String hours) {
+    return '${hours}h avant';
+  }
+
+  @override
+  String get summaryConfirmation => 'Confirmation';
+
+  @override
+  String get summaryVisibility => 'Visibilité';
+
+  @override
+  String get publishedTitle => 'Session publiée !';
+
+  @override
+  String get publishedDesc => 'Votre session est maintenant disponible';
+
+  @override
+  String get publishedLink => 'Lien de votre session';
+
+  @override
+  String get publishedQrCode => 'QR Code';
+
+  @override
+  String get publishedShare => 'Partager';
+
+  @override
+  String get publishedViewSessions => 'Voir mes sessions';
+
+  @override
+  String get sectorHotellerie => 'Hôtellerie';
+
+  @override
+  String get sectorRestauration => 'Restauration';
+
+  @override
+  String get sectorMedical => 'Médical';
+
+  @override
+  String get sectorBeaute => 'Beauté & Bien-être';
+
+  @override
+  String get sectorSport => 'Sport & Fitness';
+
+  @override
+  String get sectorFormation => 'Formation';
+
+  @override
+  String get sectorConseil => 'Conseil';
+
+  @override
+  String get sectorDomicile => 'Services à domicile';
+
+  @override
+  String get sectorTourisme => 'Tourisme & Loisirs';
+
+  @override
+  String get sectorHotellerieServiceName => 'Nom du type de chambre';
+
+  @override
+  String get sectorHotellerieServiceNameHint => 'Ex: Suite Deluxe vue mer';
+
+  @override
+  String get sectorHotellerieServiceDesc => 'Description de la chambre';
+
+  @override
+  String get sectorHotellerieServiceDescHint =>
+      'Lit king-size, balcon, minibar...';
+
+  @override
+  String get sectorHotellerieRoomType => 'Type de chambre';
+
+  @override
+  String get sectorHotellerieRoomTypeHint => 'Ex: Standard, Supérieure, Suite';
+
+  @override
+  String get sectorHotellerieCapacityPerRoom => 'Capacité par chambre';
+
+  @override
+  String get sectorHotellerieCapacityPerRoomHint => 'Ex: 2';
+
+  @override
+  String get sectorHotelleriePricePerNight => 'Tarif par nuitée (FCFA)';
+
+  @override
+  String get sectorHotelleriePricePerNightHint => 'Ex: 25000';
+
+  @override
+  String get sectorRestaurationServiceName => 'Nom du service';
+
+  @override
+  String get sectorRestaurationServiceNameHint =>
+      'Ex: Menu dégustation 5 plats';
+
+  @override
+  String get sectorRestaurationServiceDesc => 'Description du menu';
+
+  @override
+  String get sectorRestaurationServiceDescHint =>
+      'Entrée, plat, fromage, dessert, mignardises';
+
+  @override
+  String get sectorRestaurationCovers => 'Nombre de couverts';
+
+  @override
+  String get sectorRestaurationCoversHint => 'Ex: 4';
+
+  @override
+  String get sectorRestaurationMenu => 'Menu associé';
+
+  @override
+  String get sectorRestaurationMenuHint => 'Détail du menu proposé';
+
+  @override
+  String get sectorRestaurationPricePerPerson => 'Prix par personne (FCFA)';
+
+  @override
+  String get sectorRestaurationPricePerPersonHint => 'Ex: 15000';
+
+  @override
+  String get sectorMedicalServiceName => 'Nom de la consultation';
+
+  @override
+  String get sectorMedicalServiceNameHint => 'Ex: Consultation généraliste';
+
+  @override
+  String get sectorMedicalServiceDesc => 'Détails de la consultation';
+
+  @override
+  String get sectorMedicalServiceDescHint =>
+      'Bilan de santé complet avec prise de sang';
+
+  @override
+  String get sectorMedicalConsultationType => 'Type de consultation';
+
+  @override
+  String get sectorMedicalConsultationTypeHint => 'Sélectionnez le type';
+
+  @override
+  String get sectorMedicalTypeGeneral => 'Généraliste';
+
+  @override
+  String get sectorMedicalTypeSpecialist => 'Spécialiste';
+
+  @override
+  String get sectorMedicalTypeTeleconsultation => 'Téléconsultation';
+
+  @override
+  String get sectorMedicalTypeFollowUp => 'Suivi';
+
+  @override
+  String get sectorMedicalDuration => 'Durée de la consultation';
+
+  @override
+  String get sectorMedicalDurationHint => 'Sélectionnez la durée';
+
+  @override
+  String get sectorMedicalDuration15 => '15 minutes';
+
+  @override
+  String get sectorMedicalDuration30 => '30 minutes';
+
+  @override
+  String get sectorMedicalDuration45 => '45 minutes';
+
+  @override
+  String get sectorMedicalDuration60 => '60 minutes';
+
+  @override
+  String get sectorMedicalPrice => 'Tarif consultation (FCFA)';
+
+  @override
+  String get sectorMedicalPriceHint => 'Ex: 10000';
+
+  @override
+  String get sectorBeauteServiceName => 'Nom de la prestation';
+
+  @override
+  String get sectorBeauteServiceNameHint => 'Ex: Coloration + Brushing';
+
+  @override
+  String get sectorBeauteServiceDesc => 'Détails de la prestation';
+
+  @override
+  String get sectorBeauteServiceDescHint =>
+      'Coloration racines + brushing lisse';
+
+  @override
+  String get sectorBeauteDuration => 'Durée (minutes)';
+
+  @override
+  String get sectorBeauteDurationHint => 'Ex: 45';
+
+  @override
+  String get sectorBeautePrice => 'Prix (FCFA)';
+
+  @override
+  String get sectorBeautePriceHint => 'Ex: 5000';
+
+  @override
+  String get sectorBeauteCombinable => 'Combinable';
+
+  @override
+  String get sectorBeauteCombinableHint =>
+      'Le client peut combiner avec d\'autres prestations';
+
+  @override
+  String get sectorSportServiceName => 'Nom du cours';
+
+  @override
+  String get sectorSportServiceNameHint => 'Ex: Cours collectif HIIT';
+
+  @override
+  String get sectorSportServiceDesc => 'Description du cours';
+
+  @override
+  String get sectorSportServiceDescHint =>
+      'Séance de 45min, tous niveaux, matériel fourni';
+
+  @override
+  String get sectorSportType => 'Type de séance';
+
+  @override
+  String get sectorSportTypeHint => 'Sélectionnez le type';
+
+  @override
+  String get sectorSportTypeIndividual => 'Séance individuelle';
+
+  @override
+  String get sectorSportTypeGroup => 'Cours collectif';
+
+  @override
+  String get sectorSportTypeCoaching => 'Coaching personnalisé';
+
+  @override
+  String get sectorSportTypeTrial => 'Séance d\'essai';
+
+  @override
+  String get sectorSportTypeIntensive => 'Stage intensif';
+
+  @override
+  String get sectorSportDuration => 'Durée (minutes)';
+
+  @override
+  String get sectorSportDurationHint => 'Ex: 60';
+
+  @override
+  String get sectorSportPrice => 'Tarif unitaire (FCFA)';
+
+  @override
+  String get sectorSportPriceHint => 'Ex: 3000';
+
+  @override
+  String get sectorFormationServiceName => 'Nom de la formation';
+
+  @override
+  String get sectorFormationServiceNameHint => 'Ex: Masterclass UX Design';
+
+  @override
+  String get sectorFormationServiceDesc => 'Programme de la formation';
+
+  @override
+  String get sectorFormationServiceDescHint =>
+      'Module 1: Recherche utilisateur, Module 2: Prototypage...';
+
+  @override
+  String get sectorFormationFormat => 'Format';
+
+  @override
+  String get sectorFormationFormatHint => 'Sélectionnez le format';
+
+  @override
+  String get sectorFormationFormatOnline => 'En ligne';
+
+  @override
+  String get sectorFormationFormatInPerson => 'Présentiel';
+
+  @override
+  String get sectorFormationFormatHybrid => 'Hybride';
+
+  @override
+  String get sectorFormationDuration => 'Durée (minutes)';
+
+  @override
+  String get sectorFormationDurationHint => 'Ex: 120';
+
+  @override
+  String get sectorFormationMaterials => 'Supports pédagogiques';
+
+  @override
+  String get sectorFormationMaterialsHint =>
+      'Ex: Slides, exercices pratiques, vidéo';
+
+  @override
+  String get sectorFormationPrice => 'Tarif par session (FCFA)';
+
+  @override
+  String get sectorFormationPriceHint => 'Ex: 25000';
+
+  @override
+  String get sectorConseilServiceName => 'Type de consultation';
+
+  @override
+  String get sectorConseilServiceNameHint =>
+      'Ex: Consultation en droit des affaires';
+
+  @override
+  String get sectorConseilServiceDesc => 'Domaine d\'expertise';
+
+  @override
+  String get sectorConseilServiceDescHint =>
+      'Rédaction de contrats, litiges commerciaux...';
+
+  @override
+  String get sectorConseilPricingType => 'Mode de tarification';
+
+  @override
+  String get sectorConseilPricingTypeHint => 'Sélectionnez le mode';
+
+  @override
+  String get sectorConseilPricingHourly => 'Tarif horaire';
+
+  @override
+  String get sectorConseilPricingFlat => 'Forfait';
+
+  @override
+  String get sectorConseilDuration => 'Durée de la consultation';
+
+  @override
+  String get sectorConseilDurationHint => 'Sélectionnez la durée';
+
+  @override
+  String get sectorConseilDuration30 => '30 minutes';
+
+  @override
+  String get sectorConseilDuration60 => '1 heure';
+
+  @override
+  String get sectorConseilDuration90 => '1h30';
+
+  @override
+  String get sectorConseilDuration120 => '2 heures';
+
+  @override
+  String get sectorConseilPrice => 'Tarif (FCFA)';
+
+  @override
+  String get sectorConseilPriceHint => 'Ex: 15000';
+
+  @override
+  String get sectorDomicileServiceName => 'Nom de l\'intervention';
+
+  @override
+  String get sectorDomicileServiceNameHint => 'Ex: Dépannage plomberie';
+
+  @override
+  String get sectorDomicileServiceDesc => 'Description de l\'intervention';
+
+  @override
+  String get sectorDomicileServiceDescHint =>
+      'Réparation fuite, remplacement robinet...';
+
+  @override
+  String get sectorDomicileTimeSlot => 'Plage horaire';
+
+  @override
+  String get sectorDomicileTimeSlotHint => 'Sélectionnez la plage';
+
+  @override
+  String get sectorDomicileMorning => 'Matin (8h-12h)';
+
+  @override
+  String get sectorDomicileAfternoon => 'Après-midi (13h-18h)';
+
+  @override
+  String get sectorDomicileFullDay => 'Journée (8h-18h)';
+
+  @override
+  String get sectorDomicileQuoteOnSite => 'Devis sur place';
+
+  @override
+  String get sectorDomicileQuoteOnSiteHint =>
+      'Le tarif sera établi après visite';
+
+  @override
+  String get sectorDomicilePrice => 'Prix fixe (FCFA)';
+
+  @override
+  String get sectorDomicilePriceHint => 'Ex: 10000';
+
+  @override
+  String get sectorTourismeServiceName => 'Nom de l\'activité';
+
+  @override
+  String get sectorTourismeServiceNameHint =>
+      'Ex: Excursion en pirogue dans la mangrove';
+
+  @override
+  String get sectorTourismeServiceDesc => 'Description de l\'activité';
+
+  @override
+  String get sectorTourismeServiceDescHint =>
+      'Départ 8h, retour 12h, guide francophone inclus';
+
+  @override
+  String get sectorTourismeGroupCapacity => 'Capacité par groupe';
+
+  @override
+  String get sectorTourismeGroupCapacityHint => 'Ex: 15';
+
+  @override
+  String get sectorTourismePricePerPerson => 'Tarif par personne (FCFA)';
+
+  @override
+  String get sectorTourismePricePerPersonHint => 'Ex: 8000';
+
+  @override
+  String get sectorTourismeConditions => 'Conditions / Recommandations';
+
+  @override
+  String get sectorTourismeConditionsHint => 'Ex: Prévoir chaussures de marche';
+
+  @override
+  String get sectorTourismeMeetingPoint => 'Point de rendez-vous';
+
+  @override
+  String get sectorTourismeMeetingPointHint => 'Ex: Parking du port';
+
+  @override
+  String get dayLundi => 'L';
+
+  @override
+  String get dayMardi => 'M';
+
+  @override
+  String get dayMercredi => 'M';
+
+  @override
+  String get dayJeudi => 'J';
+
+  @override
+  String get dayVendredi => 'V';
+
+  @override
+  String get daySamedi => 'S';
+
+  @override
+  String get dayDimanche => 'D';
+
+  @override
+  String get dayLundiFull => 'Lundi';
+
+  @override
+  String get dayMardiFull => 'Mardi';
+
+  @override
+  String get dayMercrediFull => 'Mercredi';
+
+  @override
+  String get dayJeudiFull => 'Jeudi';
+
+  @override
+  String get dayVendrediFull => 'Vendredi';
+
+  @override
+  String get daySamediFull => 'Samedi';
+
+  @override
+  String get dayDimancheFull => 'Dimanche';
+
+  @override
+  String get scheduleNoDaysSelected => 'Sélectionnez au moins un jour';
+
+  @override
+  String scheduleContinuousNights(String count) {
+    return '$count nuit(s)';
+  }
+
+  @override
+  String get configCancellationCustomHours => 'Délai personnalisé (heures)';
+
+  @override
+  String get configConfirmationInstantDesc =>
+      'Le créneau est confirmé automatiquement à la réservation';
+
+  @override
+  String get configConfirmationManualDesc =>
+      'Vous devez valider manuellement chaque demande';
 }

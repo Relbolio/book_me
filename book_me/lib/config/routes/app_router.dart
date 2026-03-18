@@ -17,6 +17,7 @@ import '../../features/auth/presentation/screens/email_verification_screen.dart'
 import '../../features/creator/presentation/screens/creator_home_screen.dart';
 import '../../features/creator/presentation/screens/creator_profile_screen.dart';
 import '../../features/creator/presentation/screens/session_create/session_create_screen.dart';
+import '../../features/creator/presentation/screens/session_published_screen.dart';
 import '../../features/creator/presentation/screens/session_detail_screen.dart';
 import '../../features/creator/presentation/screens/reservations_list_screen.dart';
 import '../../features/creator/presentation/screens/reservation_detail_screen.dart';
@@ -206,6 +207,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.sessionCreate,
         builder: (_, __) => const SessionCreateScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.sessionPublished,
+        builder: (_, state) {
+          final extra =
+              (state.extra as Map?)?.cast<String, String>() ?? {};
+          return SessionPublishedScreen(
+            sessionId: extra['id'] ?? '',
+            sessionUrl: extra['url'] ?? '',
+          );
+        },
       ),
       GoRoute(
         path: '${RouteNames.sessionDetail}/:id',
