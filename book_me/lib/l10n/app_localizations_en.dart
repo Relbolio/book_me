@@ -1228,4 +1228,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get configConfirmationManualDesc =>
       'You must manually approve each booking request';
+
+  @override
+  String get validationStepInfoName => 'Session name is required';
+
+  @override
+  String get validationStepInfoDesc => 'Description is required';
+
+  @override
+  String get validationStepServices => 'Add at least one service to continue';
+
+  @override
+  String get validationStepScheduleWeekly =>
+      'Select at least one day and configure hours';
+
+  @override
+  String get validationStepScheduleDateRange =>
+      'Select check-in and check-out dates';
+
+  @override
+  String get validationStepScheduleSpecificDates => 'Select at least one date';
+
+  @override
+  String get validationStepScheduleLargePlages => 'Select a time slot';
+
+  @override
+  String get validationStepConfigCapacity =>
+      'Capacity must be between 1 and 500';
 }

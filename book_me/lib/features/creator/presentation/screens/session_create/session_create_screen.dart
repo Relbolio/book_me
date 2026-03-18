@@ -11,6 +11,8 @@ import '../../../../../config/theme/app_text_styles.dart';
 import '../../../../../core/extensions/context_ext.dart';
 import '../../../providers/creator_sessions_provider.dart';
 import '../../../providers/session_draft_provider.dart';
+import '../../../providers/session_draft_validation.dart';
+import '../../../providers/validation_l10n_resolver.dart';
 import '../../../../../shared/widgets/buttons/bm_ghost_button.dart';
 import '../../../../../shared/widgets/buttons/bm_primary_button.dart';
 import '../../../../../shared/widgets/layout/bm_step_indicator.dart';
@@ -118,6 +120,7 @@ class _SessionCreateScreenState extends ConsumerState<SessionCreateScreen> {
     final isFirst = step == 0;
     final isLast = step == _lastStepIndex;
     final bottomPadding = MediaQuery.viewPaddingOf(context).bottom;
+    final allValid = ref.watch(allStepsValidProvider);
 
     return Container(
       color: colors.background,
@@ -148,13 +151,36 @@ class _SessionCreateScreenState extends ConsumerState<SessionCreateScreen> {
                   : context.l10n.next,
               isLoading: _isPublishing,
               onPressed: isLast
-                  ? _onPublish
-                  : () => draftController.goToStep(step + 1),
+                  ? (allValid ? _onPublish : null)
+                  : () => _onNext(step, draftController),
             ),
           ),
         ],
       ),
     );
+  }
+
+  /// Valide l'etape courante avant de passer a la suivante
+  void _onNext(int currentStep, SessionDraftController controller) {
+    final draft = ref.read(sessionDraftProvider);
+    final validation = validateStep(currentStep, draft);
+
+    if (validation.isValid) {
+      controller.goToStep(currentStep + 1);
+    } else if (validation.errorKey != null) {
+      final message = resolveValidationKey(
+        context.l10n,
+        validation.errorKey!,
+      );
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: AppColors.red,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 3),
+        ),
+      );
+    }
   }
 
   void _onGoToStep(int step) {

@@ -485,5 +485,14 @@
 
   "configCancellationCustomHours": "Custom deadline (hours)",
   "configConfirmationInstantDesc": "The slot is confirmed automatically upon booking",
-  "configConfirmationManualDesc": "You must manually approve each booking request"
+  "configConfirmationManualDesc": "You must manually approve each booking request",
+
+  "validationStepInfoName": "Session name is required",
+  "validationStepInfoDesc": "Description is required",
+  "validationStepServices": "Add at least one service to continue",
+  "validationStepScheduleWeekly": "Select at least one day and configure hours",
+  "validationStepScheduleDateRange": "Select check-in and check-out dates",
+  "validationStepScheduleSpecificDates": "Select at least one date",
+  "validationStepScheduleLargePlages": "Select a time slot",
+  "validationStepConfigCapacity": "Capacity must be between 1 and 500"
 }

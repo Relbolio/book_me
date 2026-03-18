@@ -1239,4 +1239,34 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get configConfirmationManualDesc =>
       'Vous devez valider manuellement chaque demande';
+
+  @override
+  String get validationStepInfoName => 'Le nom de la session est requis';
+
+  @override
+  String get validationStepInfoDesc => 'La description est requise';
+
+  @override
+  String get validationStepServices =>
+      'Ajoutez au moins un service pour continuer';
+
+  @override
+  String get validationStepScheduleWeekly =>
+      'Sélectionnez au moins un jour et configurez les horaires';
+
+  @override
+  String get validationStepScheduleDateRange =>
+      'Sélectionnez les dates d\'arrivée et de départ';
+
+  @override
+  String get validationStepScheduleSpecificDates =>
+      'Sélectionnez au moins une date';
+
+  @override
+  String get validationStepScheduleLargePlages =>
+      'Sélectionnez une plage horaire';
+
+  @override
+  String get validationStepConfigCapacity =>
+      'La capacité doit être entre 1 et 500';
 }

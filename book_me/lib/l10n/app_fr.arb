@@ -486,5 +486,14 @@
 
   "configCancellationCustomHours": "Délai personnalisé (heures)",
   "configConfirmationInstantDesc": "Le créneau est confirmé automatiquement à la réservation",
-  "configConfirmationManualDesc": "Vous devez valider manuellement chaque demande"
+  "configConfirmationManualDesc": "Vous devez valider manuellement chaque demande",
+
+  "validationStepInfoName": "Le nom de la session est requis",
+  "validationStepInfoDesc": "La description est requise",
+  "validationStepServices": "Ajoutez au moins un service pour continuer",
+  "validationStepScheduleWeekly": "Sélectionnez au moins un jour et configurez les horaires",
+  "validationStepScheduleDateRange": "Sélectionnez les dates d'arrivée et de départ",
+  "validationStepScheduleSpecificDates": "Sélectionnez au moins une date",
+  "validationStepScheduleLargePlages": "Sélectionnez une plage horaire",
+  "validationStepConfigCapacity": "La capacité doit être entre 1 et 500"
 }

@@ -2449,6 +2449,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vous devez valider manuellement chaque demande'**
   String get configConfirmationManualDesc;
+
+  /// No description provided for @validationStepInfoName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom de la session est requis'**
+  String get validationStepInfoName;
+
+  /// No description provided for @validationStepInfoDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'La description est requise'**
+  String get validationStepInfoDesc;
+
+  /// No description provided for @validationStepServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez au moins un service pour continuer'**
+  String get validationStepServices;
+
+  /// No description provided for @validationStepScheduleWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez au moins un jour et configurez les horaires'**
+  String get validationStepScheduleWeekly;
+
+  /// No description provided for @validationStepScheduleDateRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez les dates d\'arrivée et de départ'**
+  String get validationStepScheduleDateRange;
+
+  /// No description provided for @validationStepScheduleSpecificDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez au moins une date'**
+  String get validationStepScheduleSpecificDates;
+
+  /// No description provided for @validationStepScheduleLargePlages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez une plage horaire'**
+  String get validationStepScheduleLargePlages;
+
+  /// No description provided for @validationStepConfigCapacity.
+  ///
+  /// In fr, this message translates to:
+  /// **'La capacité doit être entre 1 et 500'**
+  String get validationStepConfigCapacity;
 }
 
 class _AppLocalizationsDelegate
