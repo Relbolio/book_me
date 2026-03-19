@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../data/Datamodel/enums/user_role.dart';
 import '../../features/auth/providers/auth_provider.dart';
 import '../../features/auth/providers/onboarding_provider.dart';
+import '../../core/providers/pending_deep_link_provider.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/auth/presentation/screens/onboarding_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
@@ -19,6 +20,8 @@ import '../../features/creator/presentation/screens/creator_profile_screen.dart'
 import '../../features/creator/presentation/screens/session_create/session_create_screen.dart';
 import '../../features/creator/presentation/screens/session_published_screen.dart';
 import '../../features/creator/presentation/screens/session_detail_screen.dart';
+import '../../features/creator/presentation/screens/deep_link_resolver_screen.dart';
+import '../../features/creator/presentation/screens/role_upgrade_screen.dart';
 import '../../features/creator/presentation/screens/sessions_list_screen.dart';
 import '../../features/creator/presentation/screens/reservations_list_screen.dart';
 import '../../features/creator/presentation/screens/reservation_detail_screen.dart';
@@ -158,6 +161,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         if (profile == null) {
           debugPrint('[Router] → waiting for profile to load...');
           return null; // Attendre que le profil Firestore soit charge
+        }
+        // Verifier si un deep link est en attente (post-login)
+        final pendingDeepLink = ref.read(pendingDeepLinkProvider);
+        if (pendingDeepLink != null) {
+          ref.read(pendingDeepLinkProvider.notifier).clear();
+          debugPrint('[Router] → resuming deep link: $pendingDeepLink');
+          return '${RouteNames.deepLink}/$pendingDeepLink';
         }
         final target = _profileBasedTarget(
           profile.role,
@@ -313,6 +323,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.notifications,
         builder: (_, __) => const NotificationsScreen(),
+      ),
+
+      // ── Deep Linking ──
+      GoRoute(
+        path: '${RouteNames.deepLink}/:sessionId',
+        builder: (_, state) => DeepLinkResolverScreen(
+          sessionId: state.pathParameters['sessionId']!,
+        ),
+      ),
+      GoRoute(
+        path: '${RouteNames.roleUpgrade}/:sessionId',
+        builder: (_, state) => RoleUpgradeScreen(
+          sessionId: state.pathParameters['sessionId']!,
+        ),
       ),
     ],
   );

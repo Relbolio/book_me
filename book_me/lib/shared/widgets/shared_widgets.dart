@@ -6,6 +6,7 @@ export 'buttons/bm_ghost_button.dart';
 export 'buttons/bm_icon_button.dart';
 export 'buttons/bm_circle_button.dart';
 export 'buttons/bm_fab_button.dart';
+export 'buttons/bm_share_action_button.dart';
 export 'buttons/bm_social_auth_button.dart';
 
 // Inputs
@@ -25,6 +26,7 @@ export 'cards/bm_reservation_item.dart';
 
 // Feedback
 export 'feedback/bm_badge.dart';
+export 'feedback/bm_fill_rate_bar.dart';
 export 'feedback/bm_success_circle.dart';
 export 'feedback/bm_password_strength_bar.dart';
 export 'feedback/bm_snack_bar.dart';
@@ -45,6 +47,7 @@ export 'layout/bm_content_constraint.dart';
 export 'media/bm_avatar.dart';
 export 'media/bm_cover_image.dart';
 export 'media/bm_logo_upload_picker.dart';
+export 'media/bm_qr_code_card.dart';
 
 // Rating
 export 'rating/bm_star_rating.dart';

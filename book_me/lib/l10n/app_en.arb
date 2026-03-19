@@ -580,5 +580,84 @@
   "@mySessionsWithCount": {
     "description": "Sessions section header with total count",
     "placeholders": { "count": { "type": "String" } }
-  }
+  },
+
+  "sessionDetailTitle": "Session detail",
+  "servicesSection": "Services",
+  "shareSessionSection": "Share session",
+  "lastReservationsSection": "Last reservations",
+  "linkCopied": "Link copied!",
+  "qrCodeLabel": "QR Code",
+  "downloadQr": "Download",
+  "qrSaved": "QR code saved!",
+  "sessionActive": "Active",
+  "sessionDraft": "Draft",
+  "dateLabel": "Date",
+  "scheduleLabel": "Schedule",
+  "locationLabel": "Location",
+  "onlineLabel": "Online",
+  "hybridLabel": "Hybrid",
+  "inPersonLabel": "In-person",
+  "noReservationsYet": "No reservations yet",
+
+  "fillRateRooms": "Rooms booked",
+  "fillRateCovers": "Covers booked",
+  "fillRatePlaces": "Places booked",
+  "fillRateSlots": "Slots booked",
+  "fillRateInterventions": "Interventions booked",
+
+  "pricePerNight": "{price} FCFA/night",
+  "@pricePerNight": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "pricePerPerson": "{price} FCFA/person",
+  "@pricePerPerson": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "pricePerGroup": "{price} FCFA/group",
+  "@pricePerGroup": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "pricePerHour": "{price} FCFA/hr",
+  "@pricePerHour": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "priceFixed": "{price} FCFA",
+  "@priceFixed": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "priceOnQuote": "On quote",
+
+  "whatsappShareMessage": "Book \"{name}\" on BookMe: {url}",
+  "@whatsappShareMessage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "url": { "type": "String" }
+    }
+  },
+  "smsShareMessage": "Book \"{name}\" on BookMe: {url}",
+  "@smsShareMessage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "url": { "type": "String" }
+    }
+  },
+
+  "scheduleContinuous": "From {start} to {end}",
+  "@scheduleContinuous": {
+    "placeholders": {
+      "start": { "type": "String" },
+      "end": { "type": "String" }
+    }
+  },
+  "scheduleWeekly": "Every week",
+  "scheduleLargePlagesLabel": "Time blocks",
+  "scheduleSpecificDatesLabel": "Specific dates",
+
+  "viewSession": "View session",
+  "switchToBookerMode": "Switch to booking mode",
+  "switchToBookerDesc": "To book this session, enable booking mode",
+  "roleUpgradeSuccess": "Booking mode enabled!",
+  "deepLinkLoading": "Loading...",
+  "sessionNotFound": "Session not found"
 }

@@ -2839,6 +2839,246 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Mes sessions ({count})'**
   String mySessionsWithCount(String count);
+
+  /// No description provided for @sessionDetailTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail de la session'**
+  String get sessionDetailTitle;
+
+  /// No description provided for @servicesSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services'**
+  String get servicesSection;
+
+  /// No description provided for @shareSessionSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager la session'**
+  String get shareSessionSection;
+
+  /// No description provided for @lastReservationsSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernières réservations'**
+  String get lastReservationsSection;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien copié !'**
+  String get linkCopied;
+
+  /// No description provided for @qrCodeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code QR'**
+  String get qrCodeLabel;
+
+  /// No description provided for @downloadQr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger'**
+  String get downloadQr;
+
+  /// No description provided for @qrSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'QR code sauvegardé !'**
+  String get qrSaved;
+
+  /// No description provided for @sessionActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Active'**
+  String get sessionActive;
+
+  /// No description provided for @sessionDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get sessionDraft;
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get dateLabel;
+
+  /// No description provided for @scheduleLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires'**
+  String get scheduleLabel;
+
+  /// No description provided for @locationLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu'**
+  String get locationLabel;
+
+  /// No description provided for @onlineLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'En ligne'**
+  String get onlineLabel;
+
+  /// No description provided for @hybridLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hybride'**
+  String get hybridLabel;
+
+  /// No description provided for @inPersonLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentiel'**
+  String get inPersonLabel;
+
+  /// No description provided for @noReservationsYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réservation pour le moment'**
+  String get noReservationsYet;
+
+  /// No description provided for @fillRateRooms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chambres réservées'**
+  String get fillRateRooms;
+
+  /// No description provided for @fillRateCovers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couverts réservés'**
+  String get fillRateCovers;
+
+  /// No description provided for @fillRatePlaces.
+  ///
+  /// In fr, this message translates to:
+  /// **'Places réservées'**
+  String get fillRatePlaces;
+
+  /// No description provided for @fillRateSlots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créneaux réservés'**
+  String get fillRateSlots;
+
+  /// No description provided for @fillRateInterventions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interventions réservées'**
+  String get fillRateInterventions;
+
+  /// No description provided for @pricePerNight.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} FCFA/nuit'**
+  String pricePerNight(String price);
+
+  /// No description provided for @pricePerPerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} FCFA/pers'**
+  String pricePerPerson(String price);
+
+  /// No description provided for @pricePerGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} FCFA/groupe'**
+  String pricePerGroup(String price);
+
+  /// No description provided for @pricePerHour.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} FCFA/h'**
+  String pricePerHour(String price);
+
+  /// No description provided for @priceFixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} FCFA'**
+  String priceFixed(String price);
+
+  /// No description provided for @priceOnQuote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur devis'**
+  String get priceOnQuote;
+
+  /// No description provided for @whatsappShareMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservez \"{name}\" sur BookMe : {url}'**
+  String whatsappShareMessage(String name, String url);
+
+  /// No description provided for @smsShareMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservez \"{name}\" sur BookMe : {url}'**
+  String smsShareMessage(String name, String url);
+
+  /// No description provided for @scheduleContinuous.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {start} au {end}'**
+  String scheduleContinuous(String start, String end);
+
+  /// No description provided for @scheduleWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque semaine'**
+  String get scheduleWeekly;
+
+  /// No description provided for @scheduleLargePlagesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plages horaires'**
+  String get scheduleLargePlagesLabel;
+
+  /// No description provided for @scheduleSpecificDatesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dates spécifiques'**
+  String get scheduleSpecificDatesLabel;
+
+  /// No description provided for @viewSession.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la session'**
+  String get viewSession;
+
+  /// No description provided for @switchToBookerMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer en mode réservant'**
+  String get switchToBookerMode;
+
+  /// No description provided for @switchToBookerDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour réserver cette session, activez le mode réservant'**
+  String get switchToBookerDesc;
+
+  /// No description provided for @roleUpgradeSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode réservant activé !'**
+  String get roleUpgradeSuccess;
+
+  /// No description provided for @deepLinkLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement...'**
+  String get deepLinkLoading;
+
+  /// No description provided for @sessionNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Session introuvable'**
+  String get sessionNotFound;
 }
 
 class _AppLocalizationsDelegate

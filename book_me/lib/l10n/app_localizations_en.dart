@@ -1440,4 +1440,140 @@ class AppLocalizationsEn extends AppLocalizations {
   String mySessionsWithCount(String count) {
     return 'My sessions ($count)';
   }
+
+  @override
+  String get sessionDetailTitle => 'Session detail';
+
+  @override
+  String get servicesSection => 'Services';
+
+  @override
+  String get shareSessionSection => 'Share session';
+
+  @override
+  String get lastReservationsSection => 'Last reservations';
+
+  @override
+  String get linkCopied => 'Link copied!';
+
+  @override
+  String get qrCodeLabel => 'QR Code';
+
+  @override
+  String get downloadQr => 'Download';
+
+  @override
+  String get qrSaved => 'QR code saved!';
+
+  @override
+  String get sessionActive => 'Active';
+
+  @override
+  String get sessionDraft => 'Draft';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get scheduleLabel => 'Schedule';
+
+  @override
+  String get locationLabel => 'Location';
+
+  @override
+  String get onlineLabel => 'Online';
+
+  @override
+  String get hybridLabel => 'Hybrid';
+
+  @override
+  String get inPersonLabel => 'In-person';
+
+  @override
+  String get noReservationsYet => 'No reservations yet';
+
+  @override
+  String get fillRateRooms => 'Rooms booked';
+
+  @override
+  String get fillRateCovers => 'Covers booked';
+
+  @override
+  String get fillRatePlaces => 'Places booked';
+
+  @override
+  String get fillRateSlots => 'Slots booked';
+
+  @override
+  String get fillRateInterventions => 'Interventions booked';
+
+  @override
+  String pricePerNight(String price) {
+    return '$price FCFA/night';
+  }
+
+  @override
+  String pricePerPerson(String price) {
+    return '$price FCFA/person';
+  }
+
+  @override
+  String pricePerGroup(String price) {
+    return '$price FCFA/group';
+  }
+
+  @override
+  String pricePerHour(String price) {
+    return '$price FCFA/hr';
+  }
+
+  @override
+  String priceFixed(String price) {
+    return '$price FCFA';
+  }
+
+  @override
+  String get priceOnQuote => 'On quote';
+
+  @override
+  String whatsappShareMessage(String name, String url) {
+    return 'Book \"$name\" on BookMe: $url';
+  }
+
+  @override
+  String smsShareMessage(String name, String url) {
+    return 'Book \"$name\" on BookMe: $url';
+  }
+
+  @override
+  String scheduleContinuous(String start, String end) {
+    return 'From $start to $end';
+  }
+
+  @override
+  String get scheduleWeekly => 'Every week';
+
+  @override
+  String get scheduleLargePlagesLabel => 'Time blocks';
+
+  @override
+  String get scheduleSpecificDatesLabel => 'Specific dates';
+
+  @override
+  String get viewSession => 'View session';
+
+  @override
+  String get switchToBookerMode => 'Switch to booking mode';
+
+  @override
+  String get switchToBookerDesc => 'To book this session, enable booking mode';
+
+  @override
+  String get roleUpgradeSuccess => 'Booking mode enabled!';
+
+  @override
+  String get deepLinkLoading => 'Loading...';
+
+  @override
+  String get sessionNotFound => 'Session not found';
 }

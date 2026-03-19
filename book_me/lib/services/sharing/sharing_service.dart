@@ -1,4 +1,9 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:gal/gal.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../config/constants/app_constants.dart';
 
@@ -30,18 +35,44 @@ class SharingService {
     final message = Uri.encodeComponent(
       'Reservez "$sessionName" sur BookMe : $url',
     );
-    // TODO: Ouvrir WhatsApp avec url_launcher
-    // launchUrl(Uri.parse('https://wa.me/?text=$message'));
+    final whatsappUri = Uri.parse('https://wa.me/?text=$message');
+    if (await canLaunchUrl(whatsappUri)) {
+      await launchUrl(whatsappUri, mode: LaunchMode.externalApplication);
+    } else {
+      // Fallback vers le partage natif
+      await shareLink(sessionId: sessionId, sessionName: sessionName);
+    }
   }
 
-  /// Partage via SMS
+  /// Partage via SMS avec lien pre-rempli
   Future<void> shareViaSMS({
     required String sessionId,
     required String sessionName,
-    required String phoneNumber,
   }) async {
     final url = getSessionUrl(sessionId);
-    // TODO: Ouvrir SMS avec url_launcher
-    // launchUrl(Uri.parse('sms:$phoneNumber?body=...'));
+    final body = Uri.encodeComponent(
+      'Reservez "$sessionName" sur BookMe : $url',
+    );
+    final smsUri = Uri.parse('sms:?body=$body');
+    if (await canLaunchUrl(smsUri)) {
+      await launchUrl(smsUri);
+    } else {
+      await shareLink(sessionId: sessionId, sessionName: sessionName);
+    }
+  }
+
+  /// Sauvegarde le QR code en PNG dans la galerie
+  Future<bool> downloadQrCode(RenderRepaintBoundary boundary) async {
+    try {
+      final image = await boundary.toImage(pixelRatio: 3.0);
+      final byteData =
+          await image.toByteData(format: ui.ImageByteFormat.png);
+      if (byteData == null) return false;
+      final pngBytes = byteData.buffer.asUint8List();
+      await Gal.putImageBytes(pngBytes, name: 'bookme_qr_code');
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 }
