@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../auth/providers/auth_controller.dart';
 import '../../providers/creator_profile_provider.dart';
 import '../../../../config/routes/route_names.dart';
 import '../../../../config/theme/app_colors.dart';
@@ -40,8 +41,9 @@ class CreatorHomeScreen extends ConsumerWidget {
                       onPressed: () => context.push(RouteNames.notifications),
                     ),
                     BmIconButton(
-                      icon: const Icon(Icons.settings_outlined),
-                      onPressed: () {},
+                      icon: Icon(Icons.logout, color: AppColors.red),
+                      onPressed: () =>
+                          ref.read(authControllerProvider.notifier).signOut(),
                     ),
                   ],
                 ),
