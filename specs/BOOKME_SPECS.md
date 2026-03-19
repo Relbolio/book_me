@@ -235,6 +235,12 @@ Ce parcours est le plus courant : le reservant recoit un lien partage par le cre
 2. **Si l'application est installee** : deep link → ouverture directe dans l'app sur la page de la session
 3. **Si l'application n'est pas installee** : ouverture de la **page web responsive** (fallback) permettant de reserver sans installation
 
+**Routage contextuel du deep link (dans l'app)** :
+- **Utilisateur non connecte** : redirection vers l'ecran de connexion, puis retour automatique vers la session apres authentification
+- **Createur proprietaire de la session** : ouverture de la vue createur (ecran #10 — Detail session + Partage) et non de la vue reservant
+- **Utilisateur avec role Reservant ou Dual** : ouverture de la vue reservant (ecran #18 — Page Session)
+- **Createur sans role reservant** (session d'un autre createur) : affichage de la session en lecture seule avec proposition de passer en mode reservant (ajout du role Dual). Si accepte, le role est mis a jour et les fonctionnalites de reservation deviennent actives
+
 #### 3.B.2 Visualisation de la Session
 
 - Nom de la session et du createur
@@ -594,6 +600,7 @@ Toutes les notifications sont envoyees en **push notification** (FCM pour Androi
 | R8 | **Annulation et remboursement** | L'annulation dans le delai configure par le createur declenche un remboursement automatique. Hors delai, pas de remboursement (ou partiel selon la politique). |
 | R9 | **Unicite du lien de session** | Chaque session possede un lien unique et permanent. La modification de la session ne change pas le lien. |
 | R10 | **Deep linking** | Le lien de session ouvre l'app si installee (Universal Links iOS / App Links Android), sinon redirige vers la page web responsive. |
+| R11 | **Routage contextuel des deep links** | Le comportement du deep link varie selon le contexte : le createur proprietaire est redirige vers la vue gestion, le reservant vers la vue reservation, un createur non-proprietaire sans role reservant voit la session en lecture seule avec proposition de passer en mode dual. Un utilisateur non connecte est redirige vers la connexion puis ramene vers la session. |
 
 ---
 

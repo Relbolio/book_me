@@ -121,14 +121,22 @@
 - [ ] CA3 : Si l'app est installee, le lien ouvre directement la page de la session dans l'app
 - [ ] CA4 : Si l'app n'est pas installee, le lien redirige vers la page web responsive
 - [ ] CA5 : La page web responsive affiche les memes informations que l'app
+- [ ] CA6 : Si l'utilisateur n'est pas connecte, il est redirige vers l'ecran de connexion puis ramene vers la session apres authentification
+- [ ] CA7 : Si l'utilisateur connecte est le createur proprietaire de la session, le lien ouvre la vue createur (gestion/partage) et non la vue reservant
+- [ ] CA8 : Si l'utilisateur connecte est un createur sans role reservant et qu'il clique sur la session d'un autre createur, la session s'affiche en lecture seule avec une proposition de passer en mode reservant (role dual)
+- [ ] CA9 : Si l'utilisateur accepte de passer en mode reservant, son role est mis a jour en "dual" et les fonctionnalites de reservation deviennent actives
 
 ### Ecran(s) de reference
 - Ecran #18 (Page Session app) / Ecran #27 (Page Session web)
+- Ecran #10 (Detail session createur) pour le routage proprietaire
 
 ### Regles metier applicables
 - R10 : Deep linking — iOS Universal Links + Android App Links
+- R11 : Routage contextuel des deep links — le comportement varie selon le role et la relation de l'utilisateur avec la session
 
 ### Notes d'implementation
 - Configurer le fichier `apple-app-site-association` pour iOS
 - Configurer le fichier `assetlinks.json` pour Android
 - Le serveur web doit servir la page responsive comme fallback
+- Implementer un guard/redirect dans GoRouter qui compare `session.creatorId` avec `currentUser.uid` pour determiner la vue appropriee
+- Le passage en role dual met a jour le champ `UserRole` de l'utilisateur en Firestore
