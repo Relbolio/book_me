@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../data/Datamodel/enums/enums.dart';
 import '../../../data/Datamodel/sector_config/sector_config.dart';
 import '../../../data/Datamodel/sector_config/sector_config_registry.dart';
+import '../../../features/creator/providers/creator_profile_provider.dart';
 
 /// Donnees d'un service en brouillon (mutable)
 class DraftService {
@@ -256,7 +257,10 @@ const _draftKey = 'session_draft';
 class SessionDraftController extends Notifier<SessionDraftState> {
   @override
   SessionDraftState build() {
-    return const SessionDraftState(sector: Sector.beaute);
+    // Secteur par defaut = celui du profil createur, sinon beaute
+    final profile = ref.read(creatorProfileProvider).value;
+    final defaultSector = profile?.sector ?? Sector.beaute;
+    return SessionDraftState(sector: defaultSector);
   }
 
   // -- Etape 1 --
@@ -269,7 +273,29 @@ class SessionDraftController extends Notifier<SessionDraftState> {
   }
 
   void updateCoverImagePath(String? path) {
-    state = state.copyWith(coverImagePath: path);
+    // copyWith ne peut pas mettre null via ??, on reconstruit directement
+    state = SessionDraftState(
+      sessionName: state.sessionName,
+      sessionDescription: state.sessionDescription,
+      coverImagePath: path,
+      sector: state.sector,
+      services: state.services,
+      weeklySchedules: state.weeklySchedules,
+      dateRangeStart: state.dateRangeStart,
+      dateRangeEnd: state.dateRangeEnd,
+      specificDates: state.specificDates,
+      largePlageType: state.largePlageType,
+      pauseBetweenMinutes: state.pauseBetweenMinutes,
+      isRecurrent: state.isRecurrent,
+      recurrenceWeeks: state.recurrenceWeeks,
+      capacityPerSlot: state.capacityPerSlot,
+      reservationType: state.reservationType,
+      visioLink: state.visioLink,
+      cancellationPolicyHours: state.cancellationPolicyHours,
+      confirmationMode: state.confirmationMode,
+      visibility: state.visibility,
+      currentStep: state.currentStep,
+    );
   }
 
   void updateSector(Sector sector, {bool resetServicesAndSchedule = false}) {
@@ -408,7 +434,9 @@ class SessionDraftController extends Notifier<SessionDraftState> {
 
   // -- Reset --
   void reset() {
-    state = const SessionDraftState(sector: Sector.beaute);
+    final profile = ref.read(creatorProfileProvider).value;
+    final defaultSector = profile?.sector ?? Sector.beaute;
+    state = SessionDraftState(sector: defaultSector);
   }
 }
 

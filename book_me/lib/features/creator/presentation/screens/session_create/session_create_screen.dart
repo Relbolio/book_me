@@ -209,6 +209,13 @@ class _SessionCreateScreenState extends ConsumerState<SessionCreateScreen> {
         style: AppTextStyles.h3(context),
       ),
       centerTitle: true,
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(1),
+        child: Container(
+          height: 1,
+          color: colors.glassBorder,
+        ),
+      ),
     );
   }
 

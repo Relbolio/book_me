@@ -10,34 +10,75 @@ import '../../../../../../config/theme/app_text_styles.dart';
 import '../../../../../../core/extensions/context_ext.dart';
 import '../../../../../creator/providers/session_draft_provider.dart';
 
-/// Selecteur d'image de couverture — preview ou placeholder tapable.
+/// Selecteur d'image de couverture — placeholder subtil cohérent avec le formulaire,
+/// preview avec boutons modifier/supprimer isolés du tap parent.
 
-class _CoverPlaceholder extends StatelessWidget {
-  const _CoverPlaceholder({required this.hint, required this.colors});
-  final String hint;
-  final AppColorsScheme colors;
+class _SubtlePlaceholder extends StatelessWidget {
+  const _SubtlePlaceholder({required this.onTap});
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        border: Border.all(color: colors.glassBorder),
-        borderRadius: BorderRadius.circular(AppDimensions.radius),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.add_photo_alternate_outlined, size: 40, color: colors.textTertiary),
-          const SizedBox(height: 8),
-          Text(hint, style: AppTextStyles.bodySm(context), textAlign: TextAlign.center),
-        ],
+    final colors = AppColors.of(context);
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(AppDimensions.radius),
+          border: Border.all(color: colors.glassBorder),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.photo_camera_outlined,
+              size: 40,
+              color: colors.textTertiary,
+            ),
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.cardPadding,
+              ),
+              child: Text(
+                context.l10n.sessionCoverImageHint,
+                style: AppTextStyles.bodySm(context).copyWith(
+                  color: colors.textSecondary,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Selecteur d'image de couverture — preview ou placeholder tapable.
+class _RemoveButton extends StatelessWidget {
+  const _RemoveButton({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    // behavior: opaque absorbe le tap et empêche la propagation vers le parent.
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: 26,
+        height: 26,
+        decoration: const BoxDecoration(
+          color: AppColors.red,
+          shape: BoxShape.circle,
+        ),
+        child: const Icon(Icons.close, color: Colors.white, size: 14),
+      ),
+    );
+  }
+}
+
 class CoverImagePicker extends ConsumerWidget {
   const CoverImagePicker({super.key});
 
@@ -57,78 +98,109 @@ class CoverImagePicker extends ConsumerWidget {
     final colors = AppColors.of(context);
     final imagePath = ref.watch(sessionDraftProvider).coverImagePath;
 
-    return GestureDetector(
-      onTap: () => _pickImage(ref),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppDimensions.radius),
-        child: SizedBox(
-          height: AppDimensions.coverImageHeight,
-          width: double.infinity,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              if (imagePath != null)
-                Image.file(File(imagePath), fit: BoxFit.cover)
-              else
-                _CoverPlaceholder(
-                  hint: context.l10n.sessionCoverImageHint,
-                  colors: colors,
+    // Quand aucune image : le GestureDetector est à l'intérieur du placeholder
+    // (voir _SubtlePlaceholder.onTap) — pas de wrap externe.
+    // Quand une image est chargée : le GestureDetector wrape uniquement l'image,
+    // et les boutons overlay restent en dehors via un Stack non-wrappé.
+    if (imagePath == null) {
+      return SizedBox(
+        height: AppDimensions.coverImageHeight,
+        width: double.infinity,
+        child: _SubtlePlaceholder(onTap: () => _pickImage(ref)),
+      );
+    }
+
+    // État avec image : Stack avec image tapable + overlays isolés.
+    return SizedBox(
+      height: AppDimensions.coverImageHeight,
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Image + dégradé bas — tapable pour modifier.
+          GestureDetector(
+            onTap: () => _pickImage(ref),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppDimensions.radius),
+                  child: Image.file(File(imagePath), fit: BoxFit.cover),
                 ),
-              // Degradé bas sur l'image chargée
-              if (imagePath != null)
+                // Dégradé bas pour lisibilité du bouton modifier
                 Positioned(
                   bottom: 0,
                   left: 0,
                   right: 0,
                   height: 64,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                        colors: [
-                          colors.background,
-                          Colors.transparent,
-                        ],
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(AppDimensions.radius),
+                      bottomRight: Radius.circular(AppDimensions.radius),
+                    ),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.bottomCenter,
+                          end: Alignment.topCenter,
+                          colors: [
+                            colors.background.withValues(alpha: 0.80),
+                            Colors.transparent,
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              // Bouton modifier en overlay
-              if (imagePath != null)
-                Positioned(
-                  bottom: 10,
-                  right: 10,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.glass,
-                      borderRadius: BorderRadius.circular(AppDimensions.radiusXs),
-                      border: Border.all(color: colors.glassBorder),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.edit_outlined,
-                            size: AppDimensions.iconSm,
-                            color: colors.textPrimary),
-                        const SizedBox(width: 4),
-                        Text(
-                          context.l10n.edit,
-                          style: AppTextStyles.label(context).copyWith(
-                            color: colors.textPrimary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
+
+          // Bouton modifier bas-droite — isolé du GestureDetector image.
+          Positioned(
+            bottom: 10,
+            right: 10,
+            child: GestureDetector(
+              onTap: () => _pickImage(ref),
+              behavior: HitTestBehavior.opaque,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: colors.glass,
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusXs),
+                  border: Border.all(color: colors.glassBorder),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.edit_outlined,
+                      size: AppDimensions.iconSm,
+                      color: colors.textPrimary,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      context.l10n.edit,
+                      style: AppTextStyles.label(context).copyWith(
+                        color: colors.textPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // Bouton suppression haut-droite — isolé avec HitTestBehavior.opaque.
+          Positioned(
+            top: 8,
+            right: 8,
+            child: _RemoveButton(
+              onTap: () =>
+                  ref.read(sessionDraftProvider.notifier).updateCoverImagePath(null),
+            ),
+          ),
+        ],
       ),
     );
   }

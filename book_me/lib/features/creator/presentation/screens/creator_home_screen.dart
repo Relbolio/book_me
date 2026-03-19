@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../auth/providers/auth_controller.dart';
 import '../../providers/creator_profile_provider.dart';
 import '../../../../config/routes/route_names.dart';
+import '../../../../data/Datamodel/datamodel.dart';
 import '../../../../config/theme/app_colors.dart';
+import '../../../../config/theme/app_dimensions.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/extensions/context_ext.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
@@ -25,51 +27,51 @@ class CreatorHomeScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: colors.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: BmContentConstraint(
-            wide: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                BmTopBar(
-                  greeting: l10n.greetingCreator,
-                  name: profile?.businessName ?? '...',
-                  avatarImageUrl: profile?.businessLogoUrl,
-                  actions: [
-                    BmIconButton(
-                      icon: const Icon(Icons.notifications_outlined),
-                      onPressed: () => context.push(RouteNames.notifications),
-                    ),
-                    BmIconButton(
-                      icon: Icon(Icons.logout, color: AppColors.red),
-                      onPressed: () =>
-                          ref.read(authControllerProvider.notifier).signOut(),
-                    ),
-                  ],
-                ),
-                const CreatorStatsCard(),
-                const SizedBox(height: 8),
-                BmPrimaryButton(
-                  label: l10n.createASession,
-                  icon: const Icon(Icons.add, size: 18),
-                  onPressed: () => context.push(RouteNames.sessionCreate),
-                ),
-                const SizedBox(height: 24),
-                _HomeSection(
-                  title: l10n.todayReservations,
-                  emptyIcon: Icons.calendar_today_outlined,
-                  emptyLabel: l10n.noReservationsToday,
-                ),
-                const SizedBox(height: 24),
-                _HomeSection(
-                  title: l10n.mySessions,
-                  emptyIcon: Icons.event_note_outlined,
-                  emptyLabel: l10n.noSessionsYet,
-                ),
-                const SizedBox(height: 24),
-              ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _CreatorHeader(
+              profile: profile,
+              onNotificationsTap: () =>
+                  context.push(RouteNames.notifications),
+              onLogoutTap: () =>
+                  ref.read(authControllerProvider.notifier).signOut(),
             ),
-          ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: BmContentConstraint(
+                  wide: true,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: AppDimensions.gap16),
+                      const CreatorStatsCard(),
+                      const SizedBox(height: AppDimensions.gap8),
+                      BmPrimaryButton(
+                        label: l10n.createASession,
+                        icon: const Icon(Icons.add, size: 18),
+                        onPressed: () =>
+                            context.push(RouteNames.sessionCreate),
+                      ),
+                      const SizedBox(height: AppDimensions.sectionMarginTop),
+                      _HomeSection(
+                        title: l10n.todayReservations,
+                        emptyIcon: Icons.calendar_today_outlined,
+                        emptyLabel: l10n.noReservationsToday,
+                      ),
+                      const SizedBox(height: AppDimensions.sectionMarginTop),
+                      _HomeSection(
+                        title: l10n.mySessions,
+                        emptyIcon: Icons.event_note_outlined,
+                        emptyLabel: l10n.noSessionsYet,
+                      ),
+                      const SizedBox(height: AppDimensions.sectionMarginTop),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
       bottomNavigationBar: BmBottomTabBar(
@@ -90,7 +92,111 @@ class CreatorHomeScreen extends ConsumerWidget {
   }
 }
 
-/// Section générique avec en-tête et état vide.
+// ── En-tête unifiée — branding + salutation + actions ────────────────────────
+
+/// En-tête du tableau de bord créateur.
+/// Affiche le label de marque "BookMe", la salutation avec le nom du profil,
+/// et les boutons d'action (notifications, déconnexion).
+/// Un séparateur glassBorder en bas sépare proprement l'en-tête du contenu.
+class _CreatorHeader extends StatelessWidget {
+  const _CreatorHeader({
+    required this.profile,
+    required this.onNotificationsTap,
+    required this.onLogoutTap,
+  });
+
+  final CreatorProfile? profile;
+  final VoidCallback onNotificationsTap;
+  final VoidCallback onLogoutTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final l10n = context.l10n;
+    final hPad = AppDimensions.horizontalPadding(context);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.background,
+        border: Border(
+          bottom: BorderSide(color: colors.glassBorder, width: 1),
+        ),
+      ),
+      padding: EdgeInsets.fromLTRB(hPad, 10, hPad, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Ligne de marque : tag "BookMe" + indicateur actif à droite
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(l10n.appTitle, style: AppTextStyles.tag(context)),
+              Container(
+                width: 6,
+                height: 6,
+                decoration: BoxDecoration(
+                  color: AppColors.green,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppDimensions.gap4),
+          // Salutation + avatar + actions
+          Row(
+            children: [
+              BmAvatar(
+                initials: _initials(profile?.businessName),
+                imageUrl: profile?.businessLogoUrl,
+              ),
+              const SizedBox(width: AppDimensions.gap12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      l10n.greetingCreator,
+                      style: AppTextStyles.greetingSub(context),
+                    ),
+                    Text(
+                      profile?.businessName ?? '…',
+                      style: AppTextStyles.greetingName(context),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppDimensions.gap8),
+              BmIconButton(
+                icon: const Icon(Icons.notifications_outlined),
+                onPressed: onNotificationsTap,
+              ),
+              const SizedBox(width: AppDimensions.topBarIconGap),
+              BmIconButton(
+                icon: const Icon(Icons.logout, color: AppColors.red),
+                onPressed: onLogoutTap,
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+        ],
+      ),
+    );
+  }
+
+  // Extrait les deux premières lettres du nom métier pour l'avatar.
+  static String _initials(String? name) {
+    if (name == null || name.isEmpty) return '?';
+    return name.substring(0, name.length >= 2 ? 2 : 1).toUpperCase();
+  }
+}
+
+// ── Section générique ─────────────────────────────────────────────────────────
+
+/// Section avec en-tête et état vide illustré.
 class _HomeSection extends StatelessWidget {
   const _HomeSection({
     required this.title,
@@ -118,7 +224,7 @@ class _HomeSection extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(emptyIcon, size: 40, color: colors.textTertiary),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppDimensions.gap12),
                   Text(emptyLabel, style: AppTextStyles.secondary(context)),
                 ],
               ),
