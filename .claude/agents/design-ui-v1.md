@@ -307,6 +307,43 @@ Container(
 4. **New keys** — When adding a new string, add it to **both** ARB files (FR + EN) and run `flutter gen-l10n` to regenerate `AppLocalizations`
 5. **Existing keys** — Before creating a new ARB key, check if one already exists in the ARB files (e.g., `confirm`, `cancel`, `search` already exist)
 
+## Responsive Design Rules
+
+**CRITICAL**: All UI implementations must be tablet-aware. The app must display correctly on both phones (< 600px) and tablets (>= 600px).
+
+### Breakpoint System
+
+The breakpoint system is defined in `config/theme/app_dimensions.dart`:
+
+```dart
+AppDimensions.isTablet(context)        // true if screen width >= 600px
+AppDimensions.horizontalPadding(context) // 16px on phone, 24px on tablet
+AppDimensions.contentMaxWidth          // 480px — max width for forms
+AppDimensions.contentMaxWidthWide      // 720px — max width for lists/cards
+```
+
+### Rules for Screens
+
+1. **Always wrap screen content** with `BmContentConstraint` (from `shared/widgets/layout/bm_content_constraint.dart`):
+   - `BmContentConstraint(child: ...)` → max 480px on tablet (forms, profile screens)
+   - `BmContentConstraint(wide: true, child: ...)` → max 720px on tablet (dashboards, lists)
+   - This replaces manual `Padding(horizontal: 16)` — do NOT use hardcoded horizontal padding
+2. **Auth screens** using `AuthBackgroundLayout` get responsive automatically — do not add `BmContentConstraint` inside them
+3. **Full-screen screens** (splash, onboarding with PageView) don't need `BmContentConstraint`
+
+### Rules for Shared Widgets (Bm*)
+
+1. **Never use fixed full-width** (`width: double.infinity`) without checking if the widget is inside a constrained parent. If a widget can appear at the top level, it should use `AppDimensions.isTablet(context)` to cap its width
+2. **GridView columns** should adapt: use `AppDimensions.isTablet(context) ? 5 : 3` (or similar) for category/sector grids
+3. **BmPrimaryButton** already caps to 480px on tablet — no extra work needed
+4. **BmStickyCta** already centers content to 720px on tablet — no extra work needed
+5. **BmBottomTabBar** has a fixed height of 82px — always constrain it with `SizedBox`
+
+### Rules for Theme Constants
+
+1. `AppTextStyles.h2/h3` already scale +12% on tablet — no extra work needed
+2. Use `AppDimensions.horizontalPadding(context)` instead of `AppDimensions.screenPadding` when padding needs to adapt
+
 ## Quality Checklist
 
 Before delivering:
@@ -322,3 +359,4 @@ Before delivering:
 - [ ] **No hardcoded user-facing strings** — all text uses `context.l10n.keyName`, no French/English literals in code
 - [ ] **Component renders correctly in both dark and light mode** — no hardcoded Color(0xFF...) that breaks in the opposite mode
 - [ ] Text contrast meets WCAG AA in both modes
+- [ ] **Responsive** — screen content wrapped with `BmContentConstraint`, no hardcoded `Padding(horizontal: 16)` at screen level

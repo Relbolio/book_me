@@ -27,7 +27,7 @@ class BmPrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final disabled = isDisabled || isLoading || onPressed == null;
 
-    return SizedBox(
+    Widget button = SizedBox(
       width: width ?? double.infinity,
       height: AppDimensions.buttonHeight,
       child: DecoratedBox(
@@ -67,5 +67,17 @@ class BmPrimaryButton extends StatelessWidget {
         ),
       ),
     );
+
+    // Sur tablette, limiter la largeur si pas de width explicite
+    if (width == null && AppDimensions.isTablet(context)) {
+      button = Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppDimensions.contentMaxWidth),
+          child: button,
+        ),
+      );
+    }
+
+    return button;
   }
 }

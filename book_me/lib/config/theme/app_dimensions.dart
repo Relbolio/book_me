@@ -5,6 +5,24 @@ import 'package:flutter/material.dart';
 class AppDimensions {
   AppDimensions._();
 
+  // ── Breakpoints responsive ─────────────────────
+  /// Seuil tablette (7 pouces+)
+  static const double breakpointTablet = 600.0;
+  /// Seuil desktop
+  static const double breakpointDesktop = 900.0;
+  /// Largeur max formulaires sur tablette
+  static const double contentMaxWidth = 480.0;
+  /// Largeur max contenu large (listes, cards) sur tablette
+  static const double contentMaxWidthWide = 720.0;
+
+  /// True si la largeur ecran >= 600px
+  static bool isTablet(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= breakpointTablet;
+
+  /// Padding horizontal adaptatif (16 mobile, 24 tablette)
+  static double horizontalPadding(BuildContext context) =>
+      isTablet(context) ? 24.0 : screenPadding;
+
   // ── Border Radius ──────────────────────────────
   /// Cards, conteneurs principaux (14px)
   static const double radius = 14.0;

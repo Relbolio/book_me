@@ -10,10 +10,11 @@ abstract class Service with _$Service {
     required String sessionId,
     required String name,
     String? description,
-    required int durationMinutes,
-    @Default(0) int priceInFCFA,
+    int? durationMinutes,
+    int? priceInFCFA,
     @Default(0) int displayOrder,
     @Default(true) bool isActive,
+    Map<String, dynamic>? sectorData,
     required DateTime createdAt,
     required DateTime updatedAt,
   }) = _Service;

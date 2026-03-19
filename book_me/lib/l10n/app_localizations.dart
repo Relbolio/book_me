@@ -937,6 +937,1908 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Réservant'**
   String get roleBooker;
+
+  /// No description provided for @sessionCreateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une session'**
+  String get sessionCreateTitle;
+
+  /// No description provided for @stepInfos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Infos'**
+  String get stepInfos;
+
+  /// No description provided for @stepServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services'**
+  String get stepServices;
+
+  /// No description provided for @stepSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créneaux'**
+  String get stepSchedule;
+
+  /// No description provided for @stepConfig.
+  ///
+  /// In fr, this message translates to:
+  /// **'Config'**
+  String get stepConfig;
+
+  /// No description provided for @stepSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résumé'**
+  String get stepSummary;
+
+  /// No description provided for @back.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get back;
+
+  /// No description provided for @sessionNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la session'**
+  String get sessionNameLabel;
+
+  /// No description provided for @sessionNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Consultation générale'**
+  String get sessionNameHint;
+
+  /// No description provided for @sessionNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom est requis'**
+  String get sessionNameRequired;
+
+  /// No description provided for @sessionDescLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description détaillée'**
+  String get sessionDescLabel;
+
+  /// No description provided for @sessionDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez votre session...'**
+  String get sessionDescHint;
+
+  /// No description provided for @sessionDescRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'La description est requise'**
+  String get sessionDescRequired;
+
+  /// No description provided for @sessionCoverImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image de couverture'**
+  String get sessionCoverImage;
+
+  /// No description provided for @sessionCoverImageHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuyez pour ajouter une image'**
+  String get sessionCoverImageHint;
+
+  /// No description provided for @sessionSectorLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Secteur d\'activité'**
+  String get sessionSectorLabel;
+
+  /// No description provided for @sessionSectorChangeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer de secteur ?'**
+  String get sessionSectorChangeTitle;
+
+  /// No description provided for @sessionSectorChangeDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les données des étapes Services et Créneaux seront réinitialisées.'**
+  String get sessionSectorChangeDesc;
+
+  /// No description provided for @charCounter.
+  ///
+  /// In fr, this message translates to:
+  /// **'{current}/{max}'**
+  String charCounter(String current, String max);
+
+  /// No description provided for @serviceNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du service'**
+  String get serviceNameLabel;
+
+  /// No description provided for @serviceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Service standard'**
+  String get serviceNameHint;
+
+  /// No description provided for @serviceDescLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get serviceDescLabel;
+
+  /// No description provided for @serviceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez le service...'**
+  String get serviceDescHint;
+
+  /// No description provided for @serviceNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom du service est requis'**
+  String get serviceNameRequired;
+
+  /// No description provided for @serviceAtLeastOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez au moins un service'**
+  String get serviceAtLeastOne;
+
+  /// No description provided for @serviceCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} service(s)'**
+  String serviceCount(String count);
+
+  /// No description provided for @editService.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le service'**
+  String get editService;
+
+  /// No description provided for @deleteService.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le service'**
+  String get deleteService;
+
+  /// No description provided for @deleteServiceConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce service ?'**
+  String get deleteServiceConfirm;
+
+  /// No description provided for @scheduleTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponibilités'**
+  String get scheduleTitle;
+
+  /// No description provided for @scheduleDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours d\'ouverture'**
+  String get scheduleDays;
+
+  /// No description provided for @scheduleStartTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Début'**
+  String get scheduleStartTime;
+
+  /// No description provided for @scheduleEndTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin'**
+  String get scheduleEndTime;
+
+  /// No description provided for @scheduleSlotDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée du créneau'**
+  String get scheduleSlotDuration;
+
+  /// No description provided for @schedulePreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu des créneaux'**
+  String get schedulePreview;
+
+  /// No description provided for @scheduleNoSlots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun créneau généré'**
+  String get scheduleNoSlots;
+
+  /// No description provided for @scheduleSlotsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} créneau(x)'**
+  String scheduleSlotsCount(String count);
+
+  /// No description provided for @scheduleDateRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plage de dates'**
+  String get scheduleDateRange;
+
+  /// No description provided for @scheduleDateRangeStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date d\'arrivée'**
+  String get scheduleDateRangeStart;
+
+  /// No description provided for @scheduleDateRangeEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de départ'**
+  String get scheduleDateRangeEnd;
+
+  /// No description provided for @scheduleLargePlages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plages horaires'**
+  String get scheduleLargePlages;
+
+  /// No description provided for @scheduleMorning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Matin (8h-12h)'**
+  String get scheduleMorning;
+
+  /// No description provided for @scheduleAfternoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après-midi (13h-18h)'**
+  String get scheduleAfternoon;
+
+  /// No description provided for @scheduleFullDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journée (8h-18h)'**
+  String get scheduleFullDay;
+
+  /// No description provided for @scheduleSpecificDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dates spécifiques'**
+  String get scheduleSpecificDates;
+
+  /// No description provided for @scheduleAddDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une date'**
+  String get scheduleAddDate;
+
+  /// No description provided for @scheduleRecurrence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Session récurrente'**
+  String get scheduleRecurrence;
+
+  /// No description provided for @scheduleRecurrenceWeeks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horizon (semaines)'**
+  String get scheduleRecurrenceWeeks;
+
+  /// No description provided for @scheduleRecurrence4w.
+  ///
+  /// In fr, this message translates to:
+  /// **'4 semaines'**
+  String get scheduleRecurrence4w;
+
+  /// No description provided for @scheduleRecurrence8w.
+  ///
+  /// In fr, this message translates to:
+  /// **'8 semaines'**
+  String get scheduleRecurrence8w;
+
+  /// No description provided for @scheduleRecurrence12w.
+  ///
+  /// In fr, this message translates to:
+  /// **'12 semaines'**
+  String get scheduleRecurrence12w;
+
+  /// No description provided for @schedulePauseBetween.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause entre RDV (min)'**
+  String get schedulePauseBetween;
+
+  /// No description provided for @configCapacity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Capacité par créneau'**
+  String get configCapacity;
+
+  /// No description provided for @configCapacityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'1'**
+  String get configCapacityHint;
+
+  /// No description provided for @configCapacityForced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Capacité fixée à {count}'**
+  String configCapacityForced(String count);
+
+  /// No description provided for @configReservationType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de réservation'**
+  String get configReservationType;
+
+  /// No description provided for @configPresentiel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentiel'**
+  String get configPresentiel;
+
+  /// No description provided for @configOnline.
+  ///
+  /// In fr, this message translates to:
+  /// **'En ligne'**
+  String get configOnline;
+
+  /// No description provided for @configHybrid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hybride'**
+  String get configHybrid;
+
+  /// No description provided for @configVisioLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien visioconférence'**
+  String get configVisioLink;
+
+  /// No description provided for @configVisioLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'https://...'**
+  String get configVisioLinkHint;
+
+  /// No description provided for @configCancellationPolicy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politique d\'annulation'**
+  String get configCancellationPolicy;
+
+  /// No description provided for @configCancellation24h.
+  ///
+  /// In fr, this message translates to:
+  /// **'24 heures'**
+  String get configCancellation24h;
+
+  /// No description provided for @configCancellation48h.
+  ///
+  /// In fr, this message translates to:
+  /// **'48 heures'**
+  String get configCancellation48h;
+
+  /// No description provided for @configCancellation72h.
+  ///
+  /// In fr, this message translates to:
+  /// **'72 heures'**
+  String get configCancellation72h;
+
+  /// No description provided for @configCancellationCustom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalisé'**
+  String get configCancellationCustom;
+
+  /// No description provided for @configConfirmationMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode de confirmation'**
+  String get configConfirmationMode;
+
+  /// No description provided for @configConfirmationInstant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmation instantanée'**
+  String get configConfirmationInstant;
+
+  /// No description provided for @configConfirmationManual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validation manuelle'**
+  String get configConfirmationManual;
+
+  /// No description provided for @configVisibility.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visibilité'**
+  String get configVisibility;
+
+  /// No description provided for @configVisibilityPublic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publique'**
+  String get configVisibilityPublic;
+
+  /// No description provided for @configVisibilityPublicDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visible dans l\'exploration et le moteur de recherche'**
+  String get configVisibilityPublicDesc;
+
+  /// No description provided for @configVisibilityPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Privée'**
+  String get configVisibilityPrivate;
+
+  /// No description provided for @configVisibilityPrivateDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accessible uniquement via le lien direct'**
+  String get configVisibilityPrivateDesc;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif'**
+  String get summaryTitle;
+
+  /// No description provided for @summaryInfoSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations générales'**
+  String get summaryInfoSection;
+
+  /// No description provided for @summaryServicesSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services'**
+  String get summaryServicesSection;
+
+  /// No description provided for @summaryScheduleSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créneaux & Horaires'**
+  String get summaryScheduleSection;
+
+  /// No description provided for @summaryConfigSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configuration'**
+  String get summaryConfigSection;
+
+  /// No description provided for @summaryModify.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get summaryModify;
+
+  /// No description provided for @summaryPublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier la session'**
+  String get summaryPublish;
+
+  /// No description provided for @summaryPublishing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication en cours...'**
+  String get summaryPublishing;
+
+  /// No description provided for @summarySector.
+  ///
+  /// In fr, this message translates to:
+  /// **'Secteur'**
+  String get summarySector;
+
+  /// No description provided for @summaryNoCoverImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune image'**
+  String get summaryNoCoverImage;
+
+  /// No description provided for @summaryScheduleWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hebdomadaire'**
+  String get summaryScheduleWeekly;
+
+  /// No description provided for @summaryScheduleContinuous.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continu (nuitées)'**
+  String get summaryScheduleContinuous;
+
+  /// No description provided for @summaryScheduleLargePlages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plages larges'**
+  String get summaryScheduleLargePlages;
+
+  /// No description provided for @summaryScheduleSpecificDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dates spécifiques'**
+  String get summaryScheduleSpecificDates;
+
+  /// No description provided for @summaryOpenDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} jour(s) actif(s)'**
+  String summaryOpenDays(String count);
+
+  /// No description provided for @summaryDateFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {start} au {end}'**
+  String summaryDateFrom(String start, String end);
+
+  /// No description provided for @summarySpecificDatesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} date(s)'**
+  String summarySpecificDatesCount(String count);
+
+  /// No description provided for @summaryRecurrenceInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récurrence : {weeks} sem.'**
+  String summaryRecurrenceInfo(String weeks);
+
+  /// No description provided for @summaryPauseBetween.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause : {minutes} min'**
+  String summaryPauseBetween(String minutes);
+
+  /// No description provided for @summaryCapacity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Capacité / créneau'**
+  String get summaryCapacity;
+
+  /// No description provided for @summaryReservationType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de réservation'**
+  String get summaryReservationType;
+
+  /// No description provided for @summaryCancellation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulation'**
+  String get summaryCancellation;
+
+  /// No description provided for @summaryCancellationHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours}h avant'**
+  String summaryCancellationHours(String hours);
+
+  /// No description provided for @summaryConfirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmation'**
+  String get summaryConfirmation;
+
+  /// No description provided for @summaryVisibility.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visibilité'**
+  String get summaryVisibility;
+
+  /// No description provided for @publishedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Session publiée !'**
+  String get publishedTitle;
+
+  /// No description provided for @publishedDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre session est maintenant disponible'**
+  String get publishedDesc;
+
+  /// No description provided for @publishedLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien de votre session'**
+  String get publishedLink;
+
+  /// No description provided for @publishedQrCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'QR Code'**
+  String get publishedQrCode;
+
+  /// No description provided for @publishedShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get publishedShare;
+
+  /// No description provided for @publishedViewSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes sessions'**
+  String get publishedViewSessions;
+
+  /// No description provided for @businessProfileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil Business'**
+  String get businessProfileTitle;
+
+  /// No description provided for @businessName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du business'**
+  String get businessName;
+
+  /// No description provided for @businessNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex : Studio Beauté Aya'**
+  String get businessNameHint;
+
+  /// No description provided for @businessDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get businessDescription;
+
+  /// No description provided for @businessDescriptionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez votre activité en quelques mots...'**
+  String get businessDescriptionHint;
+
+  /// No description provided for @sectorSelection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Secteur d\'activité'**
+  String get sectorSelection;
+
+  /// No description provided for @physicalAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse physique'**
+  String get physicalAddress;
+
+  /// No description provided for @physicalAddressHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex : 123 Rue de Cocody, Abidjan'**
+  String get physicalAddressHint;
+
+  /// No description provided for @visioLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien visioconférence'**
+  String get visioLink;
+
+  /// No description provided for @visioLinkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex : https://meet.google.com/xxx'**
+  String get visioLinkHint;
+
+  /// No description provided for @createMyProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer mon profil'**
+  String get createMyProfile;
+
+  /// No description provided for @optionalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Optionnel'**
+  String get optionalLabel;
+
+  /// No description provided for @requiredFields.
+  ///
+  /// In fr, this message translates to:
+  /// **'Champs obligatoires'**
+  String get requiredFields;
+
+  /// No description provided for @addressOrVisioRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez renseigner une adresse ou un lien visio'**
+  String get addressOrVisioRequired;
+
+  /// No description provided for @sectorHotellerie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hôtellerie'**
+  String get sectorHotellerie;
+
+  /// No description provided for @sectorRestauration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restauration'**
+  String get sectorRestauration;
+
+  /// No description provided for @sectorMedical.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médical'**
+  String get sectorMedical;
+
+  /// No description provided for @sectorBeaute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Beauté & Bien-être'**
+  String get sectorBeaute;
+
+  /// No description provided for @sectorSport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport & Fitness'**
+  String get sectorSport;
+
+  /// No description provided for @sectorFormation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formation'**
+  String get sectorFormation;
+
+  /// No description provided for @sectorConseil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseil'**
+  String get sectorConseil;
+
+  /// No description provided for @sectorDomicile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services à domicile'**
+  String get sectorDomicile;
+
+  /// No description provided for @sectorServicesDomicile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services à domicile'**
+  String get sectorServicesDomicile;
+
+  /// No description provided for @sectorTourisme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tourisme & Loisirs'**
+  String get sectorTourisme;
+
+  /// No description provided for @sectorHotellerieServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du type de chambre'**
+  String get sectorHotellerieServiceName;
+
+  /// No description provided for @sectorHotellerieServiceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Suite Deluxe vue mer'**
+  String get sectorHotellerieServiceNameHint;
+
+  /// No description provided for @sectorHotellerieServiceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description de la chambre'**
+  String get sectorHotellerieServiceDesc;
+
+  /// No description provided for @sectorHotellerieServiceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lit king-size, balcon, minibar...'**
+  String get sectorHotellerieServiceDescHint;
+
+  /// No description provided for @sectorHotellerieRoomType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de chambre'**
+  String get sectorHotellerieRoomType;
+
+  /// No description provided for @sectorHotellerieRoomTypeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Standard, Supérieure, Suite'**
+  String get sectorHotellerieRoomTypeHint;
+
+  /// No description provided for @sectorHotellerieCapacityPerRoom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Capacité par chambre'**
+  String get sectorHotellerieCapacityPerRoom;
+
+  /// No description provided for @sectorHotellerieCapacityPerRoomHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 2'**
+  String get sectorHotellerieCapacityPerRoomHint;
+
+  /// No description provided for @sectorHotelleriePricePerNight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif par nuitée (FCFA)'**
+  String get sectorHotelleriePricePerNight;
+
+  /// No description provided for @sectorHotelleriePricePerNightHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 25000'**
+  String get sectorHotelleriePricePerNightHint;
+
+  /// No description provided for @sectorRestaurationServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du service'**
+  String get sectorRestaurationServiceName;
+
+  /// No description provided for @sectorRestaurationServiceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Menu dégustation 5 plats'**
+  String get sectorRestaurationServiceNameHint;
+
+  /// No description provided for @sectorRestaurationServiceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description du menu'**
+  String get sectorRestaurationServiceDesc;
+
+  /// No description provided for @sectorRestaurationServiceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrée, plat, fromage, dessert, mignardises'**
+  String get sectorRestaurationServiceDescHint;
+
+  /// No description provided for @sectorRestaurationCovers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de couverts'**
+  String get sectorRestaurationCovers;
+
+  /// No description provided for @sectorRestaurationCoversHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 4'**
+  String get sectorRestaurationCoversHint;
+
+  /// No description provided for @sectorRestaurationMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Menu associé'**
+  String get sectorRestaurationMenu;
+
+  /// No description provided for @sectorRestaurationMenuHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail du menu proposé'**
+  String get sectorRestaurationMenuHint;
+
+  /// No description provided for @sectorRestaurationPricePerPerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix par personne (FCFA)'**
+  String get sectorRestaurationPricePerPerson;
+
+  /// No description provided for @sectorRestaurationPricePerPersonHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 15000'**
+  String get sectorRestaurationPricePerPersonHint;
+
+  /// No description provided for @sectorMedicalServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la consultation'**
+  String get sectorMedicalServiceName;
+
+  /// No description provided for @sectorMedicalServiceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Consultation généraliste'**
+  String get sectorMedicalServiceNameHint;
+
+  /// No description provided for @sectorMedicalServiceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails de la consultation'**
+  String get sectorMedicalServiceDesc;
+
+  /// No description provided for @sectorMedicalServiceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bilan de santé complet avec prise de sang'**
+  String get sectorMedicalServiceDescHint;
+
+  /// No description provided for @sectorMedicalConsultationType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de consultation'**
+  String get sectorMedicalConsultationType;
+
+  /// No description provided for @sectorMedicalConsultationTypeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez le type'**
+  String get sectorMedicalConsultationTypeHint;
+
+  /// No description provided for @sectorMedicalTypeGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Généraliste'**
+  String get sectorMedicalTypeGeneral;
+
+  /// No description provided for @sectorMedicalTypeSpecialist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spécialiste'**
+  String get sectorMedicalTypeSpecialist;
+
+  /// No description provided for @sectorMedicalTypeTeleconsultation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléconsultation'**
+  String get sectorMedicalTypeTeleconsultation;
+
+  /// No description provided for @sectorMedicalTypeFollowUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi'**
+  String get sectorMedicalTypeFollowUp;
+
+  /// No description provided for @sectorMedicalDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée de la consultation'**
+  String get sectorMedicalDuration;
+
+  /// No description provided for @sectorMedicalDurationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez la durée'**
+  String get sectorMedicalDurationHint;
+
+  /// No description provided for @sectorMedicalDuration15.
+  ///
+  /// In fr, this message translates to:
+  /// **'15 minutes'**
+  String get sectorMedicalDuration15;
+
+  /// No description provided for @sectorMedicalDuration30.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 minutes'**
+  String get sectorMedicalDuration30;
+
+  /// No description provided for @sectorMedicalDuration45.
+  ///
+  /// In fr, this message translates to:
+  /// **'45 minutes'**
+  String get sectorMedicalDuration45;
+
+  /// No description provided for @sectorMedicalDuration60.
+  ///
+  /// In fr, this message translates to:
+  /// **'60 minutes'**
+  String get sectorMedicalDuration60;
+
+  /// No description provided for @sectorMedicalPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif consultation (FCFA)'**
+  String get sectorMedicalPrice;
+
+  /// No description provided for @sectorMedicalPriceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 10000'**
+  String get sectorMedicalPriceHint;
+
+  /// No description provided for @sectorBeauteServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la prestation'**
+  String get sectorBeauteServiceName;
+
+  /// No description provided for @sectorBeauteServiceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Coloration + Brushing'**
+  String get sectorBeauteServiceNameHint;
+
+  /// No description provided for @sectorBeauteServiceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails de la prestation'**
+  String get sectorBeauteServiceDesc;
+
+  /// No description provided for @sectorBeauteServiceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coloration racines + brushing lisse'**
+  String get sectorBeauteServiceDescHint;
+
+  /// No description provided for @sectorBeauteDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée (minutes)'**
+  String get sectorBeauteDuration;
+
+  /// No description provided for @sectorBeauteDurationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 45'**
+  String get sectorBeauteDurationHint;
+
+  /// No description provided for @sectorBeautePrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix (FCFA)'**
+  String get sectorBeautePrice;
+
+  /// No description provided for @sectorBeautePriceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 5000'**
+  String get sectorBeautePriceHint;
+
+  /// No description provided for @sectorBeauteCombinable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combinable'**
+  String get sectorBeauteCombinable;
+
+  /// No description provided for @sectorBeauteCombinableHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client peut combiner avec d\'autres prestations'**
+  String get sectorBeauteCombinableHint;
+
+  /// No description provided for @sectorSportServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du cours'**
+  String get sectorSportServiceName;
+
+  /// No description provided for @sectorSportServiceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Cours collectif HIIT'**
+  String get sectorSportServiceNameHint;
+
+  /// No description provided for @sectorSportServiceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description du cours'**
+  String get sectorSportServiceDesc;
+
+  /// No description provided for @sectorSportServiceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séance de 45min, tous niveaux, matériel fourni'**
+  String get sectorSportServiceDescHint;
+
+  /// No description provided for @sectorSportType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de séance'**
+  String get sectorSportType;
+
+  /// No description provided for @sectorSportTypeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez le type'**
+  String get sectorSportTypeHint;
+
+  /// No description provided for @sectorSportTypeIndividual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séance individuelle'**
+  String get sectorSportTypeIndividual;
+
+  /// No description provided for @sectorSportTypeGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cours collectif'**
+  String get sectorSportTypeGroup;
+
+  /// No description provided for @sectorSportTypeCoaching.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coaching personnalisé'**
+  String get sectorSportTypeCoaching;
+
+  /// No description provided for @sectorSportTypeTrial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séance d\'essai'**
+  String get sectorSportTypeTrial;
+
+  /// No description provided for @sectorSportTypeIntensive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stage intensif'**
+  String get sectorSportTypeIntensive;
+
+  /// No description provided for @sectorSportDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée (minutes)'**
+  String get sectorSportDuration;
+
+  /// No description provided for @sectorSportDurationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 60'**
+  String get sectorSportDurationHint;
+
+  /// No description provided for @sectorSportPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif unitaire (FCFA)'**
+  String get sectorSportPrice;
+
+  /// No description provided for @sectorSportPriceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 3000'**
+  String get sectorSportPriceHint;
+
+  /// No description provided for @sectorFormationServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la formation'**
+  String get sectorFormationServiceName;
+
+  /// No description provided for @sectorFormationServiceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Masterclass UX Design'**
+  String get sectorFormationServiceNameHint;
+
+  /// No description provided for @sectorFormationServiceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programme de la formation'**
+  String get sectorFormationServiceDesc;
+
+  /// No description provided for @sectorFormationServiceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Module 1: Recherche utilisateur, Module 2: Prototypage...'**
+  String get sectorFormationServiceDescHint;
+
+  /// No description provided for @sectorFormationFormat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format'**
+  String get sectorFormationFormat;
+
+  /// No description provided for @sectorFormationFormatHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez le format'**
+  String get sectorFormationFormatHint;
+
+  /// No description provided for @sectorFormationFormatOnline.
+  ///
+  /// In fr, this message translates to:
+  /// **'En ligne'**
+  String get sectorFormationFormatOnline;
+
+  /// No description provided for @sectorFormationFormatInPerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentiel'**
+  String get sectorFormationFormatInPerson;
+
+  /// No description provided for @sectorFormationFormatHybrid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hybride'**
+  String get sectorFormationFormatHybrid;
+
+  /// No description provided for @sectorFormationDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée (minutes)'**
+  String get sectorFormationDuration;
+
+  /// No description provided for @sectorFormationDurationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 120'**
+  String get sectorFormationDurationHint;
+
+  /// No description provided for @sectorFormationMaterials.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supports pédagogiques'**
+  String get sectorFormationMaterials;
+
+  /// No description provided for @sectorFormationMaterialsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Slides, exercices pratiques, vidéo'**
+  String get sectorFormationMaterialsHint;
+
+  /// No description provided for @sectorFormationPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif par session (FCFA)'**
+  String get sectorFormationPrice;
+
+  /// No description provided for @sectorFormationPriceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 25000'**
+  String get sectorFormationPriceHint;
+
+  /// No description provided for @sectorConseilServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de consultation'**
+  String get sectorConseilServiceName;
+
+  /// No description provided for @sectorConseilServiceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Consultation en droit des affaires'**
+  String get sectorConseilServiceNameHint;
+
+  /// No description provided for @sectorConseilServiceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Domaine d\'expertise'**
+  String get sectorConseilServiceDesc;
+
+  /// No description provided for @sectorConseilServiceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rédaction de contrats, litiges commerciaux...'**
+  String get sectorConseilServiceDescHint;
+
+  /// No description provided for @sectorConseilPricingType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode de tarification'**
+  String get sectorConseilPricingType;
+
+  /// No description provided for @sectorConseilPricingTypeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez le mode'**
+  String get sectorConseilPricingTypeHint;
+
+  /// No description provided for @sectorConseilPricingHourly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif horaire'**
+  String get sectorConseilPricingHourly;
+
+  /// No description provided for @sectorConseilPricingFlat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Forfait'**
+  String get sectorConseilPricingFlat;
+
+  /// No description provided for @sectorConseilDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée de la consultation'**
+  String get sectorConseilDuration;
+
+  /// No description provided for @sectorConseilDurationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez la durée'**
+  String get sectorConseilDurationHint;
+
+  /// No description provided for @sectorConseilDuration30.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 minutes'**
+  String get sectorConseilDuration30;
+
+  /// No description provided for @sectorConseilDuration60.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 heure'**
+  String get sectorConseilDuration60;
+
+  /// No description provided for @sectorConseilDuration90.
+  ///
+  /// In fr, this message translates to:
+  /// **'1h30'**
+  String get sectorConseilDuration90;
+
+  /// No description provided for @sectorConseilDuration120.
+  ///
+  /// In fr, this message translates to:
+  /// **'2 heures'**
+  String get sectorConseilDuration120;
+
+  /// No description provided for @sectorConseilPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif (FCFA)'**
+  String get sectorConseilPrice;
+
+  /// No description provided for @sectorConseilPriceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 15000'**
+  String get sectorConseilPriceHint;
+
+  /// No description provided for @sectorDomicileServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de l\'intervention'**
+  String get sectorDomicileServiceName;
+
+  /// No description provided for @sectorDomicileServiceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Dépannage plomberie'**
+  String get sectorDomicileServiceNameHint;
+
+  /// No description provided for @sectorDomicileServiceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description de l\'intervention'**
+  String get sectorDomicileServiceDesc;
+
+  /// No description provided for @sectorDomicileServiceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réparation fuite, remplacement robinet...'**
+  String get sectorDomicileServiceDescHint;
+
+  /// No description provided for @sectorDomicileTimeSlot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plage horaire'**
+  String get sectorDomicileTimeSlot;
+
+  /// No description provided for @sectorDomicileTimeSlotHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez la plage'**
+  String get sectorDomicileTimeSlotHint;
+
+  /// No description provided for @sectorDomicileMorning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Matin (8h-12h)'**
+  String get sectorDomicileMorning;
+
+  /// No description provided for @sectorDomicileAfternoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après-midi (13h-18h)'**
+  String get sectorDomicileAfternoon;
+
+  /// No description provided for @sectorDomicileFullDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journée (8h-18h)'**
+  String get sectorDomicileFullDay;
+
+  /// No description provided for @sectorDomicileQuoteOnSite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devis sur place'**
+  String get sectorDomicileQuoteOnSite;
+
+  /// No description provided for @sectorDomicileQuoteOnSiteHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le tarif sera établi après visite'**
+  String get sectorDomicileQuoteOnSiteHint;
+
+  /// No description provided for @sectorDomicilePrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix fixe (FCFA)'**
+  String get sectorDomicilePrice;
+
+  /// No description provided for @sectorDomicilePriceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 10000'**
+  String get sectorDomicilePriceHint;
+
+  /// No description provided for @sectorTourismeServiceName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de l\'activité'**
+  String get sectorTourismeServiceName;
+
+  /// No description provided for @sectorTourismeServiceNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Excursion en pirogue dans la mangrove'**
+  String get sectorTourismeServiceNameHint;
+
+  /// No description provided for @sectorTourismeServiceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description de l\'activité'**
+  String get sectorTourismeServiceDesc;
+
+  /// No description provided for @sectorTourismeServiceDescHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ 8h, retour 12h, guide francophone inclus'**
+  String get sectorTourismeServiceDescHint;
+
+  /// No description provided for @sectorTourismeGroupCapacity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Capacité par groupe'**
+  String get sectorTourismeGroupCapacity;
+
+  /// No description provided for @sectorTourismeGroupCapacityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 15'**
+  String get sectorTourismeGroupCapacityHint;
+
+  /// No description provided for @sectorTourismePricePerPerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif par personne (FCFA)'**
+  String get sectorTourismePricePerPerson;
+
+  /// No description provided for @sectorTourismePricePerPersonHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: 8000'**
+  String get sectorTourismePricePerPersonHint;
+
+  /// No description provided for @sectorTourismeConditions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions / Recommandations'**
+  String get sectorTourismeConditions;
+
+  /// No description provided for @sectorTourismeConditionsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Prévoir chaussures de marche'**
+  String get sectorTourismeConditionsHint;
+
+  /// No description provided for @sectorTourismeMeetingPoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de rendez-vous'**
+  String get sectorTourismeMeetingPoint;
+
+  /// No description provided for @sectorTourismeMeetingPointHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex: Parking du port'**
+  String get sectorTourismeMeetingPointHint;
+
+  /// No description provided for @dayLundi.
+  ///
+  /// In fr, this message translates to:
+  /// **'L'**
+  String get dayLundi;
+
+  /// No description provided for @dayMardi.
+  ///
+  /// In fr, this message translates to:
+  /// **'M'**
+  String get dayMardi;
+
+  /// No description provided for @dayMercredi.
+  ///
+  /// In fr, this message translates to:
+  /// **'M'**
+  String get dayMercredi;
+
+  /// No description provided for @dayJeudi.
+  ///
+  /// In fr, this message translates to:
+  /// **'J'**
+  String get dayJeudi;
+
+  /// No description provided for @dayVendredi.
+  ///
+  /// In fr, this message translates to:
+  /// **'V'**
+  String get dayVendredi;
+
+  /// No description provided for @daySamedi.
+  ///
+  /// In fr, this message translates to:
+  /// **'S'**
+  String get daySamedi;
+
+  /// No description provided for @dayDimanche.
+  ///
+  /// In fr, this message translates to:
+  /// **'D'**
+  String get dayDimanche;
+
+  /// No description provided for @dayLundiFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lundi'**
+  String get dayLundiFull;
+
+  /// No description provided for @dayMardiFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mardi'**
+  String get dayMardiFull;
+
+  /// No description provided for @dayMercrediFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mercredi'**
+  String get dayMercrediFull;
+
+  /// No description provided for @dayJeudiFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeudi'**
+  String get dayJeudiFull;
+
+  /// No description provided for @dayVendrediFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendredi'**
+  String get dayVendrediFull;
+
+  /// No description provided for @daySamediFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Samedi'**
+  String get daySamediFull;
+
+  /// No description provided for @dayDimancheFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dimanche'**
+  String get dayDimancheFull;
+
+  /// No description provided for @scheduleNoDaysSelected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez au moins un jour'**
+  String get scheduleNoDaysSelected;
+
+  /// No description provided for @scheduleContinuousNights.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} nuit(s)'**
+  String scheduleContinuousNights(String count);
+
+  /// No description provided for @configCancellationCustomHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai personnalisé (heures)'**
+  String get configCancellationCustomHours;
+
+  /// No description provided for @configConfirmationInstantDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le créneau est confirmé automatiquement à la réservation'**
+  String get configConfirmationInstantDesc;
+
+  /// No description provided for @configConfirmationManualDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous devez valider manuellement chaque demande'**
+  String get configConfirmationManualDesc;
+
+  /// No description provided for @validationStepInfoName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom de la session est requis'**
+  String get validationStepInfoName;
+
+  /// No description provided for @validationStepInfoDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'La description est requise'**
+  String get validationStepInfoDesc;
+
+  /// No description provided for @validationStepServices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez au moins un service pour continuer'**
+  String get validationStepServices;
+
+  /// No description provided for @validationStepScheduleWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez au moins un jour et configurez les horaires'**
+  String get validationStepScheduleWeekly;
+
+  /// No description provided for @validationStepScheduleDateRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez les dates d\'arrivée et de départ'**
+  String get validationStepScheduleDateRange;
+
+  /// No description provided for @validationStepScheduleSpecificDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez au moins une date'**
+  String get validationStepScheduleSpecificDates;
+
+  /// No description provided for @validationStepScheduleLargePlages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez une plage horaire'**
+  String get validationStepScheduleLargePlages;
+
+  /// No description provided for @validationStepConfigCapacity.
+  ///
+  /// In fr, this message translates to:
+  /// **'La capacité doit être entre 1 et 500'**
+  String get validationStepConfigCapacity;
+
+  /// No description provided for @draftExitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter la création ?'**
+  String get draftExitTitle;
+
+  /// No description provided for @draftExitDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre session n\'est pas terminée. Votre brouillon sera sauvegardé.'**
+  String get draftExitDesc;
+
+  /// No description provided for @draftExitQuit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter'**
+  String get draftExitQuit;
+
+  /// No description provided for @draftExitContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get draftExitContinue;
+
+  /// No description provided for @draftRestoreTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon disponible'**
+  String get draftRestoreTitle;
+
+  /// No description provided for @draftRestoreDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez une session en cours de création. Souhaitez-vous la reprendre ?'**
+  String get draftRestoreDesc;
+
+  /// No description provided for @draftRestoreRestore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer'**
+  String get draftRestoreRestore;
+
+  /// No description provided for @draftRestoreIgnore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ignorer'**
+  String get draftRestoreIgnore;
+
+  /// No description provided for @uploadLogo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un logo'**
+  String get uploadLogo;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir depuis la galerie'**
+  String get chooseFromGallery;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre une photo'**
+  String get takePhoto;
+
+  /// No description provided for @removeImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'image'**
+  String get removeImage;
+
+  /// No description provided for @imageTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'image ne doit pas dépasser 2 Mo'**
+  String get imageTooLarge;
+
+  /// No description provided for @invalidImageFormat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Format invalide. Utilisez JPG, PNG ou WEBP'**
+  String get invalidImageFormat;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce champ est requis'**
+  String get fieldRequired;
+
+  /// No description provided for @descriptionTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'300 caractères maximum'**
+  String get descriptionTooLong;
+
+  /// No description provided for @characterCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count}/300'**
+  String characterCount(int count);
+
+  /// No description provided for @greetingCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour,'**
+  String get greetingCreator;
+
+  /// No description provided for @totalSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sessions'**
+  String get totalSessions;
+
+  /// No description provided for @fillRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux remplissage'**
+  String get fillRate;
+
+  /// No description provided for @revenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus'**
+  String get revenue;
+
+  /// No description provided for @todayReservations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations du jour'**
+  String get todayReservations;
+
+  /// No description provided for @mySessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes sessions'**
+  String get mySessions;
+
+  /// No description provided for @noSessionsYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune session créée'**
+  String get noSessionsYet;
+
+  /// No description provided for @noReservationsToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réservation aujourd\'hui'**
+  String get noReservationsToday;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get tabHome;
+
+  /// No description provided for @tabBookings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations'**
+  String get tabBookings;
+
+  /// No description provided for @tabStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stats'**
+  String get tabStats;
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get tabProfile;
+
+  /// No description provided for @statusDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get statusDraft;
+
+  /// No description provided for @statusPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié'**
+  String get statusPublished;
+
+  /// No description provided for @statusArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archivé'**
+  String get statusArchived;
+
+  /// No description provided for @sessionCreatedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créée le {date}'**
+  String sessionCreatedOn(String date);
+
+  /// No description provided for @sessionPublishedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiée le {date}'**
+  String sessionPublishedOn(String date);
+
+  /// No description provided for @sessionsLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les sessions'**
+  String get sessionsLoadError;
+
+  /// No description provided for @sessionsRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get sessionsRetry;
+
+  /// No description provided for @publishedSessionsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} publiée(s)'**
+  String publishedSessionsCount(String count);
+
+  /// No description provided for @viewAllSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir toutes les sessions'**
+  String get viewAllSessions;
+
+  /// No description provided for @allSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les sessions'**
+  String get allSessions;
+
+  /// No description provided for @noMoreSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de la liste'**
+  String get noMoreSessions;
+
+  /// No description provided for @loadingMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement...'**
+  String get loadingMore;
+
+  /// En-tête section sessions avec le nombre total
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes sessions ({count})'**
+  String mySessionsWithCount(String count);
 }
 
 class _AppLocalizationsDelegate
