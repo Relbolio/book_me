@@ -550,5 +550,25 @@
   "tabHome": "Accueil",
   "tabBookings": "Réservations",
   "tabStats": "Stats",
-  "tabProfile": "Profil"
+  "tabProfile": "Profil",
+
+  "statusDraft": "Brouillon",
+  "statusPublished": "Publié",
+  "statusArchived": "Archivé",
+
+  "sessionCreatedOn": "Créée le {date}",
+  "@sessionCreatedOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "sessionPublishedOn": "Publiée le {date}",
+  "@sessionPublishedOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+
+  "sessionsLoadError": "Impossible de charger les sessions",
+  "sessionsRetry": "Réessayer",
+  "publishedSessionsCount": "{count} publiée(s)",
+  "@publishedSessionsCount": {
+    "placeholders": { "count": { "type": "String" } }
+  }
 }

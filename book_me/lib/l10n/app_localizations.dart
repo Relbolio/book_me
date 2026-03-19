@@ -2761,6 +2761,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Profil'**
   String get tabProfile;
+
+  /// No description provided for @statusDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get statusDraft;
+
+  /// No description provided for @statusPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié'**
+  String get statusPublished;
+
+  /// No description provided for @statusArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archivé'**
+  String get statusArchived;
+
+  /// No description provided for @sessionCreatedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créée le {date}'**
+  String sessionCreatedOn(String date);
+
+  /// No description provided for @sessionPublishedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiée le {date}'**
+  String sessionPublishedOn(String date);
+
+  /// No description provided for @sessionsLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les sessions'**
+  String get sessionsLoadError;
+
+  /// No description provided for @sessionsRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get sessionsRetry;
+
+  /// No description provided for @publishedSessionsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} publiée(s)'**
+  String publishedSessionsCount(String count);
 }
 
 class _AppLocalizationsDelegate

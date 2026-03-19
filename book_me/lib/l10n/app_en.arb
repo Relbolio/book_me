@@ -549,5 +549,25 @@
   "tabHome": "Home",
   "tabBookings": "Bookings",
   "tabStats": "Stats",
-  "tabProfile": "Profile"
+  "tabProfile": "Profile",
+
+  "statusDraft": "Draft",
+  "statusPublished": "Published",
+  "statusArchived": "Archived",
+
+  "sessionCreatedOn": "Created {date}",
+  "@sessionCreatedOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "sessionPublishedOn": "Published {date}",
+  "@sessionPublishedOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+
+  "sessionsLoadError": "Unable to load sessions",
+  "sessionsRetry": "Retry",
+  "publishedSessionsCount": "{count} published",
+  "@publishedSessionsCount": {
+    "placeholders": { "count": { "type": "String" } }
+  }
 }

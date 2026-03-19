@@ -4,18 +4,21 @@ import 'package:go_router/go_router.dart';
 
 import '../../../auth/providers/auth_controller.dart';
 import '../../providers/creator_profile_provider.dart';
+import '../../providers/creator_sessions_provider.dart';
 import '../../providers/creator_tab_navigation.dart';
 import '../../../../config/routes/route_names.dart';
 import '../../../../data/Datamodel/datamodel.dart';
+import '../../../../data/Datamodel/enums/session_status.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_dimensions.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/extensions/context_ext.dart';
 import '../../../../shared/widgets/shared_widgets.dart';
 import '../widgets/creator_stats_card.dart';
+import '../widgets/creator_session_card.dart';
 
 /// Ecran #5 — Tableau de bord du créateur.
-/// Affiche stats, CTA créer session, réservations du jour et sessions.
+/// Affiche stats réelles, CTA créer session, réservations du jour et sessions.
 class CreatorHomeScreen extends ConsumerWidget {
   const CreatorHomeScreen({super.key});
 
@@ -24,6 +27,16 @@ class CreatorHomeScreen extends ConsumerWidget {
     final colors = AppColors.of(context);
     final l10n = context.l10n;
     final profile = ref.watch(creatorProfileProvider).value;
+    final sessionsAsync = ref.watch(creatorSessionsProvider);
+
+    // Données de session pour les stats (null quand en cours de chargement)
+    final sessions = sessionsAsync.value;
+
+    Future<void> onRefresh() async {
+      ref.invalidate(creatorSessionsProvider);
+      // Attend que le nouveau stream émette
+      await ref.read(creatorSessionsProvider.future).catchError((_) => <Session>[]);
+    }
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -39,35 +52,37 @@ class CreatorHomeScreen extends ConsumerWidget {
                   ref.read(authControllerProvider.notifier).signOut(),
             ),
             Expanded(
-              child: SingleChildScrollView(
-                child: BmContentConstraint(
-                  wide: true,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: AppDimensions.gap16),
-                      const CreatorStatsCard(),
-                      const SizedBox(height: AppDimensions.gap8),
-                      BmPrimaryButton(
-                        label: l10n.createASession,
-                        icon: const Icon(Icons.add, size: 18),
-                        onPressed: () =>
-                            context.push(RouteNames.sessionCreate),
-                      ),
-                      const SizedBox(height: AppDimensions.sectionMarginTop),
-                      _HomeSection(
-                        title: l10n.todayReservations,
-                        emptyIcon: Icons.calendar_today_outlined,
-                        emptyLabel: l10n.noReservationsToday,
-                      ),
-                      const SizedBox(height: AppDimensions.sectionMarginTop),
-                      _HomeSection(
-                        title: l10n.mySessions,
-                        emptyIcon: Icons.event_note_outlined,
-                        emptyLabel: l10n.noSessionsYet,
-                      ),
-                      const SizedBox(height: AppDimensions.sectionMarginTop),
-                    ],
+              child: RefreshIndicator(
+                onRefresh: onRefresh,
+                color: AppColors.blue,
+                backgroundColor: colors.surface,
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: BmContentConstraint(
+                    wide: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: AppDimensions.gap16),
+                        CreatorStatsCard(sessions: sessions),
+                        const SizedBox(height: AppDimensions.gap8),
+                        BmPrimaryButton(
+                          label: l10n.createASession,
+                          icon: const Icon(Icons.add, size: 18),
+                          onPressed: () =>
+                              context.push(RouteNames.sessionCreate),
+                        ),
+                        const SizedBox(height: AppDimensions.sectionMarginTop),
+                        _HomeSection(
+                          title: l10n.todayReservations,
+                          emptyIcon: Icons.calendar_today_outlined,
+                          emptyLabel: l10n.noReservationsToday,
+                        ),
+                        const SizedBox(height: AppDimensions.sectionMarginTop),
+                        _SessionsSection(sessionsAsync: sessionsAsync, ref: ref),
+                        const SizedBox(height: AppDimensions.sectionMarginTop),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -93,12 +108,9 @@ class CreatorHomeScreen extends ConsumerWidget {
   }
 }
 
-// ── En-tête unifiée — branding + salutation + actions ────────────────────────
+// ── En-tête ────────────────────────────────────────────────────────────────
 
 /// En-tête du tableau de bord créateur.
-/// Affiche le label de marque "BookMe", la salutation avec le nom du profil,
-/// et les boutons d'action (notifications, déconnexion).
-/// Un séparateur glassBorder en bas sépare proprement l'en-tête du contenu.
 class _CreatorHeader extends StatelessWidget {
   const _CreatorHeader({
     required this.profile,
@@ -128,7 +140,6 @@ class _CreatorHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Ligne de marque : tag "BookMe" + indicateur actif à droite
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -136,7 +147,7 @@ class _CreatorHeader extends StatelessWidget {
               Container(
                 width: 6,
                 height: 6,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: AppColors.green,
                   shape: BoxShape.circle,
                 ),
@@ -144,7 +155,6 @@ class _CreatorHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppDimensions.gap4),
-          // Salutation + avatar + actions
           Row(
             children: [
               BmAvatar(
@@ -188,16 +198,15 @@ class _CreatorHeader extends StatelessWidget {
     );
   }
 
-  // Extrait les deux premières lettres du nom métier pour l'avatar.
   static String _initials(String? name) {
     if (name == null || name.isEmpty) return '?';
     return name.substring(0, name.length >= 2 ? 2 : 1).toUpperCase();
   }
 }
 
-// ── Section générique ─────────────────────────────────────────────────────────
+// ── Section générique (réservations du jour) ───────────────────────────────
 
-/// Section avec en-tête et état vide illustré.
+/// Section avec en-tête et état vide illustré — usage : réservations du jour.
 class _HomeSection extends StatelessWidget {
   const _HomeSection({
     required this.title,
@@ -233,6 +242,155 @@ class _HomeSection extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+// ── Section sessions avec données réelles ──────────────────────────────────
+
+/// Section "Mes sessions" connectée à creatorSessionsProvider.
+/// Gère loading / erreur / liste vide / liste réelle.
+class _SessionsSection extends StatelessWidget {
+  const _SessionsSection({
+    required this.sessionsAsync,
+    required this.ref,
+  });
+
+  final AsyncValue<List<Session>> sessionsAsync;
+  final WidgetRef ref;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        BmSectionHeader(title: l10n.mySessions),
+        sessionsAsync.when(
+          loading: () => const _SessionsLoading(),
+          error: (_, __) => _SessionsError(
+            onRetry: () => ref.invalidate(creatorSessionsProvider),
+          ),
+          data: (all) {
+            // Publiées + brouillons en premier, archivées affichées grisées en dernier
+            final visible = [...all]
+              ..sort((a, b) {
+                // Archivées en fin de liste
+                if (a.status == SessionStatus.archived &&
+                    b.status != SessionStatus.archived) return 1;
+                if (b.status == SessionStatus.archived &&
+                    a.status != SessionStatus.archived) return -1;
+                return b.createdAt.compareTo(a.createdAt);
+              });
+
+            if (visible.isEmpty) {
+              return const _SessionsEmpty();
+            }
+            return _SessionsList(sessions: visible);
+          },
+        ),
+      ],
+    );
+  }
+}
+
+// ── États de la liste de sessions ─────────────────────────────────────────
+
+class _SessionsLoading extends StatelessWidget {
+  const _SessionsLoading();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 32),
+      child: Center(
+        child: SizedBox(
+          width: 24,
+          height: 24,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: AppColors.blue,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SessionsError extends StatelessWidget {
+  const _SessionsError({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final l10n = context.l10n;
+
+    return BmCard(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.cloud_off_outlined, size: 36, color: colors.textTertiary),
+            const SizedBox(height: AppDimensions.gap8),
+            Text(l10n.sessionsLoadError, style: AppTextStyles.secondary(context)),
+            const SizedBox(height: AppDimensions.gap12),
+            BmOutlineButton(
+              label: l10n.sessionsRetry,
+              onPressed: onRetry,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SessionsEmpty extends StatelessWidget {
+  const _SessionsEmpty();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final l10n = context.l10n;
+
+    return BmCard(
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.event_note_outlined, size: 40, color: colors.textTertiary),
+              const SizedBox(height: AppDimensions.gap12),
+              Text(l10n.noSessionsYet, style: AppTextStyles.secondary(context)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SessionsList extends StatelessWidget {
+  const _SessionsList({required this.sessions});
+
+  final List<Session> sessions;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: sessions
+          .map(
+            (s) => CreatorSessionCard(
+              session: s,
+              onTap: () => context.push('${RouteNames.sessionDetail}/${s.id}'),
+            ),
+          )
+          .toList(),
     );
   }
 }

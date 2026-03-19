@@ -1393,4 +1393,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tabProfile => 'Profile';
+
+  @override
+  String get statusDraft => 'Draft';
+
+  @override
+  String get statusPublished => 'Published';
+
+  @override
+  String get statusArchived => 'Archived';
+
+  @override
+  String sessionCreatedOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String sessionPublishedOn(String date) {
+    return 'Published $date';
+  }
+
+  @override
+  String get sessionsLoadError => 'Unable to load sessions';
+
+  @override
+  String get sessionsRetry => 'Retry';
+
+  @override
+  String publishedSessionsCount(String count) {
+    return '$count published';
+  }
 }
