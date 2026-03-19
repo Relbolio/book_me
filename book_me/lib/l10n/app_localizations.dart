@@ -2809,6 +2809,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count} publiée(s)'**
   String publishedSessionsCount(String count);
+
+  /// No description provided for @viewAllSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir toutes les sessions'**
+  String get viewAllSessions;
+
+  /// No description provided for @allSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les sessions'**
+  String get allSessions;
+
+  /// No description provided for @noMoreSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de la liste'**
+  String get noMoreSessions;
+
+  /// No description provided for @loadingMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement...'**
+  String get loadingMore;
+
+  /// En-tête section sessions avec le nombre total
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes sessions ({count})'**
+  String mySessionsWithCount(String count);
 }
 
 class _AppLocalizationsDelegate

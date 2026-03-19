@@ -29,6 +29,41 @@ class SessionFirestoreService extends BaseFirestoreService<Session> {
             .orderBy('createdAt', descending: true),
       );
 
+  // ── Sessions paginées par createur ──
+
+  Future<List<Session>> getByCreatorPaginated({
+    required String creatorId,
+    required int limit,
+    DocumentSnapshot? startAfter,
+  }) async {
+    Query<Session> query = collectionRef
+        .where('creatorId', isEqualTo: creatorId)
+        .orderBy('createdAt', descending: true)
+        .limit(limit);
+    if (startAfter != null) {
+      query = query.startAfterDocument(startAfter);
+    }
+    final snapshot = await query.get();
+    return snapshot.docs.map((d) => d.data()).toList();
+  }
+
+  /// Retourne le dernier DocumentSnapshot pour la pagination
+  Future<QuerySnapshot<Session>?> getByCreatorPaginatedRaw({
+    required String creatorId,
+    required int limit,
+    DocumentSnapshot? startAfter,
+  }) async {
+    Query<Session> query = collectionRef
+        .where('creatorId', isEqualTo: creatorId)
+        .orderBy('createdAt', descending: true)
+        .limit(limit);
+    if (startAfter != null) {
+      query = query.startAfterDocument(startAfter);
+    }
+    final snapshot = await query.get();
+    return snapshot.docs.isEmpty ? null : snapshot;
+  }
+
   // ── Sessions publiques par secteur ──
 
   Stream<List<Session>> watchPublicBySector(Sector sector) => watchAll(

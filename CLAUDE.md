@@ -69,12 +69,14 @@ The Flutter source lives in `book_me/lib/` and follows **MVVM + Repository patte
 4. **Never hardcode user-facing strings** — All text visible to the user must be defined in `lib/l10n/app_fr.arb` and `lib/l10n/app_en.arb`, then accessed via `context.l10n.keyName`. When implementing a feature, always add new translation keys to both ARB files and run `flutter gen-l10n` to regenerate `AppLocalizations`.
 5. **Delegate all UI work to the `design-ui` agent** — For any task involving UI implementation (creating/modifying widgets, screens, theme, shared components, or any visual element), always use the `design-ui` agent (`.claude/agents/design-ui-v1.md`). This agent is the sole authority on the design system, theme configuration (dark + light mode), wireframe-to-Flutter translation, and `Bm*` component creation. Never create or modify UI components, theme files, or visual styling without going through this agent.
 6. **Delegate all image generation to the `nanobana-expert` agent** — For any task requiring AI-generated images (illustrations, backgrounds, icons, splash screens, placeholders, marketing assets), use the `nanobana-expert` agent (`.claude/agents/nanobana-expert-v1.md`) or the `/nanobana` skill. This agent uses Google's Nano Banana models via OpenRouter to generate high-quality images with optimized prompts. The `design-ui` agent automatically delegates to `nanobana-expert` when it needs image assets for its UI work.
+7. **Keep data model documentation in sync** — When modifying any file in `data/Datamodel/` (models, enums, sector configs) or `config/constants/firestore_paths.dart`, always update `specs/BOOKME_DATA_MODEL.md` to reflect the changes (new fields, renamed fields, new models, new enums, changed relations). This documentation is the single source of truth for the data model and must stay accurate for future evolutions and migrations.
 
 ## Documentation
 
 - `specs/BOOKME_ARCHITECTURE.md` — Full architecture reference
 - `specs/BOOKME_SPECS.md` — Business specifications
 - `specs/BOOKME_DEPENDENCIES.md` — Dependency choices and rationale
+- `specs/BOOKME_DATA_MODEL.md` — Complete data model documentation (models, enums, relations, Firestore paths, sector configs)
 - `userStories/` — 25 user stories (01–25) covering all features by priority
 - `wireframes/` — HTML wireframes (creator, booker mobile, booker web)
 - `ROADMAP.md` — 3-phase versioning plan (V1 MVP → V2 Intermédiaire → V3 Optimale)

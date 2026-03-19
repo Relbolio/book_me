@@ -263,33 +263,59 @@ class _SessionsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
+    // Si on a deja des donnees (meme pendant un refresh), les afficher
+    final data = sessionsAsync.value;
+    final isFirstLoad = sessionsAsync.isLoading && data == null;
+    final hasError = sessionsAsync.hasError && data == null;
+
+    final totalCount = data?.length ?? 0;
+    final sectionTitle = (data != null && totalCount > 0)
+        ? l10n.mySessionsWithCount(totalCount.toString())
+        : l10n.mySessions;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BmSectionHeader(title: l10n.mySessions),
-        sessionsAsync.when(
-          loading: () => const _SessionsLoading(),
-          error: (_, __) => _SessionsError(
+        BmSectionHeader(title: sectionTitle),
+        if (isFirstLoad)
+          const _SessionsLoading()
+        else if (hasError)
+          _SessionsError(
             onRetry: () => ref.invalidate(creatorSessionsProvider),
-          ),
-          data: (all) {
-            // Publiées + brouillons en premier, archivées affichées grisées en dernier
-            final visible = [...all]
-              ..sort((a, b) {
-                // Archivées en fin de liste
-                if (a.status == SessionStatus.archived &&
-                    b.status != SessionStatus.archived) return 1;
-                if (b.status == SessionStatus.archived &&
-                    a.status != SessionStatus.archived) return -1;
-                return b.createdAt.compareTo(a.createdAt);
-              });
+          )
+        else
+          _buildSessionList(context, data ?? []),
+      ],
+    );
+  }
 
-            if (visible.isEmpty) {
-              return const _SessionsEmpty();
-            }
-            return _SessionsList(sessions: visible);
-          },
-        ),
+  Widget _buildSessionList(BuildContext context, List<Session> all) {
+    final sorted = [...all]
+      ..sort((a, b) {
+        if (a.status == SessionStatus.archived &&
+            b.status != SessionStatus.archived) return 1;
+        if (b.status == SessionStatus.archived &&
+            a.status != SessionStatus.archived) return -1;
+        return b.createdAt.compareTo(a.createdAt);
+      });
+
+    if (sorted.isEmpty) return const _SessionsEmpty();
+
+    final visible = sorted.take(5).toList();
+    final hasMore = sorted.length > 5;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SessionsList(sessions: visible),
+        if (hasMore) ...[
+          const SizedBox(height: AppDimensions.gap8),
+          BmGhostButton(
+            label: context.l10n.viewAllSessions,
+            icon: const Icon(Icons.arrow_forward, size: AppDimensions.iconSm),
+            onPressed: () => context.push(RouteNames.sessionsList),
+          ),
+        ],
       ],
     );
   }

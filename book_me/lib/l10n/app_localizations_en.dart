@@ -1423,4 +1423,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String publishedSessionsCount(String count) {
     return '$count published';
   }
+
+  @override
+  String get viewAllSessions => 'View all sessions';
+
+  @override
+  String get allSessions => 'All sessions';
+
+  @override
+  String get noMoreSessions => 'End of list';
+
+  @override
+  String get loadingMore => 'Loading...';
+
+  @override
+  String mySessionsWithCount(String count) {
+    return 'My sessions ($count)';
+  }
 }

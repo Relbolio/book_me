@@ -570,5 +570,16 @@
   "publishedSessionsCount": "{count} publiée(s)",
   "@publishedSessionsCount": {
     "placeholders": { "count": { "type": "String" } }
+  },
+
+  "viewAllSessions": "Voir toutes les sessions",
+  "allSessions": "Toutes les sessions",
+  "noMoreSessions": "Fin de la liste",
+  "loadingMore": "Chargement...",
+
+  "mySessionsWithCount": "Mes sessions ({count})",
+  "@mySessionsWithCount": {
+    "description": "En-tête section sessions avec le nombre total",
+    "placeholders": { "count": { "type": "String" } }
   }
 }

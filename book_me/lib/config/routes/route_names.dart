@@ -14,6 +14,7 @@ class RouteNames {
   // Creator
   static const creatorHome = '/creator';
   static const creatorProfile = '/creator/profile';
+  static const sessionsList = '/creator/sessions';
   static const sessionCreate = '/creator/session/create';
   static const sessionPublished = '/creator/session/published';
   static const sessionDetail = '/creator/session'; // + /:id

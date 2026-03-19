@@ -569,5 +569,16 @@
   "publishedSessionsCount": "{count} published",
   "@publishedSessionsCount": {
     "placeholders": { "count": { "type": "String" } }
+  },
+
+  "viewAllSessions": "View all sessions",
+  "allSessions": "All sessions",
+  "noMoreSessions": "End of list",
+  "loadingMore": "Loading...",
+
+  "mySessionsWithCount": "My sessions ({count})",
+  "@mySessionsWithCount": {
+    "description": "Sessions section header with total count",
+    "placeholders": { "count": { "type": "String" } }
   }
 }
