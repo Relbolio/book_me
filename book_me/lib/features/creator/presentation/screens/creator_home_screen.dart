@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../auth/providers/auth_controller.dart';
 import '../../providers/creator_profile_provider.dart';
+import '../../providers/creator_tab_navigation.dart';
 import '../../../../config/routes/route_names.dart';
 import '../../../../data/Datamodel/datamodel.dart';
 import '../../../../config/theme/app_colors.dart';
@@ -75,9 +76,9 @@ class CreatorHomeScreen extends ConsumerWidget {
         ),
       ),
       bottomNavigationBar: BmBottomTabBar(
-        currentIndex: 0,
-        onTap: (_) {},
-        onFabTap: () {},
+        currentIndex: CreatorTabNavigation.currentIndex(context),
+        onTap: (index) => CreatorTabNavigation.onTabTap(context, index),
+        onFabTap: () => CreatorTabNavigation.onFabTap(context),
         tabs: [
           BmTabItem(icon: Icons.home_outlined, label: l10n.tabHome),
           BmTabItem(
