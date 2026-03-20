@@ -27,6 +27,13 @@ class AppConstants {
   // Capacite
   static const int maxCapacityPerSlot = 500;
 
-  // Deep link
+  // Deep link — production
   static const String deepLinkBaseUrl = 'https://bookme.app/s/';
+
+  // Deep link — dev via GitHub Pages
+  static const String deepLinkDevBaseUrl = 'https://relbolio.github.io/book_me/s/';
+
+  /// Custom URL scheme (test ADB uniquement)
+  static const String deepLinkScheme = 'bookme';
+  static const String deepLinkAdbUrl = 'bookme://open/s/';
 }

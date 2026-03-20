@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.example.book_me",
+    "sha256_cert_fingerprints": [
+      "0F:D6:46:AA:CE:DE:5A:5F:B0:E0:13:84:BE:6D:55:6F:3E:CB:90:B9:F5:CB:6F:41:AD:B1:6C:1D:56:69:3F:31"
+    ]
+  }
+}]

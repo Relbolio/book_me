@@ -118,4 +118,5 @@
 | R7 | Un avis par reservation | US-211 |
 | R8 | Annulation et remboursement | US-240, US-241 |
 | R9 | Unicite du lien de session | US-070 |
-| R10 | Deep linking | US-073, US-250 |
+| R10 | Deep linking | US-073, US-075, US-250 |
+| R11 | Routage contextuel des deep links | US-075 |

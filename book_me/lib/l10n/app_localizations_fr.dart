@@ -1454,4 +1454,141 @@ class AppLocalizationsFr extends AppLocalizations {
   String mySessionsWithCount(String count) {
     return 'Mes sessions ($count)';
   }
+
+  @override
+  String get sessionDetailTitle => 'Détail de la session';
+
+  @override
+  String get servicesSection => 'Services';
+
+  @override
+  String get shareSessionSection => 'Partager la session';
+
+  @override
+  String get lastReservationsSection => 'Dernières réservations';
+
+  @override
+  String get linkCopied => 'Lien copié !';
+
+  @override
+  String get qrCodeLabel => 'Code QR';
+
+  @override
+  String get downloadQr => 'Télécharger';
+
+  @override
+  String get qrSaved => 'QR code téléchargé dans votre galerie';
+
+  @override
+  String get sessionActive => 'Active';
+
+  @override
+  String get sessionDraft => 'Brouillon';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get scheduleLabel => 'Horaires';
+
+  @override
+  String get locationLabel => 'Lieu';
+
+  @override
+  String get onlineLabel => 'En ligne';
+
+  @override
+  String get hybridLabel => 'Hybride';
+
+  @override
+  String get inPersonLabel => 'Présentiel';
+
+  @override
+  String get noReservationsYet => 'Aucune réservation pour le moment';
+
+  @override
+  String get fillRateRooms => 'Chambres réservées';
+
+  @override
+  String get fillRateCovers => 'Couverts réservés';
+
+  @override
+  String get fillRatePlaces => 'Places réservées';
+
+  @override
+  String get fillRateSlots => 'Créneaux réservés';
+
+  @override
+  String get fillRateInterventions => 'Interventions réservées';
+
+  @override
+  String pricePerNight(String price) {
+    return '$price FCFA/nuit';
+  }
+
+  @override
+  String pricePerPerson(String price) {
+    return '$price FCFA/pers';
+  }
+
+  @override
+  String pricePerGroup(String price) {
+    return '$price FCFA/groupe';
+  }
+
+  @override
+  String pricePerHour(String price) {
+    return '$price FCFA/h';
+  }
+
+  @override
+  String priceFixed(String price) {
+    return '$price FCFA';
+  }
+
+  @override
+  String get priceOnQuote => 'Sur devis';
+
+  @override
+  String whatsappShareMessage(String name, String url) {
+    return 'Réservez \"$name\" sur BookMe : $url';
+  }
+
+  @override
+  String smsShareMessage(String name, String url) {
+    return 'Réservez \"$name\" sur BookMe : $url';
+  }
+
+  @override
+  String scheduleContinuous(String start, String end) {
+    return 'Du $start au $end';
+  }
+
+  @override
+  String get scheduleWeekly => 'Chaque semaine';
+
+  @override
+  String get scheduleLargePlagesLabel => 'Plages horaires';
+
+  @override
+  String get scheduleSpecificDatesLabel => 'Dates spécifiques';
+
+  @override
+  String get viewSession => 'Voir la session';
+
+  @override
+  String get switchToBookerMode => 'Passer en mode réservant';
+
+  @override
+  String get switchToBookerDesc =>
+      'Pour réserver cette session, activez le mode réservant';
+
+  @override
+  String get roleUpgradeSuccess => 'Mode réservant activé !';
+
+  @override
+  String get deepLinkLoading => 'Chargement...';
+
+  @override
+  String get sessionNotFound => 'Session introuvable';
 }

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../config/constants/app_constants.dart';
 import '../../../core/providers/shared_providers.dart';
 import '../../../data/Datamodel/enums/enums.dart';
+import '../../../data/Datamodel/models/reservation.dart';
 import '../../../data/Datamodel/models/session.dart';
 import '../../../data/Datamodel/models/service.dart';
 import '../../../data/Datamodel/models/time_slot.dart';
@@ -30,6 +31,13 @@ final sessionDetailProvider = StreamProvider.family<Session?, String>((ref, sess
 /// Services d'une session
 final sessionServicesProvider = StreamProvider.family<List<Service>, String>((ref, sessionId) {
   return ref.watch(sessionFirestoreServiceProvider).watchServices(sessionId);
+});
+
+/// Reservations recentes d'une session (limite a 5)
+final sessionReservationsProvider = StreamProvider.family<List<Reservation>, String>((ref, sessionId) {
+  return ref.watch(reservationFirestoreServiceProvider)
+      .watchBySession(sessionId)
+      .map((list) => list.take(5).toList());
 });
 
 /// Controller pour la creation/modification de sessions

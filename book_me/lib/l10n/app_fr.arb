@@ -581,5 +581,84 @@
   "@mySessionsWithCount": {
     "description": "En-tête section sessions avec le nombre total",
     "placeholders": { "count": { "type": "String" } }
-  }
+  },
+
+  "sessionDetailTitle": "Détail de la session",
+  "servicesSection": "Services",
+  "shareSessionSection": "Partager la session",
+  "lastReservationsSection": "Dernières réservations",
+  "linkCopied": "Lien copié !",
+  "qrCodeLabel": "Code QR",
+  "downloadQr": "Télécharger",
+  "qrSaved": "QR code téléchargé dans votre galerie",
+  "sessionActive": "Active",
+  "sessionDraft": "Brouillon",
+  "dateLabel": "Date",
+  "scheduleLabel": "Horaires",
+  "locationLabel": "Lieu",
+  "onlineLabel": "En ligne",
+  "hybridLabel": "Hybride",
+  "inPersonLabel": "Présentiel",
+  "noReservationsYet": "Aucune réservation pour le moment",
+
+  "fillRateRooms": "Chambres réservées",
+  "fillRateCovers": "Couverts réservés",
+  "fillRatePlaces": "Places réservées",
+  "fillRateSlots": "Créneaux réservés",
+  "fillRateInterventions": "Interventions réservées",
+
+  "pricePerNight": "{price} FCFA/nuit",
+  "@pricePerNight": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "pricePerPerson": "{price} FCFA/pers",
+  "@pricePerPerson": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "pricePerGroup": "{price} FCFA/groupe",
+  "@pricePerGroup": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "pricePerHour": "{price} FCFA/h",
+  "@pricePerHour": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "priceFixed": "{price} FCFA",
+  "@priceFixed": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "priceOnQuote": "Sur devis",
+
+  "whatsappShareMessage": "Réservez \"{name}\" sur BookMe : {url}",
+  "@whatsappShareMessage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "url": { "type": "String" }
+    }
+  },
+  "smsShareMessage": "Réservez \"{name}\" sur BookMe : {url}",
+  "@smsShareMessage": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "url": { "type": "String" }
+    }
+  },
+
+  "scheduleContinuous": "Du {start} au {end}",
+  "@scheduleContinuous": {
+    "placeholders": {
+      "start": { "type": "String" },
+      "end": { "type": "String" }
+    }
+  },
+  "scheduleWeekly": "Chaque semaine",
+  "scheduleLargePlagesLabel": "Plages horaires",
+  "scheduleSpecificDatesLabel": "Dates spécifiques",
+
+  "viewSession": "Voir la session",
+  "switchToBookerMode": "Passer en mode réservant",
+  "switchToBookerDesc": "Pour réserver cette session, activez le mode réservant",
+  "roleUpgradeSuccess": "Mode réservant activé !",
+  "deepLinkLoading": "Chargement...",
+  "sessionNotFound": "Session introuvable"
 }

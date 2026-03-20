@@ -32,14 +32,7 @@ class BmCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.glass,
         borderRadius: BorderRadius.circular(AppDimensions.radius),
-        border: Border(
-          left: borderLeft != null
-              ? BorderSide(color: borderLeft!, width: 3)
-              : BorderSide(color: colors.glassBorder),
-          top: BorderSide(color: colors.glassBorder),
-          right: BorderSide(color: colors.glassBorder),
-          bottom: BorderSide(color: colors.glassBorder),
-        ),
+        border: Border.all(color: colors.glassBorder),
         boxShadow: AppDimensions.cardShadow(context),
       ),
       child: Padding(
@@ -47,6 +40,30 @@ class BmCard extends StatelessWidget {
         child: child,
       ),
     );
+
+    // Accent colore a gauche (superpose sur la bordure uniforme)
+    if (borderLeft != null) {
+      card = Stack(
+        children: [
+          card,
+          Positioned(
+            left: 0,
+            top: 0,
+            bottom: 0,
+            child: Container(
+              width: 3,
+              decoration: BoxDecoration(
+                color: borderLeft,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(AppDimensions.radius),
+                  bottomLeft: Radius.circular(AppDimensions.radius),
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
 
     // Glassmorphisme avec backdrop blur uniquement en dark mode
     if (isDark) {

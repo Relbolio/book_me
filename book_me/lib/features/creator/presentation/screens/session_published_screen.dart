@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,14 +9,14 @@ import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_dimensions.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/extensions/context_ext.dart';
+import '../../../../services/sharing/sharing_service.dart';
 import '../../../../shared/widgets/buttons/bm_ghost_button.dart';
 import '../../../../shared/widgets/buttons/bm_primary_button.dart';
 import '../../../../shared/widgets/feedback/bm_success_circle.dart';
+import '../../../../shared/widgets/media/bm_qr_code_card.dart';
 
 /// Ecran de confirmation apres publication d'une session.
-/// Affiche le cercle de succès, le lien copiable, un QR code placeholder
-/// et des boutons de partage.
-class SessionPublishedScreen extends ConsumerWidget {
+class SessionPublishedScreen extends ConsumerStatefulWidget {
   const SessionPublishedScreen({
     super.key,
     required this.sessionId,
@@ -26,7 +27,16 @@ class SessionPublishedScreen extends ConsumerWidget {
   final String sessionUrl;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SessionPublishedScreen> createState() =>
+      _SessionPublishedScreenState();
+}
+
+class _SessionPublishedScreenState
+    extends ConsumerState<SessionPublishedScreen> {
+  final _qrRepaintKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final bottomPadding = MediaQuery.viewPaddingOf(context).bottom;
 
@@ -58,17 +68,27 @@ class SessionPublishedScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: AppDimensions.gap24),
-                    _LinkCard(sessionUrl: sessionUrl),
+                    _LinkCard(sessionUrl: widget.sessionUrl),
                     const SizedBox(height: AppDimensions.cardGap),
-                    _QrPlaceholder(),
+                    BmQrCodeCard(
+                      url: widget.sessionUrl,
+                      repaintKey: _qrRepaintKey,
+                    ),
                     const SizedBox(height: AppDimensions.gap24),
-                    _ShareRow(sessionUrl: sessionUrl),
+                    _ShareRow(
+                      sessionUrl: widget.sessionUrl,
+                      sessionId: widget.sessionId,
+                      qrRepaintKey: _qrRepaintKey,
+                    ),
                     const SizedBox(height: AppDimensions.gap24),
                   ],
                 ),
               ),
             ),
-            _BottomCta(bottomPadding: bottomPadding),
+            _BottomCta(
+              bottomPadding: bottomPadding,
+              sessionId: widget.sessionId,
+            ),
           ],
         ),
       ),
@@ -138,60 +158,43 @@ class _LinkCard extends StatelessWidget {
   }
 }
 
-// ── QR Code placeholder ──────────────────────────────────────────────────────
-
-class _QrPlaceholder extends StatelessWidget {
-  const _QrPlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = AppColors.of(context);
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: AppDimensions.gap20),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(AppDimensions.radiusSm),
-        border: Border.all(color: colors.glassBorder),
-      ),
-      child: Column(
-        children: [
-          Icon(
-            Icons.qr_code_2_rounded,
-            size: 72,
-            color: colors.textTertiary,
-          ),
-          const SizedBox(height: AppDimensions.gap8),
-          Text(
-            context.l10n.publishedQrCode,
-            style: AppTextStyles.label(context),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 // ── Boutons de partage ───────────────────────────────────────────────────────
 
 class _ShareRow extends StatelessWidget {
-  const _ShareRow({required this.sessionUrl});
+  const _ShareRow({
+    required this.sessionUrl,
+    required this.sessionId,
+    required this.qrRepaintKey,
+  });
 
   final String sessionUrl;
+  final String sessionId;
+  final GlobalKey qrRepaintKey;
+
+  Future<void> _downloadQr(BuildContext context) async {
+    final boundary = qrRepaintKey.currentContext?.findRenderObject()
+        as RenderRepaintBoundary?;
+    if (boundary == null) return;
+    final sharing = SharingService();
+    final success = await sharing.downloadQrCode(boundary);
+    if (context.mounted && success) {
+      context.showSnackBar(context.l10n.qrSaved);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final sharing = SharingService();
     return Row(
       children: [
         Expanded(
           child: BmGhostButton(
-            label: context.l10n.copyLink,
-            icon: const Icon(Icons.copy_rounded, size: AppDimensions.iconSm),
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: sessionUrl));
-              context.showSnackBar(context.l10n.copyLink);
-            },
+            label: context.l10n.downloadQr,
+            icon: const Icon(
+              Icons.download_rounded,
+              size: AppDimensions.iconSm,
+            ),
+            onPressed: () => _downloadQr(context),
             isSmall: true,
           ),
         ),
@@ -200,9 +203,10 @@ class _ShareRow extends StatelessWidget {
           child: BmGhostButton(
             label: 'WhatsApp',
             icon: const Icon(Icons.chat_rounded, size: AppDimensions.iconSm),
-            onPressed: () {
-              // Partage WhatsApp — délégué au SharingService
-            },
+            onPressed: () => sharing.shareViaWhatsApp(
+              sessionId: sessionId,
+              sessionName: '',
+            ),
             isSmall: true,
           ),
         ),
@@ -211,9 +215,10 @@ class _ShareRow extends StatelessWidget {
           child: BmGhostButton(
             label: 'SMS',
             icon: const Icon(Icons.sms_rounded, size: AppDimensions.iconSm),
-            onPressed: () {
-              // Partage SMS — délégué au SharingService
-            },
+            onPressed: () => sharing.shareViaSMS(
+              sessionId: sessionId,
+              sessionName: '',
+            ),
             isSmall: true,
           ),
         ),
@@ -225,9 +230,13 @@ class _ShareRow extends StatelessWidget {
 // ── CTA bas de page ──────────────────────────────────────────────────────────
 
 class _BottomCta extends StatelessWidget {
-  const _BottomCta({required this.bottomPadding});
+  const _BottomCta({
+    required this.bottomPadding,
+    required this.sessionId,
+  });
 
   final double bottomPadding;
+  final String sessionId;
 
   @override
   Widget build(BuildContext context) {
@@ -241,9 +250,20 @@ class _BottomCta extends StatelessWidget {
         AppDimensions.screenPadding,
         AppDimensions.gap12 + bottomPadding,
       ),
-      child: BmPrimaryButton(
-        label: context.l10n.publishedViewSessions,
-        onPressed: () => context.go(RouteNames.creatorHome),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          BmPrimaryButton(
+            label: context.l10n.viewSession,
+            onPressed: () =>
+                context.go('${RouteNames.sessionDetail}/$sessionId'),
+          ),
+          const SizedBox(height: AppDimensions.gap8),
+          BmGhostButton(
+            label: context.l10n.publishedViewSessions,
+            onPressed: () => context.go(RouteNames.creatorHome),
+          ),
+        ],
       ),
     );
   }

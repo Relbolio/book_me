@@ -36,6 +36,10 @@ class RouteNames {
   static const review = '/booker/review'; // + /:reservationId
   static const bookerProfile = '/booker/profile';
 
+  // Deep linking
+  static const deepLink = '/s'; // + /:sessionId
+  static const roleUpgrade = '/deep-link/upgrade'; // + /:sessionId
+
   // Notifications
   static const notifications = '/notifications';
 }
