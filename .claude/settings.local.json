@@ -52,7 +52,8 @@
       "Bash(mkdir -p \"C:/Users/Peex-10/Documents/my-projet/new/docs/s\")",
       "Bash(git fetch:*)",
       "Bash(git switch:*)",
-      "Bash(git merge:*)"
+      "Bash(git merge:*)",
+      "Bash(git push:*)"
     ]
   }
 }
