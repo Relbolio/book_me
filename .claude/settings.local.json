@@ -49,7 +49,10 @@
       "Read(//c/Program Files/Android/Android Studio/jbr/bin/**)",
       "Read(//c/Users/Peex-10/Documents/my-projet/new/book_me/$JAVA_HOME/bin/**)",
       "Bash(mkdir -p \"C:/Users/Peex-10/Documents/my-projet/new/docs/.well-known\")",
-      "Bash(mkdir -p \"C:/Users/Peex-10/Documents/my-projet/new/docs/s\")"
+      "Bash(mkdir -p \"C:/Users/Peex-10/Documents/my-projet/new/docs/s\")",
+      "Bash(git fetch:*)",
+      "Bash(git switch:*)",
+      "Bash(git merge:*)"
     ]
   }
 }

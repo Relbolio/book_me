@@ -249,6 +249,37 @@ For each component:
 6. **File < 100 lines**: extract sub-components if necessary
 7. **Brief doc comment** at file top describing usage
 
+### AppBar Pattern (standard pour tous les ecrans internes)
+
+Tous les ecrans internes (pas la home) doivent utiliser ce pattern d'AppBar standardise :
+
+```dart
+AppBar(
+  backgroundColor: colors.background,
+  surfaceTintColor: Colors.transparent,
+  elevation: 0,
+  leading: IconButton(
+    icon: Icon(Icons.arrow_back_ios_new_rounded,
+        color: colors.textPrimary, size: AppDimensions.iconMd),
+    onPressed: () => Navigator.of(context).pop(), // ou context.go(fallback)
+  ),
+  title: Text(screenTitle, style: AppTextStyles.h3(context)),
+  centerTitle: true,
+  bottom: PreferredSize(
+    preferredSize: const Size.fromHeight(1),
+    child: Container(height: 1, color: colors.glassBorder),
+  ),
+)
+```
+
+**Regles strictes :**
+- **Icone retour** : toujours `Icons.arrow_back_ios_new_rounded`, taille `AppDimensions.iconMd`, couleur `colors.textPrimary`
+- **Titre** : toujours `AppTextStyles.h3(context)`, toujours `centerTitle: true`
+- **Fond** : `colors.background`, `surfaceTintColor: Colors.transparent`, `elevation: 0`
+- **Separateur** : toujours un trait de 1px `colors.glassBorder` en `bottom`
+- **Pas de `BmCircleButton`** pour le retour — utiliser `IconButton` directement
+- Si l'ecran peut etre atteint sans pile de navigation (deep link, go), ajouter un fallback : `if (Navigator.of(context).canPop()) pop() else context.go(fallback)`
+
 ### Glassmorphism / Surface Pattern (theme-aware)
 
 ```dart

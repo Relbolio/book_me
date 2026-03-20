@@ -103,8 +103,13 @@ class _ServiceRow extends StatelessWidget {
                     children: keyFields.map((f) {
                       final label = resolveL10nKey(l, f.labelKey);
                       final rawValue = service.sectorData[f.key];
+                      // Traduire les valeurs select (cle i18n → texte)
+                      final displayValue = (f.type == FieldType.select &&
+                              rawValue is String)
+                          ? resolveL10nKey(l, rawValue)
+                          : rawValue ?? '—';
                       return Text(
-                        '$label: ${rawValue ?? '—'}',
+                        '$label: $displayValue',
                         style: AppTextStyles.bodyXs(context),
                       );
                     }).toList(),

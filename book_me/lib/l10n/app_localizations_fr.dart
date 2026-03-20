@@ -1507,6 +1507,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noReservationsYet => 'Aucune réservation pour le moment';
 
   @override
+  String get reservationsLoadError => 'Impossible de charger les réservations';
+
+  @override
+  String get reservationsRetry => 'Réessayer';
+
+  @override
   String get fillRateRooms => 'Chambres réservées';
 
   @override
