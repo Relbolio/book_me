@@ -2942,6 +2942,18 @@ abstract class AppLocalizations {
   /// **'Aucune réservation pour le moment'**
   String get noReservationsYet;
 
+  /// No description provided for @reservationsLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les réservations'**
+  String get reservationsLoadError;
+
+  /// No description provided for @reservationsRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get reservationsRetry;
+
   /// No description provided for @fillRateRooms.
   ///
   /// In fr, this message translates to:

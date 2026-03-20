@@ -111,7 +111,9 @@ class SessionController extends AsyncNotifier<void> {
         sector: draft.sector,
         visibility: draft.visibility,
         status: SessionStatus.published,
-        uniqueUrl: '${AppConstants.deepLinkBaseUrl}$sessionId',
+        // DEV: lien GitHub Pages pour tests deep link
+        // PROD: remplacer par AppConstants.deepLinkBaseUrl → https://bookme.app/s/{id}
+        uniqueUrl: '${AppConstants.deepLinkDevBaseUrl}$sessionId',
         reservationType: draft.reservationType,
         capacityPerSlot: draft.capacityPerSlot,
         confirmationMode: draft.confirmationMode,

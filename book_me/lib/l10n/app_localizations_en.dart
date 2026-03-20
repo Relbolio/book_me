@@ -1493,6 +1493,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noReservationsYet => 'No reservations yet';
 
   @override
+  String get reservationsLoadError => 'Unable to load reservations';
+
+  @override
+  String get reservationsRetry => 'Retry';
+
+  @override
   String get fillRateRooms => 'Rooms booked';
 
   @override

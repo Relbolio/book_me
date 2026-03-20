@@ -599,6 +599,8 @@
   "hybridLabel": "Hybrid",
   "inPersonLabel": "In-person",
   "noReservationsYet": "No reservations yet",
+  "reservationsLoadError": "Unable to load reservations",
+  "reservationsRetry": "Retry",
 
   "fillRateRooms": "Rooms booked",
   "fillRateCovers": "Covers booked",

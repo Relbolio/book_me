@@ -600,6 +600,8 @@
   "hybridLabel": "Hybride",
   "inPersonLabel": "Présentiel",
   "noReservationsYet": "Aucune réservation pour le moment",
+  "reservationsLoadError": "Impossible de charger les réservations",
+  "reservationsRetry": "Réessayer",
 
   "fillRateRooms": "Chambres réservées",
   "fillRateCovers": "Couverts réservés",
