@@ -41,7 +41,6 @@ class BmQrCodeCard extends StatelessWidget {
             child: QrImageView(
               data: url,
               version: QrVersions.auto,
-              // Couleur de premier plan et fond explicites pour la capture
               eyeStyle: const QrEyeStyle(
                 eyeShape: QrEyeShape.square,
                 color: Color(0xFF000000),
@@ -49,6 +48,11 @@ class BmQrCodeCard extends StatelessWidget {
               dataModuleStyle: const QrDataModuleStyle(
                 dataModuleShape: QrDataModuleShape.square,
                 color: Color(0xFF000000),
+              ),
+              embeddedImage:
+                  const AssetImage('assets/images/logo_bookme.png'),
+              embeddedImageStyle: const QrEmbeddedImageStyle(
+                size: Size(28, 28),
               ),
             ),
           ),

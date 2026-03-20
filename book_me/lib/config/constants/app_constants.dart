@@ -29,4 +29,9 @@ class AppConstants {
 
   // Deep link
   static const String deepLinkBaseUrl = 'https://bookme.app/s/';
+
+  /// URL scheme pour les deep links en dev (fonctionne sans domaine verifie)
+  /// Format: bookme://open/s/{sessionId}
+  static const String deepLinkScheme = 'bookme';
+  static const String deepLinkDevBaseUrl = 'bookme://open/s/';
 }

@@ -148,7 +148,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isAuthRoute = location.startsWith('/auth');
       debugPrint('[Router] isLoggedIn=$isLoggedIn, isAuthRoute=$isAuthRoute, authState=$authState');
 
-      if (!isLoggedIn && !isAuthRoute) {
+      // Les routes deep link gerent elles-memes l'auth (DeepLinkResolverScreen)
+      final isDeepLinkRoute = location.startsWith(RouteNames.deepLink);
+      if (!isLoggedIn && !isAuthRoute && !isDeepLinkRoute) {
         debugPrint('[Router] → redirect to login (not logged in, not auth route)');
         return RouteNames.login;
       }

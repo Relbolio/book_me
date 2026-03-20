@@ -9,9 +9,14 @@ import '../../config/constants/app_constants.dart';
 
 /// Service de partage de liens et QR codes
 class SharingService {
-  /// Genere l'URL unique d'une session
+  /// Genere l'URL publique d'une session (production)
   String getSessionUrl(String sessionId) =>
       '${AppConstants.deepLinkBaseUrl}$sessionId';
+
+  /// Genere l'URL deep link dev (custom scheme, fonctionne hors-ligne)
+  /// Format: bookme:///s/{sessionId}
+  String getSessionDevUrl(String sessionId) =>
+      '${AppConstants.deepLinkDevBaseUrl}$sessionId';
 
   /// Partage un lien via le menu de partage natif
   Future<void> shareLink({
