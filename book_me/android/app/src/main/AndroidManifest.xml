@@ -26,12 +26,19 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Deep linking — App Links pour production (necessite domaine verifie) -->
+            <!-- Deep linking — App Links production (domaine bookme.app) -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="bookme.app" android:pathPrefix="/s/" />
+            </intent-filter>
+            <!-- Deep linking — GitHub Pages dev (App Links verifie) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="relbolio.github.io" android:pathPrefix="/book_me/s/" />
             </intent-filter>
             <!-- Deep linking — Custom URL scheme dev : bookme://open/s/{id} -->
             <intent-filter>

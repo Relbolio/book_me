@@ -149,7 +149,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       debugPrint('[Router] isLoggedIn=$isLoggedIn, isAuthRoute=$isAuthRoute, authState=$authState');
 
       // Les routes deep link gerent elles-memes l'auth (DeepLinkResolverScreen)
-      final isDeepLinkRoute = location.startsWith(RouteNames.deepLink);
+      final isDeepLinkRoute = location.startsWith(RouteNames.deepLink) ||
+          location.startsWith('/book_me/s');
       if (!isLoggedIn && !isAuthRoute && !isDeepLinkRoute) {
         debugPrint('[Router] → redirect to login (not logged in, not auth route)');
         return RouteNames.login;
@@ -330,6 +331,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       // ── Deep Linking ──
       GoRoute(
         path: '${RouteNames.deepLink}/:sessionId',
+        builder: (_, state) => DeepLinkResolverScreen(
+          sessionId: state.pathParameters['sessionId']!,
+        ),
+      ),
+      // GitHub Pages : /book_me/s/{sessionId}
+      GoRoute(
+        path: '/book_me/s/:sessionId',
         builder: (_, state) => DeepLinkResolverScreen(
           sessionId: state.pathParameters['sessionId']!,
         ),

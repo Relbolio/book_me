@@ -9,13 +9,10 @@ import '../../config/constants/app_constants.dart';
 
 /// Service de partage de liens et QR codes
 class SharingService {
-  /// Genere l'URL publique d'une session (production)
+  /// Genere l'URL de partage d'une session.
+  /// En dev : utilise GitHub Pages (lien https cliquable + redirect vers l'app).
+  /// En prod : utilisera le domaine bookme.app verifie.
   String getSessionUrl(String sessionId) =>
-      '${AppConstants.deepLinkBaseUrl}$sessionId';
-
-  /// Genere l'URL deep link dev (custom scheme, fonctionne hors-ligne)
-  /// Format: bookme:///s/{sessionId}
-  String getSessionDevUrl(String sessionId) =>
       '${AppConstants.deepLinkDevBaseUrl}$sessionId';
 
   /// Partage un lien via le menu de partage natif
