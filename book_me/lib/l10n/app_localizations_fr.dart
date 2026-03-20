@@ -1477,7 +1477,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get downloadQr => 'Télécharger';
 
   @override
-  String get qrSaved => 'QR code sauvegardé !';
+  String get qrSaved => 'QR code téléchargé dans votre galerie';
 
   @override
   String get sessionActive => 'Active';

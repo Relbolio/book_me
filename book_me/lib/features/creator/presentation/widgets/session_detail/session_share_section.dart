@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../../config/theme/app_colors.dart';
@@ -50,6 +51,17 @@ class _SessionShareSectionState extends State<SessionShareSection> {
     );
   }
 
+  Future<void> _downloadQr() async {
+    final boundary = _qrRepaintKey.currentContext?.findRenderObject()
+        as RenderRepaintBoundary?;
+    if (boundary == null) return;
+    final success = await _sharing.downloadQrCode(boundary);
+    if (!mounted) return;
+    if (success) {
+      context.showSnackBar(context.l10n.qrSaved);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -97,9 +109,9 @@ class _SessionShareSectionState extends State<SessionShareSection> {
                 children: [
                   Expanded(
                     child: BmShareActionButton(
-                      icon: Icons.copy_rounded,
-                      label: l10n.copyLink,
-                      onPressed: _copyLink,
+                      icon: Icons.download_rounded,
+                      label: l10n.downloadQr,
+                      onPressed: _downloadQr,
                     ),
                   ),
                   const SizedBox(width: AppDimensions.gap8),

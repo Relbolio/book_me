@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../config/routes/route_names.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_dimensions.dart';
 import '../../../../config/theme/app_text_styles.dart';
@@ -31,7 +33,16 @@ class SessionDetailScreen extends ConsumerWidget {
         backgroundColor: AppColors.of(context).background,
         elevation: 0,
         title: Text(l10n.sessionDetailTitle, style: AppTextStyles.h3(context)),
-        leading: const BackButton(),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            if (Navigator.of(context).canPop()) {
+              Navigator.of(context).pop();
+            } else {
+              context.go(RouteNames.creatorHome);
+            }
+          },
+        ),
       ),
       body: sessionAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -49,11 +60,9 @@ class SessionDetailScreen extends ConsumerWidget {
           return BmContentConstraint(
             wide: true,
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(
-                AppDimensions.horizontalPadding(context),
-                AppDimensions.gap16,
-                AppDimensions.horizontalPadding(context),
-                AppDimensions.gap24,
+              padding: const EdgeInsets.only(
+                top: AppDimensions.gap16,
+                bottom: AppDimensions.gap24,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

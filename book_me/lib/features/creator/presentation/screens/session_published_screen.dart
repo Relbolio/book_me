@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,9 +16,7 @@ import '../../../../shared/widgets/feedback/bm_success_circle.dart';
 import '../../../../shared/widgets/media/bm_qr_code_card.dart';
 
 /// Ecran de confirmation apres publication d'une session.
-/// Affiche le cercle de succès, le lien copiable, un QR code placeholder
-/// et des boutons de partage.
-class SessionPublishedScreen extends ConsumerWidget {
+class SessionPublishedScreen extends ConsumerStatefulWidget {
   const SessionPublishedScreen({
     super.key,
     required this.sessionId,
@@ -28,7 +27,16 @@ class SessionPublishedScreen extends ConsumerWidget {
   final String sessionUrl;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SessionPublishedScreen> createState() =>
+      _SessionPublishedScreenState();
+}
+
+class _SessionPublishedScreenState
+    extends ConsumerState<SessionPublishedScreen> {
+  final _qrRepaintKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final bottomPadding = MediaQuery.viewPaddingOf(context).bottom;
 
@@ -60,17 +68,27 @@ class SessionPublishedScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: AppDimensions.gap24),
-                    _LinkCard(sessionUrl: sessionUrl),
+                    _LinkCard(sessionUrl: widget.sessionUrl),
                     const SizedBox(height: AppDimensions.cardGap),
-                    BmQrCodeCard(url: sessionUrl),
+                    BmQrCodeCard(
+                      url: widget.sessionUrl,
+                      repaintKey: _qrRepaintKey,
+                    ),
                     const SizedBox(height: AppDimensions.gap24),
-                    _ShareRow(sessionUrl: sessionUrl, sessionId: sessionId),
+                    _ShareRow(
+                      sessionUrl: widget.sessionUrl,
+                      sessionId: widget.sessionId,
+                      qrRepaintKey: _qrRepaintKey,
+                    ),
                     const SizedBox(height: AppDimensions.gap24),
                   ],
                 ),
               ),
             ),
-            _BottomCta(bottomPadding: bottomPadding, sessionId: sessionId),
+            _BottomCta(
+              bottomPadding: bottomPadding,
+              sessionId: widget.sessionId,
+            ),
           ],
         ),
       ),
@@ -146,10 +164,23 @@ class _ShareRow extends StatelessWidget {
   const _ShareRow({
     required this.sessionUrl,
     required this.sessionId,
+    required this.qrRepaintKey,
   });
 
   final String sessionUrl;
   final String sessionId;
+  final GlobalKey qrRepaintKey;
+
+  Future<void> _downloadQr(BuildContext context) async {
+    final boundary = qrRepaintKey.currentContext?.findRenderObject()
+        as RenderRepaintBoundary?;
+    if (boundary == null) return;
+    final sharing = SharingService();
+    final success = await sharing.downloadQrCode(boundary);
+    if (context.mounted && success) {
+      context.showSnackBar(context.l10n.qrSaved);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -158,12 +189,12 @@ class _ShareRow extends StatelessWidget {
       children: [
         Expanded(
           child: BmGhostButton(
-            label: context.l10n.copyLink,
-            icon: const Icon(Icons.copy_rounded, size: AppDimensions.iconSm),
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: sessionUrl));
-              context.showSnackBar(context.l10n.linkCopied);
-            },
+            label: context.l10n.downloadQr,
+            icon: const Icon(
+              Icons.download_rounded,
+              size: AppDimensions.iconSm,
+            ),
+            onPressed: () => _downloadQr(context),
             isSmall: true,
           ),
         ),

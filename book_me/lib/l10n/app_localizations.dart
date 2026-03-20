@@ -2885,7 +2885,7 @@ abstract class AppLocalizations {
   /// No description provided for @qrSaved.
   ///
   /// In fr, this message translates to:
-  /// **'QR code sauvegardé !'**
+  /// **'QR code téléchargé dans votre galerie'**
   String get qrSaved;
 
   /// No description provided for @sessionActive.

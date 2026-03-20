@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../../config/theme/app_dimensions.dart';
 import '../../../config/theme/app_text_styles.dart';
+import '../../../core/extensions/context_ext.dart';
 
 /// Carte QR Code — conteneur blanc 140×140 avec QrImageView (qr_flutter).
 /// Enveloppé dans un RepaintBoundary pour capture screenshot via repaintKey.
@@ -25,7 +26,7 @@ class BmQrCodeCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          'QR Code',
+          context.l10n.qrCodeLabel,
           style: AppTextStyles.label(context),
         ),
         const SizedBox(height: AppDimensions.gap8),

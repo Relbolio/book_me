@@ -1,3 +1,4 @@
+import 'package:book_me/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -70,19 +71,25 @@ class SessionHeaderCard extends StatelessWidget {
           // ── Grille métadonnées 3 colonnes ─────────────
           Row(
             children: [
-              _MetaCell(
-                label: l10n.dateLabel,
-                value: SectorDisplayHelper.getScheduleDescription(
-                  session, sectorConfig, l10n,
+              Expanded(
+                child: _MetaCell(
+                  label: l10n.dateLabel,
+                  value: SectorDisplayHelper.getScheduleDescription(
+                    session, sectorConfig, l10n,
+                  ),
                 ),
               ),
-              _MetaCell(
-                label: l10n.scheduleLabel,
-                value: sectorConfig.scheduleType.name,
+              Expanded(
+                child: _MetaCell(
+                  label: l10n.scheduleLabel,
+                  value: _scheduleTypeName(sectorConfig.scheduleType, l10n),
+                ),
               ),
-              _MetaCell(
-                label: l10n.locationLabel,
-                value: locationLabel,
+              Expanded(
+                child: _MetaCell(
+                  label: l10n.locationLabel,
+                  value: locationLabel,
+                ),
               ),
             ],
           ),
@@ -100,6 +107,15 @@ class SessionHeaderCard extends StatelessWidget {
   }
 }
 
+String _scheduleTypeName(ScheduleType type, AppLocalizations l10n) {
+  return switch (type) {
+    ScheduleType.weekly => l10n.summaryScheduleWeekly,
+    ScheduleType.continuous => l10n.summaryScheduleContinuous,
+    ScheduleType.largePlages => l10n.summaryScheduleLargePlages,
+    ScheduleType.specificDates => l10n.summaryScheduleSpecificDates,
+  };
+}
+
 /// Cellule de métadonnée — label xs + valeur body medium.
 class _MetaCell extends StatelessWidget {
   const _MetaCell({required this.label, required this.value});
@@ -109,23 +125,21 @@ class _MetaCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: AppTextStyles.bodyXs(context)),
-          const SizedBox(height: AppDimensions.gap4),
-          Text(
-            value,
-            style: AppTextStyles.bodySm(context).copyWith(
-              fontWeight: FontWeight.w600,
-              color: AppColors.of(context).textPrimary,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: AppTextStyles.bodyXs(context)),
+        const SizedBox(height: AppDimensions.gap4),
+        Text(
+          value,
+          style: AppTextStyles.bodySm(context).copyWith(
+            fontWeight: FontWeight.w600,
+            color: AppColors.of(context).textPrimary,
           ),
-        ],
-      ),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
     );
   }
 }

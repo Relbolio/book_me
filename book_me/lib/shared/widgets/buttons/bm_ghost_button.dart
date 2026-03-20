@@ -49,11 +49,15 @@ class BmGhostButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[icon!, const SizedBox(width: 8)],
-            Text(
-              label,
-              style: AppTextStyles.bodySemibold(context).copyWith(
-                color: colors.textSecondary,
-                fontSize: fontSize,
+            Flexible(
+              child: Text(
+                label,
+                style: AppTextStyles.bodySemibold(context).copyWith(
+                  color: colors.textSecondary,
+                  fontSize: fontSize,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ],

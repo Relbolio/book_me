@@ -5,6 +5,7 @@ import '../../../../data/Datamodel/enums/enums.dart';
 import '../../../../data/Datamodel/models/service.dart';
 import '../../../../data/Datamodel/models/session.dart';
 import '../../../../data/Datamodel/sector_config/sector_config.dart';
+import '../screens/session_create/widgets/l10n_key_resolver.dart';
 
 /// Classe utilitaire centralisant le rendu sectoriel
 class SectorDisplayHelper {
@@ -61,15 +62,33 @@ class SectorDisplayHelper {
   /// Resume les metadata sectorielles d'un service
   static String getServiceMetadata(
     Service service,
-    SectorConfig config,
-  ) {
+    SectorConfig config, [
+    AppLocalizations? l10n,
+  ]) {
     final data = service.sectorData ?? {};
     final parts = <String>[];
     for (final field in config.serviceFields) {
       final value = data[field.key];
-      if (value != null && value.toString().isNotEmpty) {
-        parts.add(value.toString());
+      if (value == null || value.toString().isEmpty) continue;
+      // Toggle : afficher le label si actif
+      if (field.type == FieldType.toggle) {
+        if (value == true && l10n != null) {
+          parts.add(resolveL10nKey(l10n, field.labelKey));
+        }
+        continue;
       }
+      // Select : traduire la valeur (cle i18n → texte)
+      if (field.type == FieldType.select && l10n != null) {
+        parts.add(resolveL10nKey(l10n, value as String));
+        continue;
+      }
+      // Duration : ajouter " min" pour les champs duree
+      if (field.key == 'durationMinutes') {
+        parts.add('${value} min');
+        continue;
+      }
+      // Nombre/Texte : afficher la valeur brute
+      parts.add(value.toString());
     }
     return parts.take(3).join(' • ');
   }

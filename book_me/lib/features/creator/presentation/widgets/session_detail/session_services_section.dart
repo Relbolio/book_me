@@ -31,7 +31,7 @@ class SessionServicesSection extends StatelessWidget {
         ...services.map(
           (service) => BmSessionItem(
             title: service.name,
-            meta: SectorDisplayHelper.getServiceMetadata(service, sectorConfig),
+            meta: SectorDisplayHelper.getServiceMetadata(service, sectorConfig, l10n),
             price: SectorDisplayHelper.formatServicePrice(
               service, sectorConfig, l10n,
             ),
