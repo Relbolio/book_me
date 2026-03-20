@@ -73,15 +73,16 @@ class _SessionsListScreenState extends ConsumerState<SessionsListScreen> {
   ) {
     return AppBar(
       backgroundColor: colors.background,
+      surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
-      leading: BmCircleButton(
-        icon: const Icon(Icons.arrow_back),
+      leading: IconButton(
+        icon: Icon(Icons.arrow_back_ios_new_rounded,
+            color: colors.textPrimary, size: AppDimensions.iconMd),
         onPressed: () => context.pop(),
       ),
-      leadingWidth: AppDimensions.screenPadding + AppDimensions.circleButtonSize,
       title: Text(l10n.allSessions, style: AppTextStyles.h3(context)),
-      centerTitle: false,
+      centerTitle: true,
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
         child: Container(

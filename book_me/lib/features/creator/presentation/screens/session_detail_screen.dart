@@ -31,10 +31,12 @@ class SessionDetailScreen extends ConsumerWidget {
       backgroundColor: AppColors.of(context).background,
       appBar: AppBar(
         backgroundColor: AppColors.of(context).background,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        title: Text(l10n.sessionDetailTitle, style: AppTextStyles.h3(context)),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: Icon(Icons.arrow_back_ios_new_rounded,
+              color: AppColors.of(context).textPrimary,
+              size: AppDimensions.iconMd),
           onPressed: () {
             if (Navigator.of(context).canPop()) {
               Navigator.of(context).pop();
@@ -42,6 +44,15 @@ class SessionDetailScreen extends ConsumerWidget {
               context.go(RouteNames.creatorHome);
             }
           },
+        ),
+        title: Text(l10n.sessionDetailTitle, style: AppTextStyles.h3(context)),
+        centerTitle: true,
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(
+            height: 1,
+            color: AppColors.of(context).glassBorder,
+          ),
         ),
       ),
       body: sessionAsync.when(

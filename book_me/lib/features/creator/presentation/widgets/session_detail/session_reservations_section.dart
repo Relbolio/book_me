@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -30,7 +29,6 @@ class SessionReservationsSection extends ConsumerWidget {
         reservationsAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, __) {
-            debugPrint('[SessionReservationsSection] Error: $error');
             return _ErrorState(
               onRetry: () => ref.invalidate(
                 sessionReservationsProvider(sessionId),

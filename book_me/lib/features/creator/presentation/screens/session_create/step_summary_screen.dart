@@ -1,3 +1,4 @@
+import 'package:book_me/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,6 +9,7 @@ import '../../../../../core/extensions/context_ext.dart';
 import '../../../../../data/Datamodel/enums/enums.dart';
 import '../../../../../data/Datamodel/sector_config/sector_config.dart';
 import '../../../providers/session_draft_provider.dart';
+import 'widgets/l10n_key_resolver.dart';
 
 /// Etape 5 — Recapitulatif avant publication.
 class StepSummaryScreen extends ConsumerWidget {
@@ -76,7 +78,7 @@ class StepSummaryScreen extends ConsumerWidget {
               ...draft.services.map(
                 (s) => _Row(
                   label: s.name.isEmpty ? '—' : s.name,
-                  value: _serviceDetail(s, sectorConfig),
+                  value: _serviceDetail(s, sectorConfig, l),
                 ),
               ),
             ],
@@ -236,11 +238,19 @@ class StepSummaryScreen extends ConsumerWidget {
     };
   }
 
-  String _serviceDetail(DraftService service, SectorConfig config) {
+  String _serviceDetail(
+    DraftService service,
+    SectorConfig config,
+    AppLocalizations l10n,
+  ) {
     final parts = <String>[];
     for (final field in config.serviceFields.where((f) => f.isRequired)) {
       final val = service.sectorData[field.key];
-      if (val != null && val.toString().isNotEmpty) {
+      if (val == null || val.toString().isEmpty) continue;
+      // Traduire les valeurs select (cle i18n → texte)
+      if (field.type == FieldType.select && val is String) {
+        parts.add(resolveL10nKey(l10n, val));
+      } else {
         parts.add(val.toString());
       }
     }
