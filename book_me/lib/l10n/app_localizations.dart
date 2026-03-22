@@ -3091,6 +3091,252 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Session introuvable'**
   String get sessionNotFound;
+
+  /// No description provided for @categories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get categories;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir tout'**
+  String get seeAll;
+
+  /// No description provided for @nearbySection.
+  ///
+  /// In fr, this message translates to:
+  /// **'À proximité'**
+  String get nearbySection;
+
+  /// No description provided for @featuredSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'En vedette'**
+  String get featuredSection;
+
+  /// No description provided for @welcomeBooker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue,'**
+  String get welcomeBooker;
+
+  /// No description provided for @enableLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer la localisation'**
+  String get enableLocation;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation désactivée'**
+  String get locationDenied;
+
+  /// No description provided for @locationDeniedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activez la localisation pour voir les sessions proches de vous'**
+  String get locationDeniedMessage;
+
+  /// No description provided for @kmAway.
+  ///
+  /// In fr, this message translates to:
+  /// **'{distance} km'**
+  String kmAway(String distance);
+
+  /// No description provided for @withinRadius.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans un rayon de {radius} km'**
+  String withinRadius(String radius);
+
+  /// No description provided for @noResultsFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat pour \"{query}\"'**
+  String noResultsFor(String query);
+
+  /// No description provided for @resultsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} résultat(s)'**
+  String resultsCount(String count);
+
+  /// No description provided for @filterCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get filterCategory;
+
+  /// No description provided for @filterPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix'**
+  String get filterPrice;
+
+  /// No description provided for @filterRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get filterRating;
+
+  /// No description provided for @filterSort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trier par'**
+  String get filterSort;
+
+  /// No description provided for @filterCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get filterCity;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get allCategories;
+
+  /// No description provided for @sortRelevance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pertinence'**
+  String get sortRelevance;
+
+  /// No description provided for @sortRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Meilleure note'**
+  String get sortRating;
+
+  /// No description provided for @sortPriceAsc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix croissant'**
+  String get sortPriceAsc;
+
+  /// No description provided for @sortPriceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix décroissant'**
+  String get sortPriceDesc;
+
+  /// No description provided for @sortDistance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Distance'**
+  String get sortDistance;
+
+  /// No description provided for @pricePerSession.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} FCFA/séance'**
+  String pricePerSession(String price);
+
+  /// No description provided for @priceFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'À partir de {price} FCFA'**
+  String priceFrom(String price);
+
+  /// No description provided for @priceRangeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les prix'**
+  String get priceRangeAll;
+
+  /// No description provided for @priceRange1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins de 5 000 FCFA'**
+  String get priceRange1;
+
+  /// No description provided for @priceRange2.
+  ///
+  /// In fr, this message translates to:
+  /// **'5 000 - 15 000 FCFA'**
+  String get priceRange2;
+
+  /// No description provided for @priceRange3.
+  ///
+  /// In fr, this message translates to:
+  /// **'15 000 - 50 000 FCFA'**
+  String get priceRange3;
+
+  /// No description provided for @priceRange4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de 50 000 FCFA'**
+  String get priceRange4;
+
+  /// No description provided for @ratingAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les notes'**
+  String get ratingAll;
+
+  /// No description provided for @ratingMin.
+  ///
+  /// In fr, this message translates to:
+  /// **'{rating}+ étoiles'**
+  String ratingMin(String rating);
+
+  /// No description provided for @tabExplore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explorer'**
+  String get tabExplore;
+
+  /// No description provided for @tabReservations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations'**
+  String get tabReservations;
+
+  /// No description provided for @tabFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get tabFavorites;
+
+  /// No description provided for @bookerMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode réservant'**
+  String get bookerMode;
+
+  /// No description provided for @switchToCreator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer en mode créateur'**
+  String get switchToCreator;
+
+  /// No description provided for @switchToBooker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer en mode réservant'**
+  String get switchToBooker;
+
+  /// No description provided for @filters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtres'**
+  String get filters;
+
+  /// No description provided for @resetFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get resetFilters;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appliquer'**
+  String get applyFilters;
 }
 
 class _AppLocalizationsDelegate

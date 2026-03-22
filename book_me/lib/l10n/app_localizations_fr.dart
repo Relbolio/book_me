@@ -1597,4 +1597,142 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionNotFound => 'Session introuvable';
+
+  @override
+  String get categories => 'Catégories';
+
+  @override
+  String get seeAll => 'Voir tout';
+
+  @override
+  String get nearbySection => 'À proximité';
+
+  @override
+  String get featuredSection => 'En vedette';
+
+  @override
+  String get welcomeBooker => 'Bienvenue,';
+
+  @override
+  String get enableLocation => 'Activer la localisation';
+
+  @override
+  String get locationDenied => 'Localisation désactivée';
+
+  @override
+  String get locationDeniedMessage =>
+      'Activez la localisation pour voir les sessions proches de vous';
+
+  @override
+  String kmAway(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String withinRadius(String radius) {
+    return 'Dans un rayon de $radius km';
+  }
+
+  @override
+  String noResultsFor(String query) {
+    return 'Aucun résultat pour \"$query\"';
+  }
+
+  @override
+  String resultsCount(String count) {
+    return '$count résultat(s)';
+  }
+
+  @override
+  String get filterCategory => 'Catégorie';
+
+  @override
+  String get filterPrice => 'Prix';
+
+  @override
+  String get filterRating => 'Note';
+
+  @override
+  String get filterSort => 'Trier par';
+
+  @override
+  String get filterCity => 'Ville';
+
+  @override
+  String get allCategories => 'Toutes';
+
+  @override
+  String get sortRelevance => 'Pertinence';
+
+  @override
+  String get sortRating => 'Meilleure note';
+
+  @override
+  String get sortPriceAsc => 'Prix croissant';
+
+  @override
+  String get sortPriceDesc => 'Prix décroissant';
+
+  @override
+  String get sortDistance => 'Distance';
+
+  @override
+  String pricePerSession(String price) {
+    return '$price FCFA/séance';
+  }
+
+  @override
+  String priceFrom(String price) {
+    return 'À partir de $price FCFA';
+  }
+
+  @override
+  String get priceRangeAll => 'Tous les prix';
+
+  @override
+  String get priceRange1 => 'Moins de 5 000 FCFA';
+
+  @override
+  String get priceRange2 => '5 000 - 15 000 FCFA';
+
+  @override
+  String get priceRange3 => '15 000 - 50 000 FCFA';
+
+  @override
+  String get priceRange4 => 'Plus de 50 000 FCFA';
+
+  @override
+  String get ratingAll => 'Toutes les notes';
+
+  @override
+  String ratingMin(String rating) {
+    return '$rating+ étoiles';
+  }
+
+  @override
+  String get tabExplore => 'Explorer';
+
+  @override
+  String get tabReservations => 'Réservations';
+
+  @override
+  String get tabFavorites => 'Favoris';
+
+  @override
+  String get bookerMode => 'Mode réservant';
+
+  @override
+  String get switchToCreator => 'Passer en mode créateur';
+
+  @override
+  String get switchToBooker => 'Passer en mode réservant';
+
+  @override
+  String get filters => 'Filtres';
+
+  @override
+  String get resetFilters => 'Réinitialiser';
+
+  @override
+  String get applyFilters => 'Appliquer';
 }

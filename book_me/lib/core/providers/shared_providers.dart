@@ -8,6 +8,7 @@ import '../../services/firestore/payment_firestore_service.dart';
 import '../../services/firestore/review_firestore_service.dart';
 import '../../services/firestore/favorite_firestore_service.dart';
 import '../../services/firestore/notification_firestore_service.dart';
+import '../../services/location/location_service.dart';
 import '../../services/storage/storage_service.dart';
 import 'firebase_providers.dart';
 
@@ -39,6 +40,12 @@ final favoriteFirestoreServiceProvider = Provider<FavoriteFirestoreService>(
 
 final notificationFirestoreServiceProvider = Provider<NotificationFirestoreService>(
   (ref) => NotificationFirestoreService(firestore: ref.watch(firestoreProvider)),
+);
+
+// ── Location ──
+
+final locationServiceProvider = Provider<LocationService>(
+  (ref) => const LocationService(),
 );
 
 // ── Autres services ──

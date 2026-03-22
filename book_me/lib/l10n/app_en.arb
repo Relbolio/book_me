@@ -661,5 +661,77 @@
   "switchToBookerDesc": "To book this session, enable booking mode",
   "roleUpgradeSuccess": "Booking mode enabled!",
   "deepLinkLoading": "Loading...",
-  "sessionNotFound": "Session not found"
+  "sessionNotFound": "Session not found",
+
+  "categories": "Categories",
+  "seeAll": "See all",
+  "nearbySection": "Nearby",
+  "featuredSection": "Featured",
+  "welcomeBooker": "Welcome,",
+
+  "enableLocation": "Enable location",
+  "locationDenied": "Location disabled",
+  "locationDeniedMessage": "Enable location to see sessions near you",
+  "kmAway": "{distance} km",
+  "@kmAway": {
+    "placeholders": { "distance": { "type": "String" } }
+  },
+  "withinRadius": "Within {radius} km",
+  "@withinRadius": {
+    "placeholders": { "radius": { "type": "String" } }
+  },
+
+  "noResultsFor": "No results for \"{query}\"",
+  "@noResultsFor": {
+    "placeholders": { "query": { "type": "String" } }
+  },
+  "resultsCount": "{count} result(s)",
+  "@resultsCount": {
+    "placeholders": { "count": { "type": "String" } }
+  },
+  "filterCategory": "Category",
+  "filterPrice": "Price",
+  "filterRating": "Rating",
+  "filterSort": "Sort by",
+  "filterCity": "City",
+  "allCategories": "All",
+
+  "sortRelevance": "Relevance",
+  "sortRating": "Best rated",
+  "sortPriceAsc": "Price ascending",
+  "sortPriceDesc": "Price descending",
+  "sortDistance": "Distance",
+
+  "pricePerSession": "{price} FCFA/session",
+  "@pricePerSession": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+  "priceFrom": "From {price} FCFA",
+  "@priceFrom": {
+    "placeholders": { "price": { "type": "String" } }
+  },
+
+  "priceRangeAll": "All prices",
+  "priceRange1": "Under 5,000 FCFA",
+  "priceRange2": "5,000 - 15,000 FCFA",
+  "priceRange3": "15,000 - 50,000 FCFA",
+  "priceRange4": "Over 50,000 FCFA",
+
+  "ratingAll": "All ratings",
+  "ratingMin": "{rating}+ stars",
+  "@ratingMin": {
+    "placeholders": { "rating": { "type": "String" } }
+  },
+
+  "tabExplore": "Explore",
+  "tabReservations": "Reservations",
+  "tabFavorites": "Favorites",
+
+  "bookerMode": "Booker mode",
+  "switchToCreator": "Switch to creator mode",
+  "switchToBooker": "Switch to booker mode",
+
+  "filters": "Filters",
+  "resetFilters": "Reset",
+  "applyFilters": "Apply"
 }

@@ -23,6 +23,8 @@ abstract class Session with _$Session {
     @Default(24) int cancellationPolicyHours,
     @Default(false) bool isRecurrent,
     String? recurrencePattern,
+    double? latitude,
+    double? longitude,
     required DateTime createdAt,
     DateTime? publishedAt,
     required DateTime updatedAt,

@@ -30,6 +30,8 @@ _Session _$SessionFromJson(Map<String, dynamic> json) => _Session(
       (json['cancellationPolicyHours'] as num?)?.toInt() ?? 24,
   isRecurrent: json['isRecurrent'] as bool? ?? false,
   recurrencePattern: json['recurrencePattern'] as String?,
+  latitude: (json['latitude'] as num?)?.toDouble(),
+  longitude: (json['longitude'] as num?)?.toDouble(),
   createdAt: DateTime.parse(json['createdAt'] as String),
   publishedAt: json['publishedAt'] == null
       ? null
@@ -54,6 +56,8 @@ Map<String, dynamic> _$SessionToJson(_Session instance) => <String, dynamic>{
   'cancellationPolicyHours': instance.cancellationPolicyHours,
   'isRecurrent': instance.isRecurrent,
   'recurrencePattern': instance.recurrencePattern,
+  'latitude': instance.latitude,
+  'longitude': instance.longitude,
   'createdAt': instance.createdAt.toIso8601String(),
   'publishedAt': instance.publishedAt?.toIso8601String(),
   'updatedAt': instance.updatedAt.toIso8601String(),

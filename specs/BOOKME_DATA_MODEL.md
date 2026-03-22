@@ -169,6 +169,8 @@ firestore/
 | `cancellationPolicyHours` | `int` | 24 | Delai d'annulation en heures |
 | `isRecurrent` | `bool` | false | Session recurrente |
 | `recurrencePattern` | `String?` | null | Pattern de recurrence (ex: "weekly_4w") |
+| `latitude` | `double?` | null | Latitude GPS de la session (pour "A proximite") |
+| `longitude` | `double?` | null | Longitude GPS de la session (pour "A proximite") |
 | `createdAt` | `DateTime` | requis | Date de creation |
 | `publishedAt` | `DateTime?` | null | Date de premiere publication |
 | `updatedAt` | `DateTime` | requis | Date de modification |
