@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../config/constants/app_constants.dart';
+import '../../../../config/routes/route_names.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_dimensions.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/extensions/context_ext.dart';
-import '../../../../shared/widgets/buttons/bm_icon_button.dart';
 import '../../../../shared/widgets/inputs/bm_search_bar.dart';
 import '../../../../shared/widgets/layout/bm_bottom_tab_bar.dart';
 import '../../../../shared/widgets/layout/bm_content_constraint.dart';
@@ -24,7 +24,8 @@ class SearchResultsScreen extends ConsumerStatefulWidget {
   const SearchResultsScreen({super.key});
 
   @override
-  ConsumerState<SearchResultsScreen> createState() => _SearchResultsScreenState();
+  ConsumerState<SearchResultsScreen> createState() =>
+      _SearchResultsScreenState();
 }
 
 class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
@@ -62,10 +63,13 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
 
   void _onQueryChanged(String value) {
     _debounce?.cancel();
-    _debounce = Timer(Duration(milliseconds: AppConstants.searchDebounceMs), () {
-      ref.read(searchProvider.notifier).updateQuery(value);
-      ref.read(paginatedSearchProvider.notifier).search();
-    });
+    _debounce = Timer(
+      Duration(milliseconds: AppConstants.searchDebounceMs),
+      () {
+        ref.read(searchProvider.notifier).updateQuery(value);
+        ref.read(paginatedSearchProvider.notifier).search();
+      },
+    );
   }
 
   @override
@@ -86,6 +90,32 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
     ];
 
     return Scaffold(
+      backgroundColor: colors.background,
+      appBar: AppBar(
+        backgroundColor: colors.background,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: colors.textPrimary,
+            size: AppDimensions.iconMd,
+          ),
+          onPressed: () {
+            if (Navigator.of(context).canPop()) {
+              Navigator.of(context).pop();
+            } else {
+              context.go(RouteNames.bookerHome);
+            }
+          },
+        ),
+        title: Text(title, style: AppTextStyles.h3(context)),
+        centerTitle: true,
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(height: 1, color: colors.glassBorder),
+        ),
+      ),
       bottomNavigationBar: BmBottomTabBar(
         tabs: tabs,
         currentIndex: BookerTabNavigation.currentIndex(context),
@@ -93,56 +123,43 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
         onFabTap: () => BookerTabNavigation.onFabTap(context),
         fabIcon: Icons.search,
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          padding: EdgeInsets.symmetric(
-            horizontal: AppDimensions.horizontalPadding(context),
-            vertical: AppDimensions.screenPadding,
-          ),
-          child: BmContentConstraint(
-            wide: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // AppBar area
-                Row(
-                  children: [
-                    BmIconButton(
-                      icon: Icon(Icons.arrow_back_ios_new, size: 18, color: colors.textPrimary),
-                      onPressed: () => context.pop(),
-                    ),
-                    const SizedBox(width: AppDimensions.gap10),
-                    Expanded(
-                      child: Text(title, style: AppTextStyles.h3(context), overflow: TextOverflow.ellipsis),
-                    ),
-                  ],
+      body: SingleChildScrollView(
+        controller: _scrollController,
+        child: BmContentConstraint(
+          wide: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: AppDimensions.gap16),
+              BmSearchBar(
+                autofocus: true,
+                controller: _searchController,
+                onChanged: _onQueryChanged,
+              ),
+              const SizedBox(height: AppDimensions.gap12),
+              const SearchActiveFilters(),
+              TextButton.icon(
+                onPressed: () =>
+                    setState(() => _filtersExpanded = !_filtersExpanded),
+                icon: Icon(Icons.tune, size: 16, color: AppColors.blue),
+                label: Text(
+                  l10n.filters,
+                  style: AppTextStyles.label(context)
+                      .copyWith(color: AppColors.blue),
                 ),
-                const SizedBox(height: AppDimensions.gap12),
-                BmSearchBar(
-                  autofocus: true,
-                  controller: _searchController,
-                  onChanged: _onQueryChanged,
-                ),
-                const SizedBox(height: AppDimensions.gap12),
-                const SearchActiveFilters(),
-                // Panneau de filtres extensible
-                TextButton.icon(
-                  onPressed: () => setState(() => _filtersExpanded = !_filtersExpanded),
-                  icon: Icon(Icons.tune, size: 16, color: AppColors.blue),
-                  label: Text(l10n.filters, style: AppTextStyles.label(context).copyWith(color: AppColors.blue)),
-                ),
-                AnimatedCrossFade(
-                  firstChild: const SizedBox.shrink(),
-                  secondChild: const SearchFilterPanel(),
-                  crossFadeState: _filtersExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-                  duration: const Duration(milliseconds: 200),
-                ),
-                const SizedBox(height: AppDimensions.gap12),
-                BmSectionHeader(title: l10n.searchResults),
-                SearchResultsList(scrollController: _scrollController),
-              ],
-            ),
+              ),
+              AnimatedCrossFade(
+                firstChild: const SizedBox.shrink(),
+                secondChild: const SearchFilterPanel(),
+                crossFadeState: _filtersExpanded
+                    ? CrossFadeState.showSecond
+                    : CrossFadeState.showFirst,
+                duration: const Duration(milliseconds: 200),
+              ),
+              const SizedBox(height: AppDimensions.gap12),
+              BmSectionHeader(title: l10n.searchResults),
+              SearchResultsList(scrollController: _scrollController),
+            ],
           ),
         ),
       ),

@@ -1,5 +1,5 @@
-/// Écran #16 — Accueil Réservant (Exploration)
-/// Barre de recherche, grille catégories, sections À proximité et En vedette.
+/// Ecran #16 — Accueil Reservant (Exploration)
+/// App bar pleine largeur, barre de recherche, categories, sections.
 library;
 
 import 'package:flutter/material.dart';
@@ -7,21 +7,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/routes/route_names.dart';
+import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_dimensions.dart';
+import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/extensions/context_ext.dart';
+import '../../../../shared/widgets/buttons/bm_icon_button.dart';
 import '../../../../shared/widgets/feedback/bm_badge.dart';
 import '../../../../shared/widgets/inputs/bm_search_bar.dart';
 import '../../../../shared/widgets/layout/bm_bottom_tab_bar.dart';
 import '../../../../shared/widgets/layout/bm_content_constraint.dart';
 import '../../../../shared/widgets/layout/bm_section_header.dart';
-import '../../../../shared/widgets/layout/bm_top_bar.dart';
-import '../../../../shared/widgets/buttons/bm_icon_button.dart';
+import '../../../../shared/widgets/media/bm_avatar.dart';
+import '../../../auth/providers/auth_controller.dart';
 import '../../../auth/providers/auth_provider.dart';
 import '../../providers/booker_tab_navigation.dart';
 import '../../providers/search_provider.dart';
-import '../widgets/category_grid.dart';
-import '../widgets/booker_nearby_section.dart';
 import '../widgets/booker_featured_section.dart';
+import '../widgets/booker_nearby_section.dart';
+import '../widgets/category_grid.dart';
 
 class BookerHomeScreen extends ConsumerWidget {
   const BookerHomeScreen({super.key});
@@ -29,8 +32,7 @@ class BookerHomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final profileAsync = ref.watch(currentUserProfileProvider);
-    final profile = profileAsync.value;
+    final profile = ref.watch(currentUserProfileProvider).value;
     final userName = profile != null
         ? '${profile.firstName} ${profile.lastName}'.trim()
         : '';
@@ -52,57 +54,155 @@ class BookerHomeScreen extends ConsumerWidget {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          child: BmContentConstraint(
-            wide: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // 1. Top bar
-                BmTopBar(
-                  greeting: l10n.welcomeBooker,
-                  name: userName,
-                  actions: [
-                    BmBadge(
-                      variant: BmBadgeVariant.blue,
-                      label: l10n.roleBooker,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 1. App bar pleine largeur
+              _BookerAppBar(
+                userName: userName,
+                avatarUrl: profile?.profilePhotoUrl,
+                onNotificationsTap: () =>
+                    context.push(RouteNames.notifications),
+                onLogoutTap: () async {
+                  await ref.read(authControllerProvider.notifier).signOut();
+                  if (!context.mounted) return;
+                  context.go(RouteNames.login);
+                },
+              ),
+              const SizedBox(height: AppDimensions.gap16),
+
+              // 2. Contenu avec padding
+              BmContentConstraint(
+                wide: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    BmSearchBar(
+                      readOnly: true,
+                      onTap: () => context.push(RouteNames.searchResults),
                     ),
-                    BmIconButton(
-                      icon: const Icon(Icons.notifications_outlined, size: 20),
-                      onPressed: () => context.push(RouteNames.notifications),
+                    const SizedBox(height: AppDimensions.gap20),
+
+                    BmSectionHeader(title: l10n.categories),
+                    BookerCategoriesRow(
+                      onSectorTap: (sector) {
+                        ref.read(searchProvider.notifier).updateSector(sector);
+                        context.push(RouteNames.searchResults);
+                      },
                     ),
+                    const SizedBox(height: AppDimensions.gap24),
+
+                    BmSectionHeader(title: l10n.nearbySection),
+                    const BookerNearbySection(),
+                    const SizedBox(height: AppDimensions.gap24),
+
+                    BmSectionHeader(title: l10n.featuredSection),
+                    const BookerFeaturedSection(),
                   ],
                 ),
-
-                // 2. Search bar
-                BmSearchBar(
-                  readOnly: true,
-                  onTap: () => context.push(RouteNames.searchResults),
-                ),
-                const SizedBox(height: AppDimensions.gap20),
-
-                // 3. Categories
-                BmSectionHeader(title: l10n.categories),
-                BookerCategoriesGrid(
-                  onSectorTap: (sector) {
-                    ref.read(searchProvider.notifier).updateSector(sector);
-                    context.push(RouteNames.searchResults);
-                  },
-                ),
-                const SizedBox(height: AppDimensions.gap24),
-
-                // 4. Nearby
-                BmSectionHeader(title: l10n.nearbySection),
-                const BookerNearbySection(),
-                const SizedBox(height: AppDimensions.gap24),
-
-                // 5. Featured
-                BmSectionHeader(title: l10n.featuredSection),
-                const BookerFeaturedSection(),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
+  }
+}
+
+/// App bar pleine largeur — tag BOOKME + avatar + greeting + actions
+class _BookerAppBar extends StatelessWidget {
+  const _BookerAppBar({
+    required this.userName,
+    this.avatarUrl,
+    required this.onNotificationsTap,
+    required this.onLogoutTap,
+  });
+
+  final String userName;
+  final String? avatarUrl;
+  final VoidCallback onNotificationsTap;
+  final VoidCallback onLogoutTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final l10n = context.l10n;
+    final hPad = AppDimensions.horizontalPadding(context);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.background,
+        border: Border(
+          bottom: BorderSide(color: colors.glassBorder, width: 1),
+        ),
+      ),
+      padding: EdgeInsets.fromLTRB(hPad, 10, hPad, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(l10n.appTitle, style: AppTextStyles.tag(context)),
+              Container(
+                width: 6,
+                height: 6,
+                decoration: const BoxDecoration(
+                  color: AppColors.green,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppDimensions.gap4),
+          Row(
+            children: [
+              BmAvatar(
+                initials: _initials(userName),
+                imageUrl: avatarUrl,
+              ),
+              const SizedBox(width: AppDimensions.gap12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l10n.welcomeBooker,
+                        style: AppTextStyles.greetingSub(context)),
+                    Text(
+                      userName.isEmpty ? '…' : userName,
+                      style: AppTextStyles.greetingName(context),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppDimensions.gap8),
+              BmBadge(variant: BmBadgeVariant.blue, label: l10n.roleBooker),
+              const SizedBox(width: AppDimensions.topBarIconGap),
+              BmIconButton(
+                icon: const Icon(Icons.notifications_outlined),
+                onPressed: onNotificationsTap,
+              ),
+              const SizedBox(width: AppDimensions.topBarIconGap),
+              BmIconButton(
+                icon: const Icon(Icons.logout, color: AppColors.red),
+                onPressed: onLogoutTap,
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+        ],
+      ),
+    );
+  }
+
+  static String _initials(String name) {
+    if (name.isEmpty) return '?';
+    final parts = name.split(' ').where((p) => p.isNotEmpty).toList();
+    if (parts.length >= 2) return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+    return name.substring(0, name.length >= 2 ? 2 : 1).toUpperCase();
   }
 }
