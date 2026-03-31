@@ -10,6 +10,7 @@ import '../../../../core/extensions/context_ext.dart';
 import '../../../../shared/widgets/buttons/bm_outline_button.dart';
 import '../../../../shared/widgets/cards/bm_card.dart';
 import '../../../../shared/widgets/cards/bm_featured_session_card.dart';
+import '../../providers/creator_name_provider.dart';
 import '../../providers/featured_sessions_provider.dart';
 import '../helpers/sector_display_helper.dart';
 
@@ -98,8 +99,11 @@ class BookerFeaturedSection extends ConsumerWidget {
             session.sector,
             l10n,
           );
+          final creatorAsync =
+              ref.watch(creatorNameProvider(session.creatorId));
           return BmFeaturedSessionCard(
             title: session.name,
+            creatorName: creatorAsync.value,
             subtitle: subtitle,
             imageUrl: session.coverImageUrl,
             onTap: () =>

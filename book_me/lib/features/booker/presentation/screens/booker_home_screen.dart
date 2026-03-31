@@ -1,5 +1,5 @@
 /// Ecran #16 — Accueil Reservant (Exploration)
-/// App bar pleine largeur, barre de recherche, categories, sections.
+/// App bar fixe, contenu scrollable avec pull-to-refresh.
 library;
 
 import 'package:flutter/material.dart';
@@ -21,6 +21,7 @@ import '../../../../shared/widgets/media/bm_avatar.dart';
 import '../../../auth/providers/auth_controller.dart';
 import '../../../auth/providers/auth_provider.dart';
 import '../../providers/booker_tab_navigation.dart';
+import '../../providers/featured_sessions_provider.dart';
 import '../../providers/search_provider.dart';
 import '../widgets/booker_featured_section.dart';
 // TODO V2 : import '../widgets/booker_nearby_section.dart';
@@ -32,10 +33,15 @@ class BookerHomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final colors = AppColors.of(context);
     final profile = ref.watch(currentUserProfileProvider).value;
     final userName = profile != null
         ? '${profile.firstName} ${profile.lastName}'.trim()
         : '';
+
+    Future<void> onRefresh() async {
+      ref.invalidate(featuredSessionsProvider);
+    }
 
     final tabs = [
       BmTabItem(icon: Icons.home_outlined, label: l10n.tabHome),
@@ -45,6 +51,7 @@ class BookerHomeScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
+      backgroundColor: colors.background,
       bottomNavigationBar: BmBottomTabBar(
         tabs: tabs,
         currentIndex: BookerTabNavigation.currentIndex(context),
@@ -53,65 +60,74 @@ class BookerHomeScreen extends ConsumerWidget {
         fabIcon: Icons.search,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 1. App bar pleine largeur
-              _BookerAppBar(
-                userName: userName,
-                avatarUrl: profile?.profilePhotoUrl,
-                onNotificationsTap: () =>
-                    context.push(RouteNames.notifications),
-                onLogoutTap: () async {
-                  await ref.read(authControllerProvider.notifier).signOut();
-                  if (!context.mounted) return;
-                  context.go(RouteNames.login);
-                },
-              ),
-              const SizedBox(height: AppDimensions.gap16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 1. App bar fixe
+            _BookerAppBar(
+              userName: userName,
+              avatarUrl: profile?.profilePhotoUrl,
+              onNotificationsTap: () =>
+                  context.push(RouteNames.notifications),
+              onLogoutTap: () async {
+                await ref.read(authControllerProvider.notifier).signOut();
+                if (!context.mounted) return;
+                context.go(RouteNames.login);
+              },
+            ),
 
-              // 2. Contenu avec padding
-              BmContentConstraint(
-                wide: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    BmSearchBar(
-                      readOnly: true,
-                      onTap: () => context.push(RouteNames.searchResults),
+            // 2. Contenu scrollable avec pull-to-refresh
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: onRefresh,
+                color: AppColors.blue,
+                backgroundColor: colors.surface,
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: BmContentConstraint(
+                    wide: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: AppDimensions.gap16),
+                        BmSearchBar(
+                          readOnly: true,
+                          onTap: () => context.push(RouteNames.searchResults),
+                        ),
+                        const SizedBox(height: AppDimensions.gap20),
+
+                        BmSectionHeader(title: l10n.categories),
+                        BookerCategoriesRow(
+                          onSectorTap: (sector) {
+                            ref.read(searchProvider.notifier).updateSector(sector);
+                            context.push(RouteNames.searchResults);
+                          },
+                        ),
+                        const SizedBox(height: AppDimensions.gap24),
+
+                        // TODO V2 : section A proximite (necessite latitude/longitude
+                        // renseignes lors de la creation de session)
+                        // BmSectionHeader(title: l10n.nearbySection),
+                        // const BookerNearbySection(),
+                        // const SizedBox(height: AppDimensions.gap24),
+
+                        BmSectionHeader(title: l10n.featuredSection),
+                        const BookerFeaturedSection(),
+                        const SizedBox(height: AppDimensions.gap24),
+                      ],
                     ),
-                    const SizedBox(height: AppDimensions.gap20),
-
-                    BmSectionHeader(title: l10n.categories),
-                    BookerCategoriesRow(
-                      onSectorTap: (sector) {
-                        ref.read(searchProvider.notifier).updateSector(sector);
-                        context.push(RouteNames.searchResults);
-                      },
-                    ),
-                    const SizedBox(height: AppDimensions.gap24),
-
-                    // TODO V2 : section A proximite (necessite latitude/longitude
-                    // renseignes lors de la creation de session)
-                    // BmSectionHeader(title: l10n.nearbySection),
-                    // const BookerNearbySection(),
-                    // const SizedBox(height: AppDimensions.gap24),
-
-                    BmSectionHeader(title: l10n.featuredSection),
-                    const BookerFeaturedSection(),
-                  ],
+                  ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// App bar pleine largeur — tag BOOKME + avatar + greeting + actions
+/// App bar fixe pleine largeur — tag BOOKME + avatar + greeting + actions
 class _BookerAppBar extends StatelessWidget {
   const _BookerAppBar({
     required this.userName,

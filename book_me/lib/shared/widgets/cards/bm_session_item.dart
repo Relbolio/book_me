@@ -5,11 +5,14 @@ import '../../../config/theme/app_text_styles.dart';
 
 /// Élément de liste de session — icône 42px + info + prix/flèche.
 /// Correspond à `.session-item` dans les wireframes.
+/// Le champ [subtitle] est optionnel : si fourni, il s'affiche entre le
+/// titre et [meta] (secteur/distance), en bodyXs + textSecondary.
 class BmSessionItem extends StatelessWidget {
   const BmSessionItem({
     super.key,
     required this.title,
     required this.meta,
+    this.subtitle,
     this.price,
     this.icon,
     this.trailing,
@@ -18,6 +21,7 @@ class BmSessionItem extends StatelessWidget {
 
   final String title;
   final String meta;
+  final String? subtitle;
   final String? price;
   final Widget? icon;
   /// Widget optionnel à droite (badge, flèche…)
@@ -66,6 +70,17 @@ class BmSessionItem extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle!,
+                      style: AppTextStyles.bodyXs(context).copyWith(
+                        color: colors.textSecondary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                   const SizedBox(height: 2),
                   Text(meta, style: AppTextStyles.bodyXs(context)),
                 ],

@@ -8,24 +8,28 @@ import 'bm_card.dart';
 /// Carte "session en vedette" — 160px de large, image 100px + bloc texte.
 /// Conçue pour les listes horizontales de sessions/offres mises en avant.
 /// Usage : BmFeaturedSessionCard(title: '...', subtitle: '...', onTap: () {})
+/// Le champ [creatorName] est optionnel : si fourni, il s'affiche entre le
+/// titre et le sous-titre (secteur), en bodyXs + textSecondary.
 class BmFeaturedSessionCard extends StatelessWidget {
   const BmFeaturedSessionCard({
     super.key,
     required this.title,
     required this.subtitle,
+    this.creatorName,
     this.imageUrl,
     this.onTap,
   });
 
   final String title;
   final String subtitle;
+  final String? creatorName;
   final String? imageUrl;
   final VoidCallback? onTap;
 
   static const double _cardWidth = 160.0;
-  static const double _imageHeight = 100.0;
+  static const double _imageHeight = 90.0;
   static const double _contentPaddingH = 12.0;
-  static const double _contentPaddingV = 14.0;
+  static const double _contentPaddingV = 8.0;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +68,17 @@ class BmFeaturedSessionCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    if (creatorName != null) ...[
+                      const SizedBox(height: AppDimensions.gap4),
+                      Text(
+                        creatorName!,
+                        style: AppTextStyles.bodyXs(context).copyWith(
+                          color: AppColors.of(context).textSecondary,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                     const SizedBox(height: AppDimensions.gap4),
                     Text(
                       subtitle,

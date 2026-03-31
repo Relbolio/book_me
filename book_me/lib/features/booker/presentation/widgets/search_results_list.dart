@@ -10,6 +10,7 @@ import '../../../../core/extensions/context_ext.dart';
 import '../../../../shared/widgets/buttons/bm_outline_button.dart';
 import '../../../../shared/widgets/cards/bm_card.dart';
 import '../../../../shared/widgets/cards/bm_session_item.dart';
+import '../../providers/creator_name_provider.dart';
 import '../../providers/favorites_provider.dart';
 import '../../providers/search_provider.dart';
 import '../helpers/sector_display_helper.dart';
@@ -89,8 +90,11 @@ class SearchResultsList extends ConsumerWidget {
       itemCount: sessions.length,
       itemBuilder: (context, index) {
         final session = sessions[index];
+        final creatorAsync =
+            ref.watch(creatorNameProvider(session.creatorId));
         return BmSessionItem(
           title: session.name,
+          subtitle: creatorAsync.value,
           meta: SectorDisplayHelper.sectorName(session.sector, l10n),
           icon: Icon(
             SectorDisplayHelper.sectorIcon(session.sector),
