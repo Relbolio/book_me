@@ -39,7 +39,7 @@ class BmCategoryItem extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(emoji, style: const TextStyle(fontSize: 24)),
-            const SizedBox(height: 6),
+            const SizedBox(height: AppDimensions.gap6),
             Text(
               label,
               style: AppTextStyles.label(context).copyWith(

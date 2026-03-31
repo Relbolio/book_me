@@ -369,6 +369,7 @@ AppDimensions.contentMaxWidthWide      // 720px — max width for lists/cards
 3. **BmPrimaryButton** already caps to 480px on tablet — no extra work needed
 4. **BmStickyCta** already centers content to 720px on tablet — no extra work needed
 5. **BmBottomTabBar** has a fixed height of 82px — always constrain it with `SizedBox`
+6. **Impact check before modifying a shared widget**: Before modifying any `Bm*` widget in `shared/widgets/`, always search the entire codebase for all usages (Grep for the class name). If the widget is used in other screens/features, do NOT modify it unless the caller explicitly authorizes a global change. Instead, create a feature-local widget (private `_` class or dedicated file in the feature's `widgets/` folder) that adapts the shared widget or builds a custom variant. This prevents breaking unrelated screens when adjusting a design for a specific screen
 
 ### Rules for Theme Constants
 

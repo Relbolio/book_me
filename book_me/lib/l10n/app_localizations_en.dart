@@ -1582,4 +1582,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionNotFound => 'Session not found';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get nearbySection => 'Nearby';
+
+  @override
+  String get featuredSection => 'Featured';
+
+  @override
+  String get welcomeBooker => 'Welcome,';
+
+  @override
+  String get enableLocation => 'Enable location';
+
+  @override
+  String get locationDenied => 'Location disabled';
+
+  @override
+  String get locationDeniedMessage =>
+      'Enable location to see sessions near you';
+
+  @override
+  String kmAway(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String withinRadius(String radius) {
+    return 'Within $radius km';
+  }
+
+  @override
+  String noResultsFor(String query) {
+    return 'No results for \"$query\"';
+  }
+
+  @override
+  String resultsCount(String count) {
+    return '$count result(s)';
+  }
+
+  @override
+  String get filterCategory => 'Category';
+
+  @override
+  String get filterPrice => 'Price';
+
+  @override
+  String get filterRating => 'Rating';
+
+  @override
+  String get filterSort => 'Sort by';
+
+  @override
+  String get filterCity => 'City';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get sortRelevance => 'Relevance';
+
+  @override
+  String get sortRating => 'Best rated';
+
+  @override
+  String get sortPriceAsc => 'Price ascending';
+
+  @override
+  String get sortPriceDesc => 'Price descending';
+
+  @override
+  String get sortDistance => 'Distance';
+
+  @override
+  String pricePerSession(String price) {
+    return '$price FCFA/session';
+  }
+
+  @override
+  String priceFrom(String price) {
+    return 'From $price FCFA';
+  }
+
+  @override
+  String get priceRangeAll => 'All prices';
+
+  @override
+  String get priceRange1 => 'Under 5,000 FCFA';
+
+  @override
+  String get priceRange2 => '5,000 - 15,000 FCFA';
+
+  @override
+  String get priceRange3 => '15,000 - 50,000 FCFA';
+
+  @override
+  String get priceRange4 => 'Over 50,000 FCFA';
+
+  @override
+  String get ratingAll => 'All ratings';
+
+  @override
+  String ratingMin(String rating) {
+    return '$rating+ stars';
+  }
+
+  @override
+  String get tabExplore => 'Explore';
+
+  @override
+  String get tabReservations => 'Reservations';
+
+  @override
+  String get tabFavorites => 'Favorites';
+
+  @override
+  String get bookerMode => 'Booker mode';
+
+  @override
+  String get switchToCreator => 'Switch to creator mode';
+
+  @override
+  String get switchToBooker => 'Switch to booker mode';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get resetFilters => 'Reset';
+
+  @override
+  String get applyFilters => 'Apply';
 }

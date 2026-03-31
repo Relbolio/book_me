@@ -68,10 +68,69 @@ class SessionFirestoreService extends BaseFirestoreService<Session> {
 
   Stream<List<Session>> watchPublicBySector(Sector sector) => watchAll(
         queryBuilder: (q) => q
-            .where('visibility', isEqualTo: sector.name)
-            .where('status', isEqualTo: SessionStatus.published.name)
-            .where('visibility', isEqualTo: SessionVisibility.public_.name),
+            .where('sector', isEqualTo: sector.value)
+            .where('status', isEqualTo: SessionStatus.published.value)
+            .where('visibility', isEqualTo: SessionVisibility.public_.value),
       );
+
+  // ── Sessions publiques (toutes) ──
+
+  Stream<List<Session>> watchPublicSessions() => watchAll(
+        queryBuilder: (q) => q
+            .where('status', isEqualTo: SessionStatus.published.value)
+            .where('visibility', isEqualTo: SessionVisibility.public_.value),
+      );
+
+  // ── Sessions en vedette (mieux notees) ──
+
+  Stream<List<Session>> watchFeaturedSessions({int limit = 6}) => watchAll(
+        queryBuilder: (q) => q
+            .where('status', isEqualTo: SessionStatus.published.value)
+            .where('visibility', isEqualTo: SessionVisibility.public_.value)
+            .orderBy('createdAt', descending: true)
+            .limit(limit),
+      );
+
+  // ── Recherche paginee avec filtres combinables ──
+
+  Future<List<Session>> searchPublicSessions({
+    Sector? sector,
+    int limit = 20,
+    DocumentSnapshot? startAfter,
+  }) async {
+    Query<Session> query = collectionRef
+        .where('status', isEqualTo: SessionStatus.published.value)
+        .where('visibility', isEqualTo: SessionVisibility.public_.value);
+    if (sector != null) {
+      query = query.where('sector', isEqualTo: sector.value);
+    }
+    query = query.orderBy('createdAt', descending: true).limit(limit);
+    if (startAfter != null) {
+      query = query.startAfterDocument(startAfter);
+    }
+    final snapshot = await query.get();
+    return snapshot.docs.map((d) => d.data()).toList();
+  }
+
+  /// Retourne le QuerySnapshot brut pour la pagination
+  Future<QuerySnapshot<Session>?> searchPublicSessionsRaw({
+    Sector? sector,
+    int limit = 20,
+    DocumentSnapshot? startAfter,
+  }) async {
+    Query<Session> query = collectionRef
+        .where('status', isEqualTo: SessionStatus.published.value)
+        .where('visibility', isEqualTo: SessionVisibility.public_.value);
+    if (sector != null) {
+      query = query.where('sector', isEqualTo: sector.value);
+    }
+    query = query.orderBy('createdAt', descending: true).limit(limit);
+    if (startAfter != null) {
+      query = query.startAfterDocument(startAfter);
+    }
+    final snapshot = await query.get();
+    return snapshot.docs.isEmpty ? null : snapshot;
+  }
 
   // ── Session par URL unique ──
 

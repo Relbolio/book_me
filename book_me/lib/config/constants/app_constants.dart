@@ -27,6 +27,17 @@ class AppConstants {
   // Capacite
   static const int maxCapacityPerSlot = 500;
 
+  // Geolocalisation
+  static const double defaultSearchRadiusKm = 10.0;
+  static const List<double> searchRadiusOptions = [5.0, 10.0, 25.0, 50.0];
+  static const int nearbySessionsLimit = 10;
+  static const int featuredSessionsMin = 3;
+  static const int featuredSessionsMax = 6;
+
+  // Recherche
+  static const int searchDebounceMs = 300;
+  static const int searchPageSize = 20;
+
   // Deep link — production
   static const String deepLinkBaseUrl = 'https://bookme.app/s/';
 
