@@ -7,9 +7,13 @@ import '../../../../shared/widgets/selection/bm_filter_chip.dart';
 import '../../providers/search_provider.dart';
 import '../helpers/sector_display_helper.dart';
 
-/// Row de filter chips actifs avec bouton de suppression
+/// Row de filter chips actifs avec bouton de suppression.
+/// Affiche uniquement les filtres actifs V1 : categorie, prix.
 class SearchActiveFilters extends ConsumerWidget {
-  const SearchActiveFilters({super.key});
+  const SearchActiveFilters({super.key, this.onChanged});
+
+  /// Callback quand un chip est supprime (pour relancer la recherche)
+  final VoidCallback? onChanged;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -24,27 +28,29 @@ class SearchActiveFilters extends ConsumerWidget {
     if (search.sector != null) {
       chips.add(BmFilterChip(
         label: SectorDisplayHelper.sectorName(search.sector!, l10n),
-        onRemove: () => notifier.updateSector(null),
-      ));
-    }
-    if (search.city != null && search.city!.isNotEmpty) {
-      chips.add(BmFilterChip(
-        label: search.city!,
-        onRemove: () => notifier.updateCity(null),
+        onRemove: () {
+          notifier.updateSector(null);
+          onChanged?.call();
+        },
       ));
     }
     if (search.priceRange != PriceRange.all) {
       chips.add(BmFilterChip(
         label: l10n.filterPrice,
-        onRemove: () => notifier.updatePriceRange(PriceRange.all),
+        onRemove: () {
+          notifier.updatePriceRange(PriceRange.all);
+          onChanged?.call();
+        },
       ));
     }
-    if (search.minRating != null) {
-      chips.add(BmFilterChip(
-        label: l10n.ratingMin(search.minRating!.toStringAsFixed(0)),
-        onRemove: () => notifier.updateMinRating(null),
-      ));
-    }
+
+    // TODO V2 : chip ville
+    // if (search.city != null && search.city!.isNotEmpty) { ... }
+
+    // TODO V2 : chip note minimum
+    // if (search.minRating != null) { ... }
+
+    if (chips.isEmpty) return const SizedBox.shrink();
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppDimensions.gap12),

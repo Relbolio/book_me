@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../config/constants/app_constants.dart';
+import '../../../core/extensions/string_ext.dart';
 import '../../../core/providers/shared_providers.dart';
 import '../../../data/Datamodel/enums/sector.dart';
 import '../../../data/Datamodel/models/session.dart';
@@ -190,12 +191,12 @@ class PaginatedSearchNotifier extends Notifier<AsyncValue<List<Session>>> {
   ) {
     var filtered = sessions.toList();
 
-    // Filtre par query (contains sur nom/description, case-insensitive)
+    // Filtre par query (insensible a la casse et aux accents)
     if (searchState.query.isNotEmpty) {
-      final q = searchState.query.toLowerCase();
       filtered = filtered.where((s) {
-        return s.name.toLowerCase().contains(q) ||
-            (s.description?.toLowerCase().contains(q) ?? false);
+        return s.name.containsIgnoreDiacritics(searchState.query) ||
+            (s.description?.containsIgnoreDiacritics(searchState.query) ??
+                false);
       }).toList();
     }
 

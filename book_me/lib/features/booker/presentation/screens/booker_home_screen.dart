@@ -23,7 +23,7 @@ import '../../../auth/providers/auth_provider.dart';
 import '../../providers/booker_tab_navigation.dart';
 import '../../providers/search_provider.dart';
 import '../widgets/booker_featured_section.dart';
-import '../widgets/booker_nearby_section.dart';
+// TODO V2 : import '../widgets/booker_nearby_section.dart';
 import '../widgets/category_grid.dart';
 
 class BookerHomeScreen extends ConsumerWidget {
@@ -92,9 +92,11 @@ class BookerHomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppDimensions.gap24),
 
-                    BmSectionHeader(title: l10n.nearbySection),
-                    const BookerNearbySection(),
-                    const SizedBox(height: AppDimensions.gap24),
+                    // TODO V2 : section A proximite (necessite latitude/longitude
+                    // renseignes lors de la creation de session)
+                    // BmSectionHeader(title: l10n.nearbySection),
+                    // const BookerNearbySection(),
+                    // const SizedBox(height: AppDimensions.gap24),
 
                     BmSectionHeader(title: l10n.featuredSection),
                     const BookerFeaturedSection(),

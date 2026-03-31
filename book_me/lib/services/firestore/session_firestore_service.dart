@@ -69,24 +69,24 @@ class SessionFirestoreService extends BaseFirestoreService<Session> {
   Stream<List<Session>> watchPublicBySector(Sector sector) => watchAll(
         queryBuilder: (q) => q
             .where('sector', isEqualTo: sector.value)
-            .where('status', isEqualTo: SessionStatus.published.name)
-            .where('visibility', isEqualTo: SessionVisibility.public_.name),
+            .where('status', isEqualTo: SessionStatus.published.value)
+            .where('visibility', isEqualTo: SessionVisibility.public_.value),
       );
 
   // ── Sessions publiques (toutes) ──
 
   Stream<List<Session>> watchPublicSessions() => watchAll(
         queryBuilder: (q) => q
-            .where('status', isEqualTo: SessionStatus.published.name)
-            .where('visibility', isEqualTo: SessionVisibility.public_.name),
+            .where('status', isEqualTo: SessionStatus.published.value)
+            .where('visibility', isEqualTo: SessionVisibility.public_.value),
       );
 
   // ── Sessions en vedette (mieux notees) ──
 
   Stream<List<Session>> watchFeaturedSessions({int limit = 6}) => watchAll(
         queryBuilder: (q) => q
-            .where('status', isEqualTo: SessionStatus.published.name)
-            .where('visibility', isEqualTo: SessionVisibility.public_.name)
+            .where('status', isEqualTo: SessionStatus.published.value)
+            .where('visibility', isEqualTo: SessionVisibility.public_.value)
             .orderBy('createdAt', descending: true)
             .limit(limit),
       );
@@ -99,8 +99,8 @@ class SessionFirestoreService extends BaseFirestoreService<Session> {
     DocumentSnapshot? startAfter,
   }) async {
     Query<Session> query = collectionRef
-        .where('status', isEqualTo: SessionStatus.published.name)
-        .where('visibility', isEqualTo: SessionVisibility.public_.name);
+        .where('status', isEqualTo: SessionStatus.published.value)
+        .where('visibility', isEqualTo: SessionVisibility.public_.value);
     if (sector != null) {
       query = query.where('sector', isEqualTo: sector.value);
     }
@@ -119,8 +119,8 @@ class SessionFirestoreService extends BaseFirestoreService<Session> {
     DocumentSnapshot? startAfter,
   }) async {
     Query<Session> query = collectionRef
-        .where('status', isEqualTo: SessionStatus.published.name)
-        .where('visibility', isEqualTo: SessionVisibility.public_.name);
+        .where('status', isEqualTo: SessionStatus.published.value)
+        .where('visibility', isEqualTo: SessionVisibility.public_.value);
     if (sector != null) {
       query = query.where('sector', isEqualTo: sector.value);
     }

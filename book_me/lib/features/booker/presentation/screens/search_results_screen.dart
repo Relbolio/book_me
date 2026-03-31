@@ -67,9 +67,13 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
       Duration(milliseconds: AppConstants.searchDebounceMs),
       () {
         ref.read(searchProvider.notifier).updateQuery(value);
-        ref.read(paginatedSearchProvider.notifier).search();
+        _triggerSearch();
       },
     );
+  }
+
+  void _triggerSearch() {
+    ref.read(paginatedSearchProvider.notifier).search();
   }
 
   @override
@@ -102,11 +106,8 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
             size: AppDimensions.iconMd,
           ),
           onPressed: () {
-            if (Navigator.of(context).canPop()) {
-              Navigator.of(context).pop();
-            } else {
-              context.go(RouteNames.bookerHome);
-            }
+            ref.read(searchProvider.notifier).clear();
+            context.go(RouteNames.bookerHome);
           },
         ),
         title: Text(title, style: AppTextStyles.h3(context)),
@@ -137,7 +138,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                 onChanged: _onQueryChanged,
               ),
               const SizedBox(height: AppDimensions.gap12),
-              const SearchActiveFilters(),
+              SearchActiveFilters(onChanged: _triggerSearch),
               TextButton.icon(
                 onPressed: () =>
                     setState(() => _filtersExpanded = !_filtersExpanded),
@@ -150,7 +151,7 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
               ),
               AnimatedCrossFade(
                 firstChild: const SizedBox.shrink(),
-                secondChild: const SearchFilterPanel(),
+                secondChild: SearchFilterPanel(onSearch: _triggerSearch),
                 crossFadeState: _filtersExpanded
                     ? CrossFadeState.showSecond
                     : CrossFadeState.showFirst,
